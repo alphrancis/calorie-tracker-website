@@ -1,0 +1,29 @@
+{
+  "name": "calorie-tracker-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode production --port 5173 --strictPort",
+    "dev:test": "vite --mode emulators --port 5174 --strictPort",
+    "emulators": "firebase emulators:start --project demo-calorie-tracker --only auth,firestore",
+    "build": "vite build",
+    "test": "vitest run tests/unit",
+    "test:rules": "firebase emulators:exec --project demo-calorie-tracker --only firestore \"vitest run tests/rules\"",
+    "deploy": "vite build && firebase deploy --only firestore:rules,hosting"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "firebase": "^12.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
