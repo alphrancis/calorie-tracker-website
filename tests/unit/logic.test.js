@@ -57,6 +57,9 @@ test('food search', () => {
   expect(searchLocal(BUNDLED, 'rice').map((f) => f.name)).toContain('White rice, cooked');
   expect(searchLocal(BUNDLED, 'chicken adobo')[0].name).toBe('Chicken adobo');
   expect(findByName(BUNDLED, ' afritada ').kcal).toBe(140);
+  // The label says 27 kcal per sachet.
+  const [sachet] = searchLocal(BUNDLED, 'shepu appu');
+  expect((sachet.kcal * sachet.serving) / 100).toBe(27);
   const r = parseProducts([
     { product_name: 'Cookie', brands: ['xx:Oreo'], nutriments: { 'energy-kcal_100g': 480, fat_100g: '20' } },
     { product_name: 'Chips', brands: 'Piattos,Jack', nutriments: { 'energy-kcal_100g': 500 } },

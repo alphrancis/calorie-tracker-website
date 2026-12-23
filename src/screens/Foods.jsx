@@ -89,7 +89,7 @@ export const Rows = ({ list, onPick }) => (
   </div>
 );
 
-export function Portion({ food, meal: preset, grams: start = 100, onClose }) {
+export function Portion({ food, meal: preset, grams: start = food.serving ?? 100, onClose }) {
   const { logFoods, addFood, findFood, selected, entries, targets, showToast } = useStore();
   const [text, setText] = useState(String(start));
   const [meal, setMeal] = useState(preset ?? guessMeal());
