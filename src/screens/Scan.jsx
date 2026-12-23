@@ -8,7 +8,7 @@ import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
 import { Rows } from './Foods.jsx';
-import { AddTabs, Field, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
+import { AddTabs, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
 // Keeps the photo while the user visits Settings, for example to add their own key.
 let draft = null;
@@ -125,6 +125,7 @@ export default function Scan() {
       <div className="scan-cols">
         <div className="card stack">
           {image ? <Tilt className={`plate ${busy ? 'busy' : ''}`} max={12}><img className="photo" src={image} alt="Your meal" /></Tilt> : <p className="photo blank">Photograph the whole plate from above. Leave a fork or spoon in the picture so the AI can judge the size.</p>}
+          {!image && <p>For packaged food, <Link to={`/custom-food${preset ? `?meal=${preset}` : ''}`}>scan the nutrition facts</Link> instead.</p>}
           <div className="pair">
             <button className={`btn ${image ? 'ghost' : ''}`} disabled={busy} onClick={openCamera}>{image ? 'Retake photo' : 'Take a photo'}</button>
             <button className="btn ghost" disabled={busy} onClick={() => fileRef.current.click()}>{image ? 'Choose another' : 'Choose a photo'}</button>
@@ -238,12 +239,12 @@ function ChangeFood({ item, onPick, onClose }) {
   );
 }
 
-function Webcam({ onClose, onShot, onFail }) {
+export function Webcam({ onClose, onShot, onFail, max = 1024 }) {
   const video = useRef();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let stream, gone = false;
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }).then(
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: Math.max(1280, max) } } }).then(
       (s) => {
         if (gone) return s.getTracks().forEach((t) => t.stop());
         stream = s;
@@ -257,7 +258,7 @@ function Webcam({ onClose, onShot, onFail }) {
     <Sheet onClose={onClose} label="Camera">
       <div className="stack">
         <video ref={video} autoPlay playsInline muted onLoadedData={() => setReady(true)} />
-        <button className="btn" disabled={!ready} onClick={() => onShot(toJpeg(video.current, video.current.videoWidth, video.current.videoHeight, 1024, 0.8))}>
+        <button className="btn" disabled={!ready} onClick={() => onShot(toJpeg(video.current, video.current.videoWidth, video.current.videoHeight, max, 0.8))}>
           {ready ? 'Take photo' : 'Starting camera'}
         </button>
         <button className="btn ghost" onClick={onClose}>Cancel</button>

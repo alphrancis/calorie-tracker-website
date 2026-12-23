@@ -5,7 +5,7 @@ import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescal
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
 import { strength } from '../../src/lib/password.js';
-import { parseResponse } from '../../src/lib/gemini-request.js';
+import { parseLabel, parseResponse } from '../../src/lib/gemini-request.js';
 
 const male = { age: 30, sex: 'male', heightCm: 180, weightKg: 80, activity: 'moderate', goal: 'lose', manualMaintenance: null };
 
@@ -138,4 +138,17 @@ test('password strength', () => {
   expect(level('mangotreet')).toBe(2);
   expect(['river lamp cactus', 'gT7#kqP2!vXz'].map((p) => level(p))).toEqual([3, 3]);
   expect(level('juandelacruz7', 'juandelacruz@example.com')).toBe(1);
+});
+
+test('reads label numbers as printed and leaves gaps empty', () => {
+  const label = (l) => parseLabel({ candidates: [{ content: { parts: [{ text: JSON.stringify({ label: l }) }] } }] });
+  expect(label({ name: ' Juice ', serving_g: 15, basis_g: 15, kcal: 27, protein: null, carbs: '4.4', fat: 1.7, fiber: null, sugar: 0.3 }))
+    .toEqual({ name: 'Juice', serving: 15, basis: 15, kcal: 27, protein: null, carbs: 4.4, fat: 1.7, fiber: null, sugar: 0.3 });
+  expect(label({ basis_g: 0, kcal: null, kj: 418.4 })).toMatchObject({ name: '', basis: null, serving: null, kcal: 100 });
+  expect(label({ basis_g: '30 g', kcal: '1,200 kcal', carbs: '4,4 g', fat: '0,125', fiber: '3%', sugar: '350 mg', protein: '<1 g' }))
+    .toMatchObject({ basis: 30, kcal: 1200, carbs: 4.4, fat: 0.13, fiber: null, sugar: null, protein: null });
+  expect(label(null)).toBeNull();
+  expect(label({ name: 'Front of a box', kcal: null })).toBeNull();
+  expect(() => label(undefined)).toThrow(/unreadable/);
+  expect(() => label('none')).toThrow(/unreadable/);
 });

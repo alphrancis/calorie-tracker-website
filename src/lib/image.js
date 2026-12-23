@@ -15,11 +15,11 @@ function load(url) {
     img.src = url;
   });
 }
-export async function fileToJpeg(file) {
+export async function fileToJpeg(file, max = 1024) {
   const url = URL.createObjectURL(file);
   try {
     const img = await load(url);
-    return toJpeg(img, img.naturalWidth, img.naturalHeight, 1024, 0.8);
+    return toJpeg(img, img.naturalWidth, img.naturalHeight, max, 0.8);
   } finally {
     URL.revokeObjectURL(url);
   }

@@ -57,5 +57,8 @@ because the function runs only on Vercel.
 `VITE_`, because those values are made public. People can also add their own key in Settings; that one stays
 in their browser.
 
+**Add food > New food** uses the same function to read the nutrition facts on a package. The AI copies the
+numbers as printed, and the site works out the values per 100 g.
+
 `src/lib/foods.json` is a copy of the food list in the Flutter app. `src/lib/meals.json` adds more meals,
 with typical values per 100 g.

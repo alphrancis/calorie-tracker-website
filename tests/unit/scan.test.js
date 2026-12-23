@@ -82,3 +82,11 @@ test('passes a hint to Gemini and refuses one that is too long', async () => {
   expect(calls[1].body).not.toContain('describes it as');
   for (const hint of ['x'.repeat(201), 5, {}]) expect((await send({ image: PHOTO, hint })).status).toBe(400);
 });
+test('reads a nutrition label when asked to', async () => {
+  gemini = () => Response.json({ candidates: [{ content: { parts: [{ text: '{"label":{"basis_g":15,"kcal":27}}' }] } }] });
+  expect(await (await send({ image: PHOTO, label: true })).json()).toMatchObject({ label: { basis: 15, kcal: 27, fat: null } });
+  expect(calls[0].body).toContain('nutrition facts printed');
+  gemini = () => Response.json({ candidates: [{ content: { parts: [{ text: '{"label":null}' }] } }] });
+  const none = await send({ image: PHOTO, label: true });
+  expect([none.status, await none.json()]).toEqual([200, { label: null }]);
+});

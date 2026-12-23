@@ -1,6 +1,7 @@
 // Vercel function: POST /api/scan { image: base64 JPEG, grams: number | null, hint: string } -> { foods } or { error }.
+// With label: true it reads the nutrition facts on a package instead -> { label } (null when there are none).
 // Keeps GEMINI_API_KEY on the server and scans only for people who are signed in.
-import { askGemini } from '../src/lib/gemini-request.js';
+import { askGemini, askLabel } from '../src/lib/gemini-request.js';
 
 const MAX_IMAGE = 3_000_000; // base64 characters; the site sends far less
 const PER_MINUTE = 10, PER_DAY = 100; // scans for one account
@@ -53,7 +54,7 @@ export async function POST(request) {
     return fail(502, 'Could not check your sign-in. Please try again.');
   }
 
-  const { image, grams, hint } = (await request.json().catch(() => null)) ?? {};
+  const { image, grams, hint, label } = (await request.json().catch(() => null)) ?? {};
   // Every base64 JPEG starts with /9j/.
   if (typeof image !== 'string' || image.length > MAX_IMAGE || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image))
     return fail(400, 'That photo could not be read. Try another one.');
@@ -65,6 +66,7 @@ export async function POST(request) {
   if (wait) return fail(429, wait);
 
   try {
+    if (label === true) return Response.json({ label: await askLabel(key, image) });
     return Response.json({ foods: await askGemini(key, image, grams, hint?.trim()) });
   } catch (e) {
     console.error('Scan failed:', e.message);
