@@ -1,0 +1,4538 @@
+[
+ {
+  "name": "3-in-1 coffee mix (prepared)",
+  "kcal": 60.0,
+  "protein": 0.6,
+  "carbs": 10.0,
+  "fat": 2.0,
+  "fiber": 0.0,
+  "sugar": 8.0
+ },
+ {
+  "name": "Adobong kangkong",
+  "kcal": 80.0,
+  "protein": 3.0,
+  "carbs": 6.0,
+  "fat": 5.0,
+  "fiber": 2.2,
+  "sugar": 2.0
+ },
+ {
+  "name": "Adobong pusit",
+  "kcal": 170.0,
+  "protein": 17.0,
+  "carbs": 5.0,
+  "fat": 9.0,
+  "fiber": 0.2,
+  "sugar": 2.0
+ },
+ {
+  "name": "Afritada",
+  "kcal": 140.0,
+  "protein": 11.0,
+  "carbs": 7.0,
+  "fat": 7.5,
+  "fiber": 1.2,
+  "sugar": 3.0
+ },
+ {
+  "name": "Almond milk, unsweetened",
+  "kcal": 15.0,
+  "protein": 0.6,
+  "carbs": 0.3,
+  "fat": 1.2,
+  "fiber": 0.2,
+  "sugar": 0.0
+ },
+ {
+  "name": "Almonds",
+  "kcal": 579.0,
+  "protein": 21.0,
+  "carbs": 21.6,
+  "fat": 49.9,
+  "fiber": 12.5,
+  "sugar": 4.4
+ },
+ {
+  "name": "Ampalaya (bitter gourd)",
+  "kcal": 17.0,
+  "protein": 1.0,
+  "carbs": 3.7,
+  "fat": 0.2,
+  "fiber": 2.8,
+  "sugar": 0.4
+ },
+ {
+  "name": "Apple",
+  "kcal": 52.0,
+  "protein": 0.3,
+  "carbs": 13.8,
+  "fat": 0.2,
+  "fiber": 2.4,
+  "sugar": 10.4
+ },
+ {
+  "name": "Apple juice",
+  "kcal": 46.0,
+  "protein": 0.1,
+  "carbs": 11.3,
+  "fat": 0.1,
+  "fiber": 0.2,
+  "sugar": 9.6
+ },
+ {
+  "name": "Apple pie",
+  "kcal": 265.0,
+  "protein": 2.4,
+  "carbs": 37.0,
+  "fat": 12.5,
+  "fiber": 1.6,
+  "sugar": 16.0
+ },
+ {
+  "name": "Apple pie (fried)",
+  "kcal": 330.0,
+  "protein": 3.0,
+  "carbs": 40.0,
+  "fat": 17.0,
+  "fiber": 2.0,
+  "sugar": 17.0
+ },
+ {
+  "name": "Arroz caldo",
+  "kcal": 85.0,
+  "protein": 4.0,
+  "carbs": 12.0,
+  "fat": 2.3,
+  "fiber": 0.3,
+  "sugar": 0.3
+ },
+ {
+  "name": "Asparagus",
+  "kcal": 20.0,
+  "protein": 2.2,
+  "carbs": 3.9,
+  "fat": 0.1,
+  "fiber": 2.1,
+  "sugar": 1.9
+ },
+ {
+  "name": "Atchara",
+  "kcal": 60.0,
+  "protein": 0.6,
+  "carbs": 14.0,
+  "fat": 0.2,
+  "fiber": 1.5,
+  "sugar": 11.0
+ },
+ {
+  "name": "Atis (sugar apple)",
+  "kcal": 94.0,
+  "protein": 2.1,
+  "carbs": 24.0,
+  "fat": 0.3,
+  "fiber": 4.4,
+  "sugar": 15.0
+ },
+ {
+  "name": "Avocado",
+  "kcal": 160.0,
+  "protein": 2.0,
+  "carbs": 8.5,
+  "fat": 14.7,
+  "fiber": 6.7,
+  "sugar": 0.7
+ },
+ {
+  "name": "Baba ganoush",
+  "kcal": 130.0,
+  "protein": 2.5,
+  "carbs": 9.0,
+  "fat": 10.0,
+  "fiber": 3.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Bacon, cooked",
+  "kcal": 541.0,
+  "protein": 37.0,
+  "carbs": 1.4,
+  "fat": 42.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Bagel, plain",
+  "kcal": 250.0,
+  "protein": 10.0,
+  "carbs": 49.0,
+  "fat": 1.5,
+  "fiber": 2.1,
+  "sugar": 5.0
+ },
+ {
+  "name": "Bagoong alamang",
+  "kcal": 110.0,
+  "protein": 14.0,
+  "carbs": 6.0,
+  "fat": 3.0,
+  "fiber": 0.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Baguette",
+  "kcal": 274.0,
+  "protein": 11.0,
+  "carbs": 56.0,
+  "fat": 1.3,
+  "fiber": 2.4,
+  "sugar": 3.0
+ },
+ {
+  "name": "Baked beans in tomato sauce",
+  "kcal": 94.0,
+  "protein": 4.8,
+  "carbs": 17.0,
+  "fat": 0.4,
+  "fiber": 4.0,
+  "sugar": 5.0
+ },
+ {
+  "name": "Baklava",
+  "kcal": 430.0,
+  "protein": 6.0,
+  "carbs": 50.0,
+  "fat": 23.0,
+  "fiber": 2.0,
+  "sugar": 25.0
+ },
+ {
+  "name": "Balut",
+  "kcal": 188.0,
+  "protein": 14.0,
+  "carbs": 1.5,
+  "fat": 14.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Banana",
+  "kcal": 89.0,
+  "protein": 1.1,
+  "carbs": 22.8,
+  "fat": 0.3,
+  "fiber": 2.6,
+  "sugar": 12.2
+ },
+ {
+  "name": "Banana chips",
+  "kcal": 519.0,
+  "protein": 2.3,
+  "carbs": 58.0,
+  "fat": 34.0,
+  "fiber": 7.7,
+  "sugar": 35.0
+ },
+ {
+  "name": "Banana cue",
+  "kcal": 220.0,
+  "protein": 1.0,
+  "carbs": 45.0,
+  "fat": 5.0,
+  "fiber": 2.0,
+  "sugar": 25.0
+ },
+ {
+  "name": "Banana sauce",
+  "kcal": 120.0,
+  "protein": 0.2,
+  "carbs": 29.0,
+  "fat": 0.2,
+  "fiber": 0.5,
+  "sugar": 25.0
+ },
+ {
+  "name": "Bangsilog",
+  "kcal": 200.0,
+  "protein": 11.0,
+  "carbs": 20.0,
+  "fat": 8.0,
+  "fiber": 0.3,
+  "sugar": 0.5
+ },
+ {
+  "name": "Bangus (milkfish), fried",
+  "kcal": 230.0,
+  "protein": 22.0,
+  "carbs": 0.0,
+  "fat": 15.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Banh mi",
+  "kcal": 240.0,
+  "protein": 11.0,
+  "carbs": 30.0,
+  "fat": 8.5,
+  "fiber": 1.8,
+  "sugar": 4.0
+ },
+ {
+  "name": "Basmati rice, cooked",
+  "kcal": 121.0,
+  "protein": 3.5,
+  "carbs": 25.0,
+  "fat": 0.4,
+  "fiber": 0.4,
+  "sugar": 0.0
+ },
+ {
+  "name": "Batchoy",
+  "kcal": 95.0,
+  "protein": 7.0,
+  "carbs": 10.0,
+  "fat": 3.0,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "BBQ ribs",
+  "kcal": 300.0,
+  "protein": 20.0,
+  "carbs": 8.0,
+  "fat": 21.0,
+  "fiber": 0.3,
+  "sugar": 7.0
+ },
+ {
+  "name": "BBQ sauce",
+  "kcal": 172.0,
+  "protein": 0.8,
+  "carbs": 41.0,
+  "fat": 0.6,
+  "fiber": 0.9,
+  "sugar": 33.0
+ },
+ {
+  "name": "Bean sprouts (togue)",
+  "kcal": 30.0,
+  "protein": 3.0,
+  "carbs": 6.0,
+  "fat": 0.2,
+  "fiber": 1.8,
+  "sugar": 4.1
+ },
+ {
+  "name": "Beef brisket, braised",
+  "kcal": 290.0,
+  "protein": 25.0,
+  "carbs": 0.0,
+  "fat": 21.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Beef broccoli",
+  "kcal": 120.0,
+  "protein": 11.0,
+  "carbs": 6.0,
+  "fat": 6.0,
+  "fiber": 1.4,
+  "sugar": 2.5
+ },
+ {
+  "name": "Beef kebab",
+  "kcal": 240.0,
+  "protein": 22.0,
+  "carbs": 2.0,
+  "fat": 16.0,
+  "fiber": 0.3,
+  "sugar": 1.0
+ },
+ {
+  "name": "Beef steak, sirloin, cooked",
+  "kcal": 206.0,
+  "protein": 29.0,
+  "carbs": 0.0,
+  "fat": 9.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Beef taco",
+  "kcal": 220.0,
+  "protein": 11.0,
+  "carbs": 17.0,
+  "fat": 12.0,
+  "fiber": 2.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Beef, ground 80/20, cooked",
+  "kcal": 254.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 17.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Beer",
+  "kcal": 43.0,
+  "protein": 0.5,
+  "carbs": 3.6,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Bell pepper",
+  "kcal": 26.0,
+  "protein": 1.0,
+  "carbs": 6.0,
+  "fat": 0.3,
+  "fiber": 2.1,
+  "sugar": 4.2
+ },
+ {
+  "name": "Betamax (grilled blood)",
+  "kcal": 130.0,
+  "protein": 14.0,
+  "carbs": 4.0,
+  "fat": 6.0,
+  "fiber": 0.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Bibimbap",
+  "kcal": 125.0,
+  "protein": 5.0,
+  "carbs": 19.0,
+  "fat": 3.5,
+  "fiber": 1.5,
+  "sugar": 2.5
+ },
+ {
+  "name": "Bibingka",
+  "kcal": 260.0,
+  "protein": 5.0,
+  "carbs": 45.0,
+  "fat": 7.0,
+  "fiber": 1.0,
+  "sugar": 18.0
+ },
+ {
+  "name": "Bicol express",
+  "kcal": 260.0,
+  "protein": 10.0,
+  "carbs": 5.0,
+  "fat": 22.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Biko",
+  "kcal": 290.0,
+  "protein": 3.0,
+  "carbs": 55.0,
+  "fat": 7.0,
+  "fiber": 1.0,
+  "sugar": 25.0
+ },
+ {
+  "name": "Bistek tagalog",
+  "kcal": 190.0,
+  "protein": 20.0,
+  "carbs": 4.0,
+  "fat": 10.0,
+  "fiber": 0.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Black beans, cooked",
+  "kcal": 132.0,
+  "protein": 8.9,
+  "carbs": 23.7,
+  "fat": 0.5,
+  "fiber": 8.7,
+  "sugar": 0.3
+ },
+ {
+  "name": "BLT sandwich",
+  "kcal": 250.0,
+  "protein": 10.0,
+  "carbs": 20.0,
+  "fat": 14.0,
+  "fiber": 1.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Blueberries",
+  "kcal": 57.0,
+  "protein": 0.7,
+  "carbs": 14.5,
+  "fat": 0.3,
+  "fiber": 2.4,
+  "sugar": 10.0
+ },
+ {
+  "name": "Brie cheese",
+  "kcal": 334.0,
+  "protein": 21.0,
+  "carbs": 0.5,
+  "fat": 28.0,
+  "fiber": 0.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Broccoli",
+  "kcal": 34.0,
+  "protein": 2.8,
+  "carbs": 6.6,
+  "fat": 0.4,
+  "fiber": 2.6,
+  "sugar": 1.7
+ },
+ {
+  "name": "Brown rice, cooked",
+  "kcal": 123.0,
+  "protein": 2.7,
+  "carbs": 25.6,
+  "fat": 1.0,
+  "fiber": 1.6,
+  "sugar": 0.4
+ },
+ {
+  "name": "Brown sugar",
+  "kcal": 380.0,
+  "protein": 0.1,
+  "carbs": 98.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 97.0
+ },
+ {
+  "name": "Brownie",
+  "kcal": 420.0,
+  "protein": 5.0,
+  "carbs": 55.0,
+  "fat": 20.0,
+  "fiber": 2.0,
+  "sugar": 37.0
+ },
+ {
+  "name": "Buffalo wings",
+  "kcal": 260.0,
+  "protein": 22.0,
+  "carbs": 2.0,
+  "fat": 18.0,
+  "fiber": 0.3,
+  "sugar": 1.0
+ },
+ {
+  "name": "Buko juice (coconut water)",
+  "kcal": 19.0,
+  "protein": 0.7,
+  "carbs": 3.7,
+  "fat": 0.2,
+  "fiber": 1.1,
+  "sugar": 2.6
+ },
+ {
+  "name": "Buko pie",
+  "kcal": 320.0,
+  "protein": 4.0,
+  "carbs": 42.0,
+  "fat": 15.0,
+  "fiber": 1.5,
+  "sugar": 22.0
+ },
+ {
+  "name": "Buko salad",
+  "kcal": 200.0,
+  "protein": 2.0,
+  "carbs": 30.0,
+  "fat": 8.0,
+  "fiber": 1.2,
+  "sugar": 25.0
+ },
+ {
+  "name": "Bulalo",
+  "kcal": 110.0,
+  "protein": 10.0,
+  "carbs": 2.0,
+  "fat": 7.0,
+  "fiber": 0.4,
+  "sugar": 0.5
+ },
+ {
+  "name": "Bulgogi",
+  "kcal": 210.0,
+  "protein": 18.0,
+  "carbs": 8.0,
+  "fat": 12.0,
+  "fiber": 0.5,
+  "sugar": 6.0
+ },
+ {
+  "name": "Bun cha",
+  "kcal": 150.0,
+  "protein": 8.0,
+  "carbs": 18.0,
+  "fat": 5.0,
+  "fiber": 0.8,
+  "sugar": 4.0
+ },
+ {
+  "name": "Burger steak with gravy",
+  "kcal": 200.0,
+  "protein": 12.0,
+  "carbs": 10.0,
+  "fat": 12.0,
+  "fiber": 0.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Burrito bowl",
+  "kcal": 150.0,
+  "protein": 8.0,
+  "carbs": 17.0,
+  "fat": 5.5,
+  "fiber": 3.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Butter",
+  "kcal": 717.0,
+  "protein": 0.9,
+  "carbs": 0.1,
+  "fat": 81.0,
+  "fiber": 0.0,
+  "sugar": 0.1
+ },
+ {
+  "name": "Butter chicken",
+  "kcal": 170.0,
+  "protein": 13.0,
+  "carbs": 5.0,
+  "fat": 11.0,
+  "fiber": 0.8,
+  "sugar": 3.0
+ },
+ {
+  "name": "Cabbage",
+  "kcal": 25.0,
+  "protein": 1.3,
+  "carbs": 5.8,
+  "fat": 0.1,
+  "fiber": 2.5,
+  "sugar": 3.2
+ },
+ {
+  "name": "Cake, chocolate",
+  "kcal": 371.0,
+  "protein": 5.0,
+  "carbs": 53.0,
+  "fat": 15.0,
+  "fiber": 2.0,
+  "sugar": 36.0
+ },
+ {
+  "name": "Calamansi juice",
+  "kcal": 25.0,
+  "protein": 0.4,
+  "carbs": 8.0,
+  "fat": 0.1,
+  "fiber": 0.3,
+  "sugar": 3.0
+ },
+ {
+  "name": "Calamansi juice, sweetened",
+  "kcal": 45.0,
+  "protein": 0.2,
+  "carbs": 11.0,
+  "fat": 0.0,
+  "fiber": 0.2,
+  "sugar": 10.0
+ },
+ {
+  "name": "Caldereta",
+  "kcal": 180.0,
+  "protein": 13.0,
+  "carbs": 6.0,
+  "fat": 11.5,
+  "fiber": 1.2,
+  "sugar": 2.5
+ },
+ {
+  "name": "Camaron rebosado",
+  "kcal": 260.0,
+  "protein": 14.0,
+  "carbs": 20.0,
+  "fat": 14.0,
+  "fiber": 0.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Camote cue",
+  "kcal": 230.0,
+  "protein": 1.0,
+  "carbs": 48.0,
+  "fat": 5.0,
+  "fiber": 2.5,
+  "sugar": 20.0
+ },
+ {
+  "name": "Cappuccino",
+  "kcal": 40.0,
+  "protein": 2.2,
+  "carbs": 3.4,
+  "fat": 2.0,
+  "fiber": 0.0,
+  "sugar": 3.4
+ },
+ {
+  "name": "Carbonara",
+  "kcal": 200.0,
+  "protein": 8.0,
+  "carbs": 22.0,
+  "fat": 9.0,
+  "fiber": 1.0,
+  "sugar": 1.2
+ },
+ {
+  "name": "Carrot",
+  "kcal": 41.0,
+  "protein": 0.9,
+  "carbs": 9.6,
+  "fat": 0.2,
+  "fiber": 2.8,
+  "sugar": 4.7
+ },
+ {
+  "name": "Cashews",
+  "kcal": 553.0,
+  "protein": 18.0,
+  "carbs": 30.0,
+  "fat": 44.0,
+  "fiber": 3.3,
+  "sugar": 5.9
+ },
+ {
+  "name": "Cassava, boiled",
+  "kcal": 160.0,
+  "protein": 1.4,
+  "carbs": 38.0,
+  "fat": 0.3,
+  "fiber": 1.8,
+  "sugar": 1.7
+ },
+ {
+  "name": "Cauliflower",
+  "kcal": 25.0,
+  "protein": 1.9,
+  "carbs": 5.0,
+  "fat": 0.3,
+  "fiber": 2.0,
+  "sugar": 1.9
+ },
+ {
+  "name": "Champorado",
+  "kcal": 130.0,
+  "protein": 3.0,
+  "carbs": 25.0,
+  "fat": 2.5,
+  "fiber": 1.5,
+  "sugar": 12.0
+ },
+ {
+  "name": "Chana masala",
+  "kcal": 140.0,
+  "protein": 6.0,
+  "carbs": 18.0,
+  "fat": 5.0,
+  "fiber": 5.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Char siu (BBQ pork)",
+  "kcal": 240.0,
+  "protein": 20.0,
+  "carbs": 12.0,
+  "fat": 12.0,
+  "fiber": 0.0,
+  "sugar": 10.0
+ },
+ {
+  "name": "Cheddar cheese",
+  "kcal": 403.0,
+  "protein": 25.0,
+  "carbs": 1.3,
+  "fat": 33.0,
+  "fiber": 0.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Cheese bread",
+  "kcal": 310.0,
+  "protein": 8.0,
+  "carbs": 48.0,
+  "fat": 9.0,
+  "fiber": 1.5,
+  "sugar": 12.0
+ },
+ {
+  "name": "Cheeseburger (with bun)",
+  "kcal": 263.0,
+  "protein": 14.0,
+  "carbs": 26.0,
+  "fat": 12.0,
+  "fiber": 1.4,
+  "sugar": 6.0
+ },
+ {
+  "name": "Cheesecake",
+  "kcal": 320.0,
+  "protein": 5.5,
+  "carbs": 25.0,
+  "fat": 22.0,
+  "fiber": 0.4,
+  "sugar": 21.0
+ },
+ {
+  "name": "Cherries",
+  "kcal": 63.0,
+  "protein": 1.1,
+  "carbs": 16.0,
+  "fat": 0.2,
+  "fiber": 2.1,
+  "sugar": 12.8
+ },
+ {
+  "name": "Chia seeds",
+  "kcal": 486.0,
+  "protein": 16.5,
+  "carbs": 42.0,
+  "fat": 30.7,
+  "fiber": 34.4,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicharon (pork rinds)",
+  "kcal": 544.0,
+  "protein": 61.0,
+  "carbs": 0.0,
+  "fat": 31.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicharong bulaklak",
+  "kcal": 560.0,
+  "protein": 25.0,
+  "carbs": 2.0,
+  "fat": 50.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicken adobo",
+  "kcal": 190.0,
+  "protein": 18.0,
+  "carbs": 3.0,
+  "fat": 11.5,
+  "fiber": 0.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Chicken biryani",
+  "kcal": 170.0,
+  "protein": 8.0,
+  "carbs": 23.0,
+  "fat": 5.5,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Chicken breast, cooked",
+  "kcal": 165.0,
+  "protein": 31.0,
+  "carbs": 0.0,
+  "fat": 3.6,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicken burrito",
+  "kcal": 190.0,
+  "protein": 10.0,
+  "carbs": 22.0,
+  "fat": 7.0,
+  "fiber": 2.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Chicken curry (Filipino)",
+  "kcal": 165.0,
+  "protein": 13.0,
+  "carbs": 6.0,
+  "fat": 10.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Chicken inasal",
+  "kcal": 200.0,
+  "protein": 25.0,
+  "carbs": 2.0,
+  "fat": 10.0,
+  "fiber": 0.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Chicken karaage",
+  "kcal": 260.0,
+  "protein": 18.0,
+  "carbs": 10.0,
+  "fat": 16.0,
+  "fiber": 0.4,
+  "sugar": 0.5
+ },
+ {
+  "name": "Chicken liver, cooked",
+  "kcal": 167.0,
+  "protein": 24.0,
+  "carbs": 1.0,
+  "fat": 6.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicken nuggets",
+  "kcal": 296.0,
+  "protein": 15.0,
+  "carbs": 16.0,
+  "fat": 19.0,
+  "fiber": 0.9,
+  "sugar": 0.5
+ },
+ {
+  "name": "Chicken sandwich",
+  "kcal": 250.0,
+  "protein": 13.0,
+  "carbs": 25.0,
+  "fat": 11.0,
+  "fiber": 1.3,
+  "sugar": 4.0
+ },
+ {
+  "name": "Chicken satay",
+  "kcal": 220.0,
+  "protein": 21.0,
+  "carbs": 6.0,
+  "fat": 12.0,
+  "fiber": 0.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Chicken shawarma",
+  "kcal": 210.0,
+  "protein": 18.0,
+  "carbs": 8.0,
+  "fat": 12.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Chicken teriyaki",
+  "kcal": 190.0,
+  "protein": 20.0,
+  "carbs": 8.0,
+  "fat": 8.0,
+  "fiber": 0.2,
+  "sugar": 7.0
+ },
+ {
+  "name": "Chicken thigh, cooked",
+  "kcal": 209.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 10.9,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Chicken tikka masala",
+  "kcal": 150.0,
+  "protein": 12.0,
+  "carbs": 6.0,
+  "fat": 9.0,
+  "fiber": 1.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Chickpeas, cooked",
+  "kcal": 164.0,
+  "protein": 8.9,
+  "carbs": 27.4,
+  "fat": 2.6,
+  "fiber": 7.6,
+  "sugar": 4.8
+ },
+ {
+  "name": "Chico (sapodilla)",
+  "kcal": 83.0,
+  "protein": 0.4,
+  "carbs": 20.0,
+  "fat": 1.1,
+  "fiber": 5.3,
+  "sugar": 15.0
+ },
+ {
+  "name": "Chocolate tablea drink",
+  "kcal": 90.0,
+  "protein": 2.5,
+  "carbs": 13.0,
+  "fat": 3.5,
+  "fiber": 1.5,
+  "sugar": 10.0
+ },
+ {
+  "name": "Chocolate, milk",
+  "kcal": 535.0,
+  "protein": 7.6,
+  "carbs": 59.0,
+  "fat": 30.0,
+  "fiber": 3.4,
+  "sugar": 52.0
+ },
+ {
+  "name": "Chopsuey",
+  "kcal": 70.0,
+  "protein": 4.0,
+  "carbs": 7.0,
+  "fat": 3.0,
+  "fiber": 2.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Chow mein",
+  "kcal": 160.0,
+  "protein": 6.0,
+  "carbs": 22.0,
+  "fat": 5.0,
+  "fiber": 1.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Churros",
+  "kcal": 450.0,
+  "protein": 5.0,
+  "carbs": 50.0,
+  "fat": 26.0,
+  "fiber": 1.5,
+  "sugar": 20.0
+ },
+ {
+  "name": "Clam chowder",
+  "kcal": 85.0,
+  "protein": 4.0,
+  "carbs": 9.0,
+  "fat": 3.5,
+  "fiber": 0.6,
+  "sugar": 1.5
+ },
+ {
+  "name": "Clams (halaan), cooked",
+  "kcal": 148.0,
+  "protein": 26.0,
+  "carbs": 5.0,
+  "fat": 2.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Club sandwich",
+  "kcal": 220.0,
+  "protein": 13.0,
+  "carbs": 18.0,
+  "fat": 11.0,
+  "fiber": 1.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Coca-Cola",
+  "kcal": 42.0,
+  "protein": 0.0,
+  "carbs": 10.6,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 10.6
+ },
+ {
+  "name": "Coconut meat",
+  "kcal": 354.0,
+  "protein": 3.3,
+  "carbs": 15.2,
+  "fat": 33.5,
+  "fiber": 9.0,
+  "sugar": 6.2
+ },
+ {
+  "name": "Coconut milk",
+  "kcal": 230.0,
+  "protein": 2.3,
+  "carbs": 6.0,
+  "fat": 24.0,
+  "fiber": 2.2,
+  "sugar": 3.3
+ },
+ {
+  "name": "Coconut oil",
+  "kcal": 862.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Cod, cooked",
+  "kcal": 105.0,
+  "protein": 23.0,
+  "carbs": 0.0,
+  "fat": 0.9,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Coffee, black",
+  "kcal": 2.0,
+  "protein": 0.3,
+  "carbs": 0.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Coleslaw",
+  "kcal": 150.0,
+  "protein": 1.0,
+  "carbs": 13.0,
+  "fat": 11.0,
+  "fiber": 1.5,
+  "sugar": 10.0
+ },
+ {
+  "name": "Condensed milk, sweetened",
+  "kcal": 321.0,
+  "protein": 7.9,
+  "carbs": 54.0,
+  "fat": 8.7,
+  "fiber": 0.0,
+  "sugar": 54.0
+ },
+ {
+  "name": "Congee, plain",
+  "kcal": 45.0,
+  "protein": 0.8,
+  "carbs": 10.0,
+  "fat": 0.1,
+  "fiber": 0.1,
+  "sugar": 0.0
+ },
+ {
+  "name": "Cookies, chocolate chip",
+  "kcal": 488.0,
+  "protein": 5.0,
+  "carbs": 64.0,
+  "fat": 24.0,
+  "fiber": 2.4,
+  "sugar": 35.0
+ },
+ {
+  "name": "Corn chips",
+  "kcal": 540.0,
+  "protein": 6.5,
+  "carbs": 57.0,
+  "fat": 33.0,
+  "fiber": 4.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Corn on the cob",
+  "kcal": 96.0,
+  "protein": 3.4,
+  "carbs": 21.0,
+  "fat": 1.5,
+  "fiber": 2.4,
+  "sugar": 4.5
+ },
+ {
+  "name": "Corn tortilla",
+  "kcal": 218.0,
+  "protein": 5.7,
+  "carbs": 45.0,
+  "fat": 2.9,
+  "fiber": 6.3,
+  "sugar": 0.9
+ },
+ {
+  "name": "Corn, boiled",
+  "kcal": 96.0,
+  "protein": 3.4,
+  "carbs": 21.0,
+  "fat": 1.5,
+  "fiber": 2.4,
+  "sugar": 4.5
+ },
+ {
+  "name": "Corned beef, canned",
+  "kcal": 250.0,
+  "protein": 27.0,
+  "carbs": 0.5,
+  "fat": 15.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Cornflakes",
+  "kcal": 357.0,
+  "protein": 7.5,
+  "carbs": 84.0,
+  "fat": 0.4,
+  "fiber": 3.3,
+  "sugar": 9.5
+ },
+ {
+  "name": "Cottage cheese",
+  "kcal": 98.0,
+  "protein": 11.0,
+  "carbs": 3.4,
+  "fat": 4.3,
+  "fiber": 0.0,
+  "sugar": 2.7
+ },
+ {
+  "name": "Couscous, cooked",
+  "kcal": 112.0,
+  "protein": 3.8,
+  "carbs": 23.0,
+  "fat": 0.2,
+  "fiber": 1.4,
+  "sugar": 0.1
+ },
+ {
+  "name": "Crab, cooked",
+  "kcal": 97.0,
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 1.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Crackers (saltine)",
+  "kcal": 420.0,
+  "protein": 9.5,
+  "carbs": 72.0,
+  "fat": 9.0,
+  "fiber": 3.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Cream cheese",
+  "kcal": 342.0,
+  "protein": 6.0,
+  "carbs": 4.0,
+  "fat": 34.0,
+  "fiber": 0.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Cream cheese bagel",
+  "kcal": 310.0,
+  "protein": 9.0,
+  "carbs": 42.0,
+  "fat": 11.0,
+  "fiber": 1.8,
+  "sugar": 5.0
+ },
+ {
+  "name": "Crepe (plain)",
+  "kcal": 227.0,
+  "protein": 6.0,
+  "carbs": 28.0,
+  "fat": 10.0,
+  "fiber": 0.8,
+  "sugar": 5.0
+ },
+ {
+  "name": "Crispy pata",
+  "kcal": 420.0,
+  "protein": 22.0,
+  "carbs": 2.0,
+  "fat": 36.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Croissant",
+  "kcal": 406.0,
+  "protein": 8.0,
+  "carbs": 46.0,
+  "fat": 21.0,
+  "fiber": 2.6,
+  "sugar": 11.0
+ },
+ {
+  "name": "Cucumber",
+  "kcal": 15.0,
+  "protein": 0.7,
+  "carbs": 3.6,
+  "fat": 0.1,
+  "fiber": 0.5,
+  "sugar": 1.7
+ },
+ {
+  "name": "Cupcake, frosted",
+  "kcal": 380.0,
+  "protein": 3.5,
+  "carbs": 58.0,
+  "fat": 15.0,
+  "fiber": 0.8,
+  "sugar": 40.0
+ },
+ {
+  "name": "Daing na bangus",
+  "kcal": 240.0,
+  "protein": 22.0,
+  "carbs": 1.0,
+  "fat": 16.0,
+  "fiber": 0.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Dal (lentil curry)",
+  "kcal": 110.0,
+  "protein": 6.0,
+  "carbs": 15.0,
+  "fat": 3.0,
+  "fiber": 4.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Dark chocolate 70%",
+  "kcal": 598.0,
+  "protein": 7.8,
+  "carbs": 46.0,
+  "fat": 43.0,
+  "fiber": 11.0,
+  "sugar": 24.0
+ },
+ {
+  "name": "Dates",
+  "kcal": 282.0,
+  "protein": 2.5,
+  "carbs": 75.0,
+  "fat": 0.4,
+  "fiber": 8.0,
+  "sugar": 63.0
+ },
+ {
+  "name": "Dilis, fried",
+  "kcal": 380.0,
+  "protein": 58.0,
+  "carbs": 2.0,
+  "fat": 15.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Dinuguan",
+  "kcal": 210.0,
+  "protein": 15.0,
+  "carbs": 4.0,
+  "fat": 15.0,
+  "fiber": 0.3,
+  "sugar": 1.0
+ },
+ {
+  "name": "Donut, glazed",
+  "kcal": 421.0,
+  "protein": 5.0,
+  "carbs": 51.0,
+  "fat": 22.0,
+  "fiber": 1.5,
+  "sugar": 23.0
+ },
+ {
+  "name": "Dragon fruit",
+  "kcal": 60.0,
+  "protein": 1.2,
+  "carbs": 13.0,
+  "fat": 0.0,
+  "fiber": 3.0,
+  "sugar": 8.0
+ },
+ {
+  "name": "Dried mango",
+  "kcal": 319.0,
+  "protein": 2.5,
+  "carbs": 78.0,
+  "fat": 1.2,
+  "fiber": 2.4,
+  "sugar": 66.0
+ },
+ {
+  "name": "Duck, roasted",
+  "kcal": 337.0,
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 28.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Dumplings, steamed",
+  "kcal": 200.0,
+  "protein": 8.0,
+  "carbs": 25.0,
+  "fat": 7.0,
+  "fiber": 1.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Durian",
+  "kcal": 147.0,
+  "protein": 1.5,
+  "carbs": 27.0,
+  "fat": 5.3,
+  "fiber": 3.8,
+  "sugar": 19.0
+ },
+ {
+  "name": "Edamame",
+  "kcal": 121.0,
+  "protein": 12.0,
+  "carbs": 9.0,
+  "fat": 5.0,
+  "fiber": 5.0,
+  "sugar": 2.2
+ },
+ {
+  "name": "Edamame / soybeans, cooked",
+  "kcal": 173.0,
+  "protein": 16.6,
+  "carbs": 10.0,
+  "fat": 9.0,
+  "fiber": 6.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Egg tart",
+  "kcal": 300.0,
+  "protein": 5.5,
+  "carbs": 35.0,
+  "fat": 16.0,
+  "fiber": 0.5,
+  "sugar": 18.0
+ },
+ {
+  "name": "Egg white",
+  "kcal": 52.0,
+  "protein": 11.0,
+  "carbs": 0.7,
+  "fat": 0.2,
+  "fiber": 0.0,
+  "sugar": 0.7
+ },
+ {
+  "name": "Egg, fried",
+  "kcal": 196.0,
+  "protein": 13.6,
+  "carbs": 0.8,
+  "fat": 15.0,
+  "fiber": 0.0,
+  "sugar": 0.4
+ },
+ {
+  "name": "Egg, whole, boiled",
+  "kcal": 155.0,
+  "protein": 12.6,
+  "carbs": 1.1,
+  "fat": 10.6,
+  "fiber": 0.0,
+  "sugar": 1.1
+ },
+ {
+  "name": "Eggplant, grilled",
+  "kcal": 35.0,
+  "protein": 0.8,
+  "carbs": 8.7,
+  "fat": 0.2,
+  "fiber": 2.5,
+  "sugar": 3.2
+ },
+ {
+  "name": "Embutido",
+  "kcal": 250.0,
+  "protein": 14.0,
+  "carbs": 9.0,
+  "fat": 18.0,
+  "fiber": 0.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Energy drink",
+  "kcal": 45.0,
+  "protein": 0.0,
+  "carbs": 11.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 11.0
+ },
+ {
+  "name": "Ensaymada",
+  "kcal": 380.0,
+  "protein": 8.0,
+  "carbs": 50.0,
+  "fat": 17.0,
+  "fiber": 1.5,
+  "sugar": 15.0
+ },
+ {
+  "name": "Ensaymada (cheese, buttercream)",
+  "kcal": 400.0,
+  "protein": 8.0,
+  "carbs": 48.0,
+  "fat": 20.0,
+  "fiber": 1.4,
+  "sugar": 18.0
+ },
+ {
+  "name": "Evaporated milk",
+  "kcal": 134.0,
+  "protein": 6.8,
+  "carbs": 10.0,
+  "fat": 7.6,
+  "fiber": 0.0,
+  "sugar": 10.0
+ },
+ {
+  "name": "Falafel",
+  "kcal": 333.0,
+  "protein": 13.0,
+  "carbs": 32.0,
+  "fat": 18.0,
+  "fiber": 5.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Feta cheese",
+  "kcal": 264.0,
+  "protein": 14.0,
+  "carbs": 4.0,
+  "fat": 21.0,
+  "fiber": 0.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Fettuccine alfredo",
+  "kcal": 220.0,
+  "protein": 7.0,
+  "carbs": 22.0,
+  "fat": 12.0,
+  "fiber": 1.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Fish and chips",
+  "kcal": 210.0,
+  "protein": 10.0,
+  "carbs": 20.0,
+  "fat": 10.0,
+  "fiber": 1.5,
+  "sugar": 0.5
+ },
+ {
+  "name": "Fish fillet sandwich",
+  "kcal": 260.0,
+  "protein": 11.0,
+  "carbs": 29.0,
+  "fat": 11.0,
+  "fiber": 1.2,
+  "sugar": 4.0
+ },
+ {
+  "name": "Fish sauce (patis)",
+  "kcal": 35.0,
+  "protein": 5.0,
+  "carbs": 3.6,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 3.6
+ },
+ {
+  "name": "Fishball",
+  "kcal": 200.0,
+  "protein": 8.0,
+  "carbs": 25.0,
+  "fat": 7.0,
+  "fiber": 0.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Flaxseeds",
+  "kcal": 534.0,
+  "protein": 18.0,
+  "carbs": 29.0,
+  "fat": 42.0,
+  "fiber": 27.0,
+  "sugar": 1.6
+ },
+ {
+  "name": "Flour tortilla",
+  "kcal": 310.0,
+  "protein": 8.5,
+  "carbs": 50.0,
+  "fat": 8.0,
+  "fiber": 3.5,
+  "sugar": 2.5
+ },
+ {
+  "name": "Frappuccino (coffee)",
+  "kcal": 80.0,
+  "protein": 1.4,
+  "carbs": 14.0,
+  "fat": 2.0,
+  "fiber": 0.0,
+  "sugar": 13.0
+ },
+ {
+  "name": "French fries",
+  "kcal": 312.0,
+  "protein": 3.4,
+  "carbs": 41.0,
+  "fat": 15.0,
+  "fiber": 3.8,
+  "sugar": 0.3
+ },
+ {
+  "name": "French toast",
+  "kcal": 230.0,
+  "protein": 8.0,
+  "carbs": 25.0,
+  "fat": 11.0,
+  "fiber": 1.0,
+  "sugar": 8.0
+ },
+ {
+  "name": "Fresh spring roll (goi cuon)",
+  "kcal": 120.0,
+  "protein": 6.0,
+  "carbs": 19.0,
+  "fat": 2.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Fried chicken",
+  "kcal": 246.0,
+  "protein": 24.0,
+  "carbs": 8.0,
+  "fat": 13.0,
+  "fiber": 0.4,
+  "sugar": 0.0
+ },
+ {
+  "name": "Fried chicken drumstick",
+  "kcal": 250.0,
+  "protein": 19.0,
+  "carbs": 8.0,
+  "fat": 15.0,
+  "fiber": 0.4,
+  "sugar": 0.0
+ },
+ {
+  "name": "Fried chicken skin (chicharon manok)",
+  "kcal": 545.0,
+  "protein": 30.0,
+  "carbs": 5.0,
+  "fat": 45.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Fried fish fillet",
+  "kcal": 230.0,
+  "protein": 15.0,
+  "carbs": 15.0,
+  "fat": 12.0,
+  "fiber": 0.6,
+  "sugar": 1.0
+ },
+ {
+  "name": "Fried rice (yangzhou)",
+  "kcal": 170.0,
+  "protein": 5.0,
+  "carbs": 25.0,
+  "fat": 5.5,
+  "fiber": 0.6,
+  "sugar": 0.8
+ },
+ {
+  "name": "Fruit smoothie",
+  "kcal": 60.0,
+  "protein": 1.0,
+  "carbs": 13.0,
+  "fat": 0.5,
+  "fiber": 1.2,
+  "sugar": 10.0
+ },
+ {
+  "name": "Full English breakfast (mixed)",
+  "kcal": 210.0,
+  "protein": 11.0,
+  "carbs": 8.0,
+  "fat": 15.0,
+  "fiber": 1.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Gado-gado",
+  "kcal": 130.0,
+  "protein": 6.0,
+  "carbs": 10.0,
+  "fat": 8.0,
+  "fiber": 3.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Garlic",
+  "kcal": 149.0,
+  "protein": 6.4,
+  "carbs": 33.0,
+  "fat": 0.5,
+  "fiber": 2.1,
+  "sugar": 1.0
+ },
+ {
+  "name": "Garlic bread",
+  "kcal": 350.0,
+  "protein": 8.0,
+  "carbs": 42.0,
+  "fat": 17.0,
+  "fiber": 2.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Garlic fried rice (sinangag)",
+  "kcal": 180.0,
+  "protein": 3.2,
+  "carbs": 30.0,
+  "fat": 5.0,
+  "fiber": 0.5,
+  "sugar": 0.2
+ },
+ {
+  "name": "Gelato",
+  "kcal": 200.0,
+  "protein": 3.5,
+  "carbs": 28.0,
+  "fat": 8.0,
+  "fiber": 0.5,
+  "sugar": 24.0
+ },
+ {
+  "name": "Ginataang gulay",
+  "kcal": 120.0,
+  "protein": 2.5,
+  "carbs": 9.0,
+  "fat": 9.0,
+  "fiber": 2.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Ginataang manok",
+  "kcal": 190.0,
+  "protein": 14.0,
+  "carbs": 4.0,
+  "fat": 13.0,
+  "fiber": 0.8,
+  "sugar": 2.0
+ },
+ {
+  "name": "Ginisang ampalaya with egg",
+  "kcal": 95.0,
+  "protein": 5.0,
+  "carbs": 5.0,
+  "fat": 6.0,
+  "fiber": 2.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Ginisang monggo",
+  "kcal": 110.0,
+  "protein": 7.0,
+  "carbs": 14.0,
+  "fat": 3.0,
+  "fiber": 5.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Glutinous rice, cooked",
+  "kcal": 97.0,
+  "protein": 2.0,
+  "carbs": 21.0,
+  "fat": 0.2,
+  "fiber": 1.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Goto",
+  "kcal": 90.0,
+  "protein": 5.0,
+  "carbs": 12.0,
+  "fat": 2.5,
+  "fiber": 0.3,
+  "sugar": 0.3
+ },
+ {
+  "name": "Granola",
+  "kcal": 471.0,
+  "protein": 10.0,
+  "carbs": 64.0,
+  "fat": 20.0,
+  "fiber": 5.0,
+  "sugar": 25.0
+ },
+ {
+  "name": "Granola bar",
+  "kcal": 470.0,
+  "protein": 10.0,
+  "carbs": 64.0,
+  "fat": 20.0,
+  "fiber": 5.0,
+  "sugar": 28.0
+ },
+ {
+  "name": "Grapes",
+  "kcal": 69.0,
+  "protein": 0.7,
+  "carbs": 18.0,
+  "fat": 0.2,
+  "fiber": 0.9,
+  "sugar": 15.5
+ },
+ {
+  "name": "Gravy",
+  "kcal": 50.0,
+  "protein": 1.5,
+  "carbs": 5.0,
+  "fat": 2.5,
+  "fiber": 0.3,
+  "sugar": 0.5
+ },
+ {
+  "name": "Greek salad",
+  "kcal": 90.0,
+  "protein": 3.0,
+  "carbs": 5.0,
+  "fat": 7.0,
+  "fiber": 1.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Greek yogurt, plain nonfat",
+  "kcal": 59.0,
+  "protein": 10.0,
+  "carbs": 3.6,
+  "fat": 0.4,
+  "fiber": 0.0,
+  "sugar": 3.2
+ },
+ {
+  "name": "Green curry chicken",
+  "kcal": 150.0,
+  "protein": 10.0,
+  "carbs": 5.0,
+  "fat": 10.0,
+  "fiber": 1.0,
+  "sugar": 2.5
+ },
+ {
+  "name": "Green mango",
+  "kcal": 60.0,
+  "protein": 0.5,
+  "carbs": 15.0,
+  "fat": 0.3,
+  "fiber": 1.6,
+  "sugar": 10.0
+ },
+ {
+  "name": "Green peas",
+  "kcal": 81.0,
+  "protein": 5.4,
+  "carbs": 14.5,
+  "fat": 0.4,
+  "fiber": 5.1,
+  "sugar": 5.7
+ },
+ {
+  "name": "Grilled cheese sandwich",
+  "kcal": 330.0,
+  "protein": 12.0,
+  "carbs": 30.0,
+  "fat": 18.0,
+  "fiber": 1.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Ground chicken, cooked",
+  "kcal": 189.0,
+  "protein": 23.0,
+  "carbs": 0.0,
+  "fat": 10.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Ground pork, cooked",
+  "kcal": 297.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 21.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Guacamole",
+  "kcal": 160.0,
+  "protein": 2.0,
+  "carbs": 9.0,
+  "fat": 14.7,
+  "fiber": 6.5,
+  "sugar": 0.7
+ },
+ {
+  "name": "Guava (bayabas)",
+  "kcal": 68.0,
+  "protein": 2.6,
+  "carbs": 14.0,
+  "fat": 1.0,
+  "fiber": 5.4,
+  "sugar": 9.0
+ },
+ {
+  "name": "Gummy candy",
+  "kcal": 330.0,
+  "protein": 6.0,
+  "carbs": 77.0,
+  "fat": 0.2,
+  "fiber": 0.0,
+  "sugar": 46.0
+ },
+ {
+  "name": "Gyoza, pan-fried",
+  "kcal": 210.0,
+  "protein": 8.0,
+  "carbs": 22.0,
+  "fat": 10.0,
+  "fiber": 1.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Gyro (pita wrap)",
+  "kcal": 220.0,
+  "protein": 12.0,
+  "carbs": 22.0,
+  "fat": 9.0,
+  "fiber": 1.2,
+  "sugar": 2.0
+ },
+ {
+  "name": "Gyudon (beef bowl)",
+  "kcal": 160.0,
+  "protein": 7.0,
+  "carbs": 22.0,
+  "fat": 5.0,
+  "fiber": 0.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Hainanese chicken rice",
+  "kcal": 190.0,
+  "protein": 10.0,
+  "carbs": 22.0,
+  "fat": 7.0,
+  "fiber": 0.3,
+  "sugar": 0.5
+ },
+ {
+  "name": "Hakaw (shrimp dumpling)",
+  "kcal": 170.0,
+  "protein": 8.0,
+  "carbs": 20.0,
+  "fat": 6.0,
+  "fiber": 0.6,
+  "sugar": 1.0
+ },
+ {
+  "name": "Halo-halo",
+  "kcal": 160.0,
+  "protein": 3.0,
+  "carbs": 30.0,
+  "fat": 3.5,
+  "fiber": 1.2,
+  "sugar": 25.0
+ },
+ {
+  "name": "Halo-halo special",
+  "kcal": 180.0,
+  "protein": 3.0,
+  "carbs": 33.0,
+  "fat": 4.0,
+  "fiber": 1.2,
+  "sugar": 27.0
+ },
+ {
+  "name": "Ham",
+  "kcal": 145.0,
+  "protein": 21.0,
+  "carbs": 1.5,
+  "fat": 5.5,
+  "fiber": 0.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Hamburger (with bun)",
+  "kcal": 254.0,
+  "protein": 13.0,
+  "carbs": 29.0,
+  "fat": 10.0,
+  "fiber": 1.5,
+  "sugar": 5.5
+ },
+ {
+  "name": "Hash brown",
+  "kcal": 290.0,
+  "protein": 2.7,
+  "carbs": 31.0,
+  "fat": 17.0,
+  "fiber": 2.8,
+  "sugar": 0.5
+ },
+ {
+  "name": "Heavy cream",
+  "kcal": 340.0,
+  "protein": 2.8,
+  "carbs": 2.7,
+  "fat": 36.0,
+  "fiber": 0.0,
+  "sugar": 2.9
+ },
+ {
+  "name": "Honey",
+  "kcal": 304.0,
+  "protein": 0.3,
+  "carbs": 82.0,
+  "fat": 0.0,
+  "fiber": 0.2,
+  "sugar": 82.0
+ },
+ {
+  "name": "Hopia",
+  "kcal": 380.0,
+  "protein": 6.0,
+  "carbs": 55.0,
+  "fat": 15.0,
+  "fiber": 2.0,
+  "sugar": 20.0
+ },
+ {
+  "name": "Hot and sour soup",
+  "kcal": 40.0,
+  "protein": 2.5,
+  "carbs": 4.5,
+  "fat": 1.3,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Hot chocolate",
+  "kcal": 77.0,
+  "protein": 3.5,
+  "carbs": 11.0,
+  "fat": 2.3,
+  "fiber": 1.0,
+  "sugar": 9.0
+ },
+ {
+  "name": "Hotdog",
+  "kcal": 290.0,
+  "protein": 10.5,
+  "carbs": 4.0,
+  "fat": 26.0,
+  "fiber": 0.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Hotdog sandwich",
+  "kcal": 250.0,
+  "protein": 9.5,
+  "carbs": 24.0,
+  "fat": 13.0,
+  "fiber": 1.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Hotsilog",
+  "kcal": 200.0,
+  "protein": 7.0,
+  "carbs": 24.0,
+  "fat": 9.0,
+  "fiber": 0.3,
+  "sugar": 2.0
+ },
+ {
+  "name": "Hummus",
+  "kcal": 166.0,
+  "protein": 8.0,
+  "carbs": 14.0,
+  "fat": 9.6,
+  "fiber": 6.0,
+  "sugar": 0.3
+ },
+ {
+  "name": "Ice cream, vanilla",
+  "kcal": 207.0,
+  "protein": 3.5,
+  "carbs": 24.0,
+  "fat": 11.0,
+  "fiber": 0.7,
+  "sugar": 21.0
+ },
+ {
+  "name": "Iced tea, sweetened",
+  "kcal": 35.0,
+  "protein": 0.0,
+  "carbs": 9.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 8.5
+ },
+ {
+  "name": "Inihaw na liempo",
+  "kcal": 390.0,
+  "protein": 16.0,
+  "carbs": 3.0,
+  "fat": 35.0,
+  "fiber": 0.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Instant noodles, cooked",
+  "kcal": 138.0,
+  "protein": 3.2,
+  "carbs": 19.5,
+  "fat": 5.2,
+  "fiber": 0.9,
+  "sugar": 0.5
+ },
+ {
+  "name": "Isaw (grilled chicken intestine)",
+  "kcal": 230.0,
+  "protein": 16.0,
+  "carbs": 8.0,
+  "fat": 15.0,
+  "fiber": 0.0,
+  "sugar": 6.0
+ },
+ {
+  "name": "Itlog na maalat (salted egg)",
+  "kcal": 185.0,
+  "protein": 14.0,
+  "carbs": 1.5,
+  "fat": 14.0,
+  "fiber": 0.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Jackfruit (langka)",
+  "kcal": 95.0,
+  "protein": 1.7,
+  "carbs": 23.0,
+  "fat": 0.6,
+  "fiber": 1.5,
+  "sugar": 19.0
+ },
+ {
+  "name": "Jam / fruit preserves",
+  "kcal": 278.0,
+  "protein": 0.4,
+  "carbs": 69.0,
+  "fat": 0.1,
+  "fiber": 1.0,
+  "sugar": 49.0
+ },
+ {
+  "name": "Japanese curry rice",
+  "kcal": 150.0,
+  "protein": 4.0,
+  "carbs": 22.0,
+  "fat": 5.0,
+  "fiber": 1.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Japchae",
+  "kcal": 150.0,
+  "protein": 3.0,
+  "carbs": 25.0,
+  "fat": 4.5,
+  "fiber": 1.0,
+  "sugar": 5.0
+ },
+ {
+  "name": "Kakanin bibingkang malagkit",
+  "kcal": 280.0,
+  "protein": 3.0,
+  "carbs": 50.0,
+  "fat": 8.0,
+  "fiber": 1.0,
+  "sugar": 20.0
+ },
+ {
+  "name": "Kalderetang kambing",
+  "kcal": 190.0,
+  "protein": 15.0,
+  "carbs": 5.0,
+  "fat": 12.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Kale",
+  "kcal": 49.0,
+  "protein": 4.3,
+  "carbs": 8.8,
+  "fat": 0.9,
+  "fiber": 3.6,
+  "sugar": 2.3
+ },
+ {
+  "name": "Kangkong, cooked",
+  "kcal": 20.0,
+  "protein": 2.6,
+  "carbs": 3.1,
+  "fat": 0.2,
+  "fiber": 1.9,
+  "sugar": 0.4
+ },
+ {
+  "name": "Kare-kare",
+  "kcal": 190.0,
+  "protein": 12.0,
+  "carbs": 6.0,
+  "fat": 13.0,
+  "fiber": 1.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Katsudon",
+  "kcal": 200.0,
+  "protein": 9.0,
+  "carbs": 25.0,
+  "fat": 7.0,
+  "fiber": 0.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Kesong puti",
+  "kcal": 180.0,
+  "protein": 14.0,
+  "carbs": 2.0,
+  "fat": 13.0,
+  "fiber": 0.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Ketchup",
+  "kcal": 112.0,
+  "protein": 1.2,
+  "carbs": 26.0,
+  "fat": 0.1,
+  "fiber": 0.3,
+  "sugar": 21.0
+ },
+ {
+  "name": "Kidney beans, cooked",
+  "kcal": 127.0,
+  "protein": 8.7,
+  "carbs": 22.8,
+  "fat": 0.5,
+  "fiber": 6.4,
+  "sugar": 0.3
+ },
+ {
+  "name": "Kikiam",
+  "kcal": 230.0,
+  "protein": 9.0,
+  "carbs": 20.0,
+  "fat": 12.0,
+  "fiber": 0.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Kimbap",
+  "kcal": 150.0,
+  "protein": 5.0,
+  "carbs": 25.0,
+  "fat": 3.5,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Kimchi",
+  "kcal": 15.0,
+  "protein": 1.1,
+  "carbs": 2.4,
+  "fat": 0.5,
+  "fiber": 1.6,
+  "sugar": 1.1
+ },
+ {
+  "name": "Kimchi jjigae",
+  "kcal": 60.0,
+  "protein": 4.5,
+  "carbs": 3.5,
+  "fat": 3.5,
+  "fiber": 1.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Kinilaw na tanigue",
+  "kcal": 110.0,
+  "protein": 19.0,
+  "carbs": 4.0,
+  "fat": 2.0,
+  "fiber": 0.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Kiwi",
+  "kcal": 61.0,
+  "protein": 1.1,
+  "carbs": 14.7,
+  "fat": 0.5,
+  "fiber": 3.0,
+  "sugar": 9.0
+ },
+ {
+  "name": "Korean fried chicken",
+  "kcal": 290.0,
+  "protein": 18.0,
+  "carbs": 14.0,
+  "fat": 18.0,
+  "fiber": 0.4,
+  "sugar": 5.0
+ },
+ {
+  "name": "Kung pao chicken",
+  "kcal": 190.0,
+  "protein": 15.0,
+  "carbs": 8.0,
+  "fat": 11.0,
+  "fiber": 1.3,
+  "sugar": 4.0
+ },
+ {
+  "name": "Kutsinta",
+  "kcal": 190.0,
+  "protein": 1.0,
+  "carbs": 45.0,
+  "fat": 0.3,
+  "fiber": 0.3,
+  "sugar": 20.0
+ },
+ {
+  "name": "Kwek-kwek",
+  "kcal": 260.0,
+  "protein": 9.0,
+  "carbs": 25.0,
+  "fat": 14.0,
+  "fiber": 0.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Labanos (radish)",
+  "kcal": 16.0,
+  "protein": 0.7,
+  "carbs": 3.4,
+  "fat": 0.1,
+  "fiber": 1.6,
+  "sugar": 1.9
+ },
+ {
+  "name": "Laing",
+  "kcal": 180.0,
+  "protein": 4.0,
+  "carbs": 8.0,
+  "fat": 15.5,
+  "fiber": 4.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Laksa",
+  "kcal": 110.0,
+  "protein": 5.0,
+  "carbs": 11.0,
+  "fat": 5.0,
+  "fiber": 0.8,
+  "sugar": 1.5
+ },
+ {
+  "name": "Lamb chop, cooked",
+  "kcal": 294.0,
+  "protein": 25.0,
+  "carbs": 0.0,
+  "fat": 21.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Lanzones",
+  "kcal": 57.0,
+  "protein": 0.9,
+  "carbs": 14.4,
+  "fat": 0.2,
+  "fiber": 1.1,
+  "sugar": 12.0
+ },
+ {
+  "name": "Lasagna",
+  "kcal": 160.0,
+  "protein": 9.0,
+  "carbs": 13.0,
+  "fat": 8.0,
+  "fiber": 1.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Latte",
+  "kcal": 56.0,
+  "protein": 3.0,
+  "carbs": 4.5,
+  "fat": 3.0,
+  "fiber": 0.0,
+  "sugar": 4.5
+ },
+ {
+  "name": "Leche flan",
+  "kcal": 220.0,
+  "protein": 6.0,
+  "carbs": 30.0,
+  "fat": 8.0,
+  "fiber": 0.0,
+  "sugar": 29.0
+ },
+ {
+  "name": "Lechon (roast pig)",
+  "kcal": 400.0,
+  "protein": 20.0,
+  "carbs": 0.0,
+  "fat": 35.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Lechon kawali",
+  "kcal": 480.0,
+  "protein": 15.0,
+  "carbs": 2.0,
+  "fat": 46.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Lentils, cooked",
+  "kcal": 116.0,
+  "protein": 9.0,
+  "carbs": 20.0,
+  "fat": 0.4,
+  "fiber": 7.9,
+  "sugar": 1.8
+ },
+ {
+  "name": "Lettuce",
+  "kcal": 15.0,
+  "protein": 1.4,
+  "carbs": 2.9,
+  "fat": 0.2,
+  "fiber": 1.3,
+  "sugar": 0.8
+ },
+ {
+  "name": "Lomi",
+  "kcal": 95.0,
+  "protein": 5.0,
+  "carbs": 12.0,
+  "fat": 3.0,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Longganisa",
+  "kcal": 320.0,
+  "protein": 14.0,
+  "carbs": 10.0,
+  "fat": 25.0,
+  "fiber": 0.0,
+  "sugar": 8.0
+ },
+ {
+  "name": "Longganisang hamonado",
+  "kcal": 340.0,
+  "protein": 14.0,
+  "carbs": 18.0,
+  "fat": 24.0,
+  "fiber": 0.0,
+  "sugar": 14.0
+ },
+ {
+  "name": "Longsilog",
+  "kcal": 220.0,
+  "protein": 8.0,
+  "carbs": 24.0,
+  "fat": 10.0,
+  "fiber": 0.3,
+  "sugar": 5.0
+ },
+ {
+  "name": "Lugaw",
+  "kcal": 60.0,
+  "protein": 1.2,
+  "carbs": 13.0,
+  "fat": 0.2,
+  "fiber": 0.2,
+  "sugar": 0.0
+ },
+ {
+  "name": "Lumpia shanghai, fried",
+  "kcal": 290.0,
+  "protein": 11.0,
+  "carbs": 22.0,
+  "fat": 18.0,
+  "fiber": 1.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Lumpiang sariwa",
+  "kcal": 120.0,
+  "protein": 4.0,
+  "carbs": 15.0,
+  "fat": 5.0,
+  "fiber": 2.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Lumpiang ubod",
+  "kcal": 140.0,
+  "protein": 4.0,
+  "carbs": 16.0,
+  "fat": 7.0,
+  "fiber": 2.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Lychee",
+  "kcal": 66.0,
+  "protein": 0.8,
+  "carbs": 16.5,
+  "fat": 0.4,
+  "fiber": 1.3,
+  "sugar": 15.0
+ },
+ {
+  "name": "Mac and cheese",
+  "kcal": 165.0,
+  "protein": 6.5,
+  "carbs": 19.0,
+  "fat": 7.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Macaroni, cooked",
+  "kcal": 158.0,
+  "protein": 5.8,
+  "carbs": 31.0,
+  "fat": 0.9,
+  "fiber": 1.8,
+  "sugar": 0.6
+ },
+ {
+  "name": "Mackerel, cooked",
+  "kcal": 262.0,
+  "protein": 24.0,
+  "carbs": 0.0,
+  "fat": 18.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Mais con yelo",
+  "kcal": 130.0,
+  "protein": 2.0,
+  "carbs": 25.0,
+  "fat": 3.0,
+  "fiber": 1.2,
+  "sugar": 20.0
+ },
+ {
+  "name": "Maja blanca",
+  "kcal": 180.0,
+  "protein": 1.5,
+  "carbs": 30.0,
+  "fat": 6.5,
+  "fiber": 0.6,
+  "sugar": 18.0
+ },
+ {
+  "name": "Malunggay leaves",
+  "kcal": 64.0,
+  "protein": 9.4,
+  "carbs": 8.3,
+  "fat": 1.4,
+  "fiber": 2.0,
+  "sugar": 0.7
+ },
+ {
+  "name": "Mami (chicken)",
+  "kcal": 80.0,
+  "protein": 5.0,
+  "carbs": 11.0,
+  "fat": 2.0,
+  "fiber": 0.4,
+  "sugar": 0.6
+ },
+ {
+  "name": "Mamon",
+  "kcal": 330.0,
+  "protein": 6.0,
+  "carbs": 50.0,
+  "fat": 11.0,
+  "fiber": 0.5,
+  "sugar": 30.0
+ },
+ {
+  "name": "Mango shake",
+  "kcal": 80.0,
+  "protein": 0.8,
+  "carbs": 18.0,
+  "fat": 0.6,
+  "fiber": 0.9,
+  "sugar": 16.0
+ },
+ {
+  "name": "Mango sticky rice",
+  "kcal": 240.0,
+  "protein": 3.0,
+  "carbs": 45.0,
+  "fat": 6.0,
+  "fiber": 1.2,
+  "sugar": 18.0
+ },
+ {
+  "name": "Mango, ripe",
+  "kcal": 60.0,
+  "protein": 0.8,
+  "carbs": 15.0,
+  "fat": 0.4,
+  "fiber": 1.6,
+  "sugar": 13.7
+ },
+ {
+  "name": "Maple syrup",
+  "kcal": 260.0,
+  "protein": 0.0,
+  "carbs": 67.0,
+  "fat": 0.1,
+  "fiber": 0.0,
+  "sugar": 60.0
+ },
+ {
+  "name": "Mapo tofu",
+  "kcal": 120.0,
+  "protein": 7.0,
+  "carbs": 4.0,
+  "fat": 8.5,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Margherita pizza",
+  "kcal": 250.0,
+  "protein": 11.0,
+  "carbs": 30.0,
+  "fat": 9.0,
+  "fiber": 1.8,
+  "sugar": 3.5
+ },
+ {
+  "name": "Maruya",
+  "kcal": 260.0,
+  "protein": 2.0,
+  "carbs": 40.0,
+  "fat": 10.0,
+  "fiber": 2.0,
+  "sugar": 15.0
+ },
+ {
+  "name": "Mashed potatoes",
+  "kcal": 105.0,
+  "protein": 2.0,
+  "carbs": 15.0,
+  "fat": 4.2,
+  "fiber": 1.5,
+  "sugar": 1.3
+ },
+ {
+  "name": "Massaman curry",
+  "kcal": 170.0,
+  "protein": 9.0,
+  "carbs": 10.0,
+  "fat": 11.0,
+  "fiber": 1.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Mayonnaise",
+  "kcal": 680.0,
+  "protein": 1.0,
+  "carbs": 0.6,
+  "fat": 75.0,
+  "fiber": 0.0,
+  "sugar": 0.6
+ },
+ {
+  "name": "Melon (cantaloupe)",
+  "kcal": 34.0,
+  "protein": 0.8,
+  "carbs": 8.2,
+  "fat": 0.2,
+  "fiber": 0.9,
+  "sugar": 7.9
+ },
+ {
+  "name": "Menudo",
+  "kcal": 150.0,
+  "protein": 10.0,
+  "carbs": 8.0,
+  "fat": 9.0,
+  "fiber": 1.2,
+  "sugar": 3.0
+ },
+ {
+  "name": "Milk tea with pearls",
+  "kcal": 90.0,
+  "protein": 0.8,
+  "carbs": 17.0,
+  "fat": 2.2,
+  "fiber": 0.2,
+  "sugar": 12.0
+ },
+ {
+  "name": "Milk, skim",
+  "kcal": 34.0,
+  "protein": 3.4,
+  "carbs": 5.0,
+  "fat": 0.1,
+  "fiber": 0.0,
+  "sugar": 5.0
+ },
+ {
+  "name": "Milk, whole",
+  "kcal": 61.0,
+  "protein": 3.2,
+  "carbs": 4.8,
+  "fat": 3.3,
+  "fiber": 0.0,
+  "sugar": 5.0
+ },
+ {
+  "name": "Milkshake, vanilla",
+  "kcal": 112.0,
+  "protein": 3.9,
+  "carbs": 18.0,
+  "fat": 3.0,
+  "fiber": 0.0,
+  "sugar": 17.0
+ },
+ {
+  "name": "Miso soup",
+  "kcal": 40.0,
+  "protein": 3.0,
+  "carbs": 4.0,
+  "fat": 1.3,
+  "fiber": 0.6,
+  "sugar": 1.0
+ },
+ {
+  "name": "Mixed salad greens",
+  "kcal": 17.0,
+  "protein": 1.4,
+  "carbs": 3.3,
+  "fat": 0.2,
+  "fiber": 2.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Monay",
+  "kcal": 280.0,
+  "protein": 8.0,
+  "carbs": 52.0,
+  "fat": 4.5,
+  "fiber": 2.0,
+  "sugar": 6.0
+ },
+ {
+  "name": "Mozzarella",
+  "kcal": 280.0,
+  "protein": 28.0,
+  "carbs": 3.0,
+  "fat": 17.0,
+  "fiber": 0.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Muffin, blueberry",
+  "kcal": 375.0,
+  "protein": 5.5,
+  "carbs": 54.0,
+  "fat": 15.0,
+  "fiber": 1.5,
+  "sugar": 28.0
+ },
+ {
+  "name": "Mung beans (monggo), cooked",
+  "kcal": 105.0,
+  "protein": 7.0,
+  "carbs": 19.0,
+  "fat": 0.4,
+  "fiber": 7.6,
+  "sugar": 2.0
+ },
+ {
+  "name": "Mushrooms",
+  "kcal": 22.0,
+  "protein": 3.1,
+  "carbs": 3.3,
+  "fat": 0.3,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Mussels (tahong), cooked",
+  "kcal": 172.0,
+  "protein": 24.0,
+  "carbs": 7.0,
+  "fat": 4.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Naan",
+  "kcal": 290.0,
+  "protein": 9.0,
+  "carbs": 50.0,
+  "fat": 5.5,
+  "fiber": 2.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Nachos with cheese",
+  "kcal": 310.0,
+  "protein": 8.0,
+  "carbs": 32.0,
+  "fat": 17.0,
+  "fiber": 3.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Nasi goreng",
+  "kcal": 170.0,
+  "protein": 5.5,
+  "carbs": 23.0,
+  "fat": 6.0,
+  "fiber": 0.8,
+  "sugar": 2.0
+ },
+ {
+  "name": "Nasi lemak",
+  "kcal": 210.0,
+  "protein": 5.0,
+  "carbs": 28.0,
+  "fat": 9.0,
+  "fiber": 1.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Nilagang baka",
+  "kcal": 85.0,
+  "protein": 8.0,
+  "carbs": 4.0,
+  "fat": 4.0,
+  "fiber": 1.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Nutella / hazelnut spread",
+  "kcal": 539.0,
+  "protein": 6.3,
+  "carbs": 57.0,
+  "fat": 31.0,
+  "fiber": 3.4,
+  "sugar": 56.0
+ },
+ {
+  "name": "Oat milk",
+  "kcal": 48.0,
+  "protein": 1.0,
+  "carbs": 7.0,
+  "fat": 1.5,
+  "fiber": 0.8,
+  "sugar": 4.0
+ },
+ {
+  "name": "Oatmeal, cooked",
+  "kcal": 71.0,
+  "protein": 2.5,
+  "carbs": 12.0,
+  "fat": 1.5,
+  "fiber": 1.7,
+  "sugar": 0.3
+ },
+ {
+  "name": "Okonomiyaki",
+  "kcal": 180.0,
+  "protein": 8.0,
+  "carbs": 17.0,
+  "fat": 9.0,
+  "fiber": 1.2,
+  "sugar": 3.0
+ },
+ {
+  "name": "Okra",
+  "kcal": 33.0,
+  "protein": 1.9,
+  "carbs": 7.5,
+  "fat": 0.2,
+  "fiber": 3.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Olive oil",
+  "kcal": 884.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Onigiri",
+  "kcal": 180.0,
+  "protein": 3.5,
+  "carbs": 38.0,
+  "fat": 0.6,
+  "fiber": 0.6,
+  "sugar": 0.5
+ },
+ {
+  "name": "Onion",
+  "kcal": 40.0,
+  "protein": 1.1,
+  "carbs": 9.3,
+  "fat": 0.1,
+  "fiber": 1.7,
+  "sugar": 4.2
+ },
+ {
+  "name": "Onion rings",
+  "kcal": 330.0,
+  "protein": 4.5,
+  "carbs": 37.0,
+  "fat": 18.0,
+  "fiber": 2.5,
+  "sugar": 5.0
+ },
+ {
+  "name": "Orange",
+  "kcal": 47.0,
+  "protein": 0.9,
+  "carbs": 11.8,
+  "fat": 0.1,
+  "fiber": 2.4,
+  "sugar": 9.4
+ },
+ {
+  "name": "Orange juice",
+  "kcal": 45.0,
+  "protein": 0.7,
+  "carbs": 10.4,
+  "fat": 0.2,
+  "fiber": 0.2,
+  "sugar": 8.4
+ },
+ {
+  "name": "Oyster sauce",
+  "kcal": 51.0,
+  "protein": 1.4,
+  "carbs": 11.0,
+  "fat": 0.3,
+  "fiber": 0.3,
+  "sugar": 8.0
+ },
+ {
+  "name": "Oysters, raw",
+  "kcal": 81.0,
+  "protein": 9.5,
+  "carbs": 4.7,
+  "fat": 2.3,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Pad kra pao (basil chicken)",
+  "kcal": 170.0,
+  "protein": 15.0,
+  "carbs": 6.0,
+  "fat": 10.0,
+  "fiber": 0.8,
+  "sugar": 3.0
+ },
+ {
+  "name": "Pad thai",
+  "kcal": 180.0,
+  "protein": 7.0,
+  "carbs": 25.0,
+  "fat": 6.0,
+  "fiber": 1.0,
+  "sugar": 7.0
+ },
+ {
+  "name": "Paksiw na bangus",
+  "kcal": 150.0,
+  "protein": 18.0,
+  "carbs": 2.0,
+  "fat": 8.0,
+  "fiber": 0.2,
+  "sugar": 1.0
+ },
+ {
+  "name": "Palak paneer",
+  "kcal": 160.0,
+  "protein": 7.0,
+  "carbs": 5.0,
+  "fat": 12.0,
+  "fiber": 2.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Palitaw",
+  "kcal": 240.0,
+  "protein": 3.0,
+  "carbs": 48.0,
+  "fat": 4.0,
+  "fiber": 1.2,
+  "sugar": 15.0
+ },
+ {
+  "name": "Pancakes",
+  "kcal": 227.0,
+  "protein": 6.4,
+  "carbs": 28.0,
+  "fat": 10.0,
+  "fiber": 0.9,
+  "sugar": 6.0
+ },
+ {
+  "name": "Pancakes with syrup",
+  "kcal": 260.0,
+  "protein": 5.0,
+  "carbs": 44.0,
+  "fat": 7.0,
+  "fiber": 0.9,
+  "sugar": 20.0
+ },
+ {
+  "name": "Pancit bihon",
+  "kcal": 150.0,
+  "protein": 5.0,
+  "carbs": 25.0,
+  "fat": 3.5,
+  "fiber": 1.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Pancit canton",
+  "kcal": 180.0,
+  "protein": 6.0,
+  "carbs": 25.0,
+  "fat": 6.0,
+  "fiber": 1.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Pancit habhab",
+  "kcal": 165.0,
+  "protein": 6.0,
+  "carbs": 26.0,
+  "fat": 4.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Pancit malabon",
+  "kcal": 175.0,
+  "protein": 8.0,
+  "carbs": 24.0,
+  "fat": 5.5,
+  "fiber": 1.2,
+  "sugar": 2.0
+ },
+ {
+  "name": "Pancit palabok",
+  "kcal": 170.0,
+  "protein": 7.0,
+  "carbs": 24.0,
+  "fat": 5.0,
+  "fiber": 1.0,
+  "sugar": 2.0
+ },
+ {
+  "name": "Pandan cake",
+  "kcal": 300.0,
+  "protein": 5.0,
+  "carbs": 45.0,
+  "fat": 11.0,
+  "fiber": 0.5,
+  "sugar": 28.0
+ },
+ {
+  "name": "Pandesal",
+  "kcal": 290.0,
+  "protein": 8.5,
+  "carbs": 54.0,
+  "fat": 4.5,
+  "fiber": 2.2,
+  "sugar": 6.0
+ },
+ {
+  "name": "Papaya",
+  "kcal": 43.0,
+  "protein": 0.5,
+  "carbs": 10.8,
+  "fat": 0.3,
+  "fiber": 1.7,
+  "sugar": 7.8
+ },
+ {
+  "name": "Parmesan cheese",
+  "kcal": 431.0,
+  "protein": 38.0,
+  "carbs": 4.0,
+  "fat": 29.0,
+  "fiber": 0.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Pastillas",
+  "kcal": 380.0,
+  "protein": 8.0,
+  "carbs": 60.0,
+  "fat": 12.0,
+  "fiber": 0.0,
+  "sugar": 55.0
+ },
+ {
+  "name": "Peach",
+  "kcal": 39.0,
+  "protein": 0.9,
+  "carbs": 9.5,
+  "fat": 0.3,
+  "fiber": 1.5,
+  "sugar": 8.4
+ },
+ {
+  "name": "Peanut butter",
+  "kcal": 588.0,
+  "protein": 25.0,
+  "carbs": 20.0,
+  "fat": 50.0,
+  "fiber": 6.0,
+  "sugar": 9.0
+ },
+ {
+  "name": "Peanuts",
+  "kcal": 567.0,
+  "protein": 25.8,
+  "carbs": 16.1,
+  "fat": 49.2,
+  "fiber": 8.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Pear",
+  "kcal": 57.0,
+  "protein": 0.4,
+  "carbs": 15.0,
+  "fat": 0.1,
+  "fiber": 3.1,
+  "sugar": 9.8
+ },
+ {
+  "name": "Pechay / bok choy",
+  "kcal": 13.0,
+  "protein": 1.5,
+  "carbs": 2.2,
+  "fat": 0.2,
+  "fiber": 1.0,
+  "sugar": 1.2
+ },
+ {
+  "name": "Peking duck",
+  "kcal": 340.0,
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 29.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Pepperoni pizza",
+  "kcal": 290.0,
+  "protein": 12.0,
+  "carbs": 30.0,
+  "fat": 13.0,
+  "fiber": 2.0,
+  "sugar": 3.8
+ },
+ {
+  "name": "Pesto pasta",
+  "kcal": 210.0,
+  "protein": 6.0,
+  "carbs": 25.0,
+  "fat": 10.0,
+  "fiber": 1.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Pho bo (beef pho)",
+  "kcal": 60.0,
+  "protein": 4.5,
+  "carbs": 7.0,
+  "fat": 1.5,
+  "fiber": 0.4,
+  "sugar": 0.6
+ },
+ {
+  "name": "Pinakbet",
+  "kcal": 65.0,
+  "protein": 2.5,
+  "carbs": 7.0,
+  "fat": 3.2,
+  "fiber": 2.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Pinaputok na tilapia",
+  "kcal": 150.0,
+  "protein": 20.0,
+  "carbs": 3.0,
+  "fat": 6.0,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Pineapple",
+  "kcal": 50.0,
+  "protein": 0.5,
+  "carbs": 13.1,
+  "fat": 0.1,
+  "fiber": 1.4,
+  "sugar": 9.9
+ },
+ {
+  "name": "Pineapple juice",
+  "kcal": 53.0,
+  "protein": 0.4,
+  "carbs": 13.0,
+  "fat": 0.1,
+  "fiber": 0.2,
+  "sugar": 10.0
+ },
+ {
+  "name": "Pistachios",
+  "kcal": 562.0,
+  "protein": 20.0,
+  "carbs": 28.0,
+  "fat": 45.0,
+  "fiber": 10.0,
+  "sugar": 7.7
+ },
+ {
+  "name": "Pita bread",
+  "kcal": 275.0,
+  "protein": 9.0,
+  "carbs": 56.0,
+  "fat": 1.2,
+  "fiber": 2.2,
+  "sugar": 1.3
+ },
+ {
+  "name": "Pizza, cheese",
+  "kcal": 266.0,
+  "protein": 11.0,
+  "carbs": 33.0,
+  "fat": 10.0,
+  "fiber": 2.3,
+  "sugar": 3.6
+ },
+ {
+  "name": "Pizza, Hawaiian",
+  "kcal": 240.0,
+  "protein": 11.0,
+  "carbs": 30.0,
+  "fat": 8.0,
+  "fiber": 1.6,
+  "sugar": 4.0
+ },
+ {
+  "name": "Plantain, fried",
+  "kcal": 260.0,
+  "protein": 1.5,
+  "carbs": 40.0,
+  "fat": 11.0,
+  "fiber": 2.3,
+  "sugar": 18.0
+ },
+ {
+  "name": "Pochero",
+  "kcal": 120.0,
+  "protein": 9.0,
+  "carbs": 9.0,
+  "fat": 5.0,
+  "fiber": 1.8,
+  "sugar": 3.0
+ },
+ {
+  "name": "Polvoron",
+  "kcal": 480.0,
+  "protein": 7.0,
+  "carbs": 60.0,
+  "fat": 24.0,
+  "fiber": 1.0,
+  "sugar": 35.0
+ },
+ {
+  "name": "Pomegranate",
+  "kcal": 83.0,
+  "protein": 1.7,
+  "carbs": 18.7,
+  "fat": 1.2,
+  "fiber": 4.0,
+  "sugar": 13.7
+ },
+ {
+  "name": "Popcorn, buttered",
+  "kcal": 500.0,
+  "protein": 9.0,
+  "carbs": 58.0,
+  "fat": 27.0,
+  "fiber": 10.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Pork adobo",
+  "kcal": 260.0,
+  "protein": 17.0,
+  "carbs": 3.0,
+  "fat": 20.0,
+  "fiber": 0.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Pork BBQ skewer",
+  "kcal": 250.0,
+  "protein": 18.0,
+  "carbs": 12.0,
+  "fat": 14.0,
+  "fiber": 0.0,
+  "sugar": 10.0
+ },
+ {
+  "name": "Pork belly (liempo), grilled",
+  "kcal": 420.0,
+  "protein": 14.0,
+  "carbs": 0.0,
+  "fat": 40.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Pork binagoongan",
+  "kcal": 330.0,
+  "protein": 15.0,
+  "carbs": 6.0,
+  "fat": 27.0,
+  "fiber": 0.5,
+  "sugar": 4.0
+ },
+ {
+  "name": "Pork chop, cooked",
+  "kcal": 231.0,
+  "protein": 27.0,
+  "carbs": 0.0,
+  "fat": 13.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Pork sinigang na hipon",
+  "kcal": 55.0,
+  "protein": 7.0,
+  "carbs": 3.0,
+  "fat": 1.5,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Pork tenderloin, cooked",
+  "kcal": 143.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 3.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Potato chips",
+  "kcal": 536.0,
+  "protein": 7.0,
+  "carbs": 53.0,
+  "fat": 35.0,
+  "fiber": 4.4,
+  "sugar": 0.3
+ },
+ {
+  "name": "Potato, boiled",
+  "kcal": 87.0,
+  "protein": 1.9,
+  "carbs": 20.0,
+  "fat": 0.1,
+  "fiber": 1.8,
+  "sugar": 0.9
+ },
+ {
+  "name": "Pretzels",
+  "kcal": 380.0,
+  "protein": 10.0,
+  "carbs": 80.0,
+  "fat": 3.0,
+  "fiber": 3.0,
+  "sugar": 2.8
+ },
+ {
+  "name": "Pritong galunggong",
+  "kcal": 220.0,
+  "protein": 23.0,
+  "carbs": 0.0,
+  "fat": 14.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Protein bar",
+  "kcal": 370.0,
+  "protein": 30.0,
+  "carbs": 40.0,
+  "fat": 10.0,
+  "fiber": 5.0,
+  "sugar": 15.0
+ },
+ {
+  "name": "Pumpkin seeds",
+  "kcal": 559.0,
+  "protein": 30.0,
+  "carbs": 11.0,
+  "fat": 49.0,
+  "fiber": 6.0,
+  "sugar": 1.4
+ },
+ {
+  "name": "Puto",
+  "kcal": 230.0,
+  "protein": 4.0,
+  "carbs": 50.0,
+  "fat": 1.5,
+  "fiber": 0.7,
+  "sugar": 20.0
+ },
+ {
+  "name": "Quesadilla (cheese)",
+  "kcal": 300.0,
+  "protein": 12.0,
+  "carbs": 27.0,
+  "fat": 16.0,
+  "fiber": 1.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Quiche lorraine",
+  "kcal": 280.0,
+  "protein": 10.0,
+  "carbs": 15.0,
+  "fat": 20.0,
+  "fiber": 0.6,
+  "sugar": 2.0
+ },
+ {
+  "name": "Quinoa, cooked",
+  "kcal": 120.0,
+  "protein": 4.4,
+  "carbs": 21.3,
+  "fat": 1.9,
+  "fiber": 2.8,
+  "sugar": 0.9
+ },
+ {
+  "name": "Raisins",
+  "kcal": 299.0,
+  "protein": 3.1,
+  "carbs": 79.0,
+  "fat": 0.5,
+  "fiber": 3.7,
+  "sugar": 59.0
+ },
+ {
+  "name": "Rambutan",
+  "kcal": 82.0,
+  "protein": 0.7,
+  "carbs": 21.0,
+  "fat": 0.2,
+  "fiber": 0.9,
+  "sugar": 15.0
+ },
+ {
+  "name": "Ramen with broth",
+  "kcal": 90.0,
+  "protein": 4.0,
+  "carbs": 12.0,
+  "fat": 3.0,
+  "fiber": 0.6,
+  "sugar": 1.0
+ },
+ {
+  "name": "Ramyeon, cooked",
+  "kcal": 130.0,
+  "protein": 3.0,
+  "carbs": 18.0,
+  "fat": 5.0,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Ranch dressing",
+  "kcal": 430.0,
+  "protein": 1.0,
+  "carbs": 6.0,
+  "fat": 45.0,
+  "fiber": 0.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Raspberries",
+  "kcal": 52.0,
+  "protein": 1.2,
+  "carbs": 12.0,
+  "fat": 0.7,
+  "fiber": 6.5,
+  "sugar": 4.4
+ },
+ {
+  "name": "Ratatouille",
+  "kcal": 60.0,
+  "protein": 1.5,
+  "carbs": 7.0,
+  "fat": 3.0,
+  "fiber": 2.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Red rice, cooked",
+  "kcal": 116.0,
+  "protein": 2.4,
+  "carbs": 25.0,
+  "fat": 0.9,
+  "fiber": 1.8,
+  "sugar": 0.3
+ },
+ {
+  "name": "Red wine",
+  "kcal": 85.0,
+  "protein": 0.1,
+  "carbs": 2.6,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 0.6
+ },
+ {
+  "name": "Refried beans",
+  "kcal": 91.0,
+  "protein": 5.5,
+  "carbs": 15.0,
+  "fat": 1.2,
+  "fiber": 5.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Relyenong bangus",
+  "kcal": 210.0,
+  "protein": 17.0,
+  "carbs": 6.0,
+  "fat": 13.0,
+  "fiber": 0.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Rendang beef",
+  "kcal": 250.0,
+  "protein": 21.0,
+  "carbs": 5.0,
+  "fat": 16.0,
+  "fiber": 1.2,
+  "sugar": 2.5
+ },
+ {
+  "name": "Rice crackers",
+  "kcal": 390.0,
+  "protein": 8.0,
+  "carbs": 82.0,
+  "fat": 3.0,
+  "fiber": 1.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Rice noodles, cooked",
+  "kcal": 108.0,
+  "protein": 1.8,
+  "carbs": 24.0,
+  "fat": 0.2,
+  "fiber": 1.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Risotto",
+  "kcal": 150.0,
+  "protein": 3.5,
+  "carbs": 22.0,
+  "fat": 5.0,
+  "fiber": 0.5,
+  "sugar": 0.6
+ },
+ {
+  "name": "Rolled oats, dry",
+  "kcal": 379.0,
+  "protein": 13.2,
+  "carbs": 67.7,
+  "fat": 6.5,
+  "fiber": 10.1,
+  "sugar": 1.0
+ },
+ {
+  "name": "Roti / chapati",
+  "kcal": 300.0,
+  "protein": 10.0,
+  "carbs": 50.0,
+  "fat": 7.5,
+  "fiber": 5.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Rum / whisky / vodka",
+  "kcal": 231.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Saba banana, boiled",
+  "kcal": 110.0,
+  "protein": 1.0,
+  "carbs": 28.0,
+  "fat": 0.2,
+  "fiber": 2.3,
+  "sugar": 14.0
+ },
+ {
+  "name": "Sago't gulaman",
+  "kcal": 70.0,
+  "protein": 0.0,
+  "carbs": 17.0,
+  "fat": 0.0,
+  "fiber": 0.2,
+  "sugar": 15.0
+ },
+ {
+  "name": "Salmon, cooked",
+  "kcal": 206.0,
+  "protein": 22.0,
+  "carbs": 0.0,
+  "fat": 12.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Salsa",
+  "kcal": 36.0,
+  "protein": 1.5,
+  "carbs": 7.0,
+  "fat": 0.2,
+  "fiber": 1.8,
+  "sugar": 4.0
+ },
+ {
+  "name": "Samgyeopsal (grilled pork belly)",
+  "kcal": 430.0,
+  "protein": 14.0,
+  "carbs": 0.0,
+  "fat": 42.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Samosa",
+  "kcal": 300.0,
+  "protein": 5.0,
+  "carbs": 32.0,
+  "fat": 17.0,
+  "fiber": 2.5,
+  "sugar": 2.0
+ },
+ {
+  "name": "Sapin-sapin",
+  "kcal": 230.0,
+  "protein": 2.5,
+  "carbs": 45.0,
+  "fat": 5.0,
+  "fiber": 0.8,
+  "sugar": 20.0
+ },
+ {
+  "name": "Sardines in tomato sauce",
+  "kcal": 160.0,
+  "protein": 18.0,
+  "carbs": 1.5,
+  "fat": 9.0,
+  "fiber": 0.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Sashimi (tuna)",
+  "kcal": 130.0,
+  "protein": 28.0,
+  "carbs": 0.0,
+  "fat": 1.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Sayote (chayote)",
+  "kcal": 19.0,
+  "protein": 0.8,
+  "carbs": 4.5,
+  "fat": 0.1,
+  "fiber": 1.7,
+  "sugar": 1.7
+ },
+ {
+  "name": "Scone",
+  "kcal": 360.0,
+  "protein": 7.0,
+  "carbs": 50.0,
+  "fat": 14.0,
+  "fiber": 1.8,
+  "sugar": 12.0
+ },
+ {
+  "name": "Sesame oil",
+  "kcal": 884.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Shepherd's pie",
+  "kcal": 120.0,
+  "protein": 7.0,
+  "carbs": 11.0,
+  "fat": 5.5,
+  "fiber": 1.2,
+  "sugar": 1.5
+ },
+ {
+  "name": "Shrimp, cooked",
+  "kcal": 99.0,
+  "protein": 24.0,
+  "carbs": 0.2,
+  "fat": 0.3,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Silog plain (rice + egg)",
+  "kcal": 170.0,
+  "protein": 5.0,
+  "carbs": 25.0,
+  "fat": 5.0,
+  "fiber": 0.3,
+  "sugar": 0.2
+ },
+ {
+  "name": "Sinampalukang manok",
+  "kcal": 65.0,
+  "protein": 8.0,
+  "carbs": 2.0,
+  "fat": 2.5,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Sinigang na baboy",
+  "kcal": 60.0,
+  "protein": 5.0,
+  "carbs": 3.0,
+  "fat": 3.0,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Siomai, pork",
+  "kcal": 240.0,
+  "protein": 12.0,
+  "carbs": 18.0,
+  "fat": 13.0,
+  "fiber": 0.8,
+  "sugar": 1.5
+ },
+ {
+  "name": "Siopao asado",
+  "kcal": 260.0,
+  "protein": 8.0,
+  "carbs": 42.0,
+  "fat": 6.5,
+  "fiber": 1.5,
+  "sugar": 10.0
+ },
+ {
+  "name": "Sisig",
+  "kcal": 300.0,
+  "protein": 15.0,
+  "carbs": 4.0,
+  "fat": 25.0,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Sitaw (string beans)",
+  "kcal": 31.0,
+  "protein": 1.8,
+  "carbs": 7.0,
+  "fat": 0.2,
+  "fiber": 2.7,
+  "sugar": 3.3
+ },
+ {
+  "name": "Soba noodles, cooked",
+  "kcal": 99.0,
+  "protein": 5.0,
+  "carbs": 21.0,
+  "fat": 0.1,
+  "fiber": 1.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Soft serve ice cream",
+  "kcal": 180.0,
+  "protein": 4.0,
+  "carbs": 28.0,
+  "fat": 6.0,
+  "fiber": 0.5,
+  "sugar": 22.0
+ },
+ {
+  "name": "Som tam (papaya salad)",
+  "kcal": 55.0,
+  "protein": 1.5,
+  "carbs": 11.0,
+  "fat": 0.6,
+  "fiber": 1.8,
+  "sugar": 7.0
+ },
+ {
+  "name": "Sotanghon soup",
+  "kcal": 60.0,
+  "protein": 3.0,
+  "carbs": 9.0,
+  "fat": 1.2,
+  "fiber": 0.3,
+  "sugar": 0.5
+ },
+ {
+  "name": "Soy milk",
+  "kcal": 54.0,
+  "protein": 3.3,
+  "carbs": 6.0,
+  "fat": 1.8,
+  "fiber": 0.6,
+  "sugar": 4.0
+ },
+ {
+  "name": "Soy sauce",
+  "kcal": 53.0,
+  "protein": 8.0,
+  "carbs": 4.9,
+  "fat": 0.6,
+  "fiber": 0.8,
+  "sugar": 0.4
+ },
+ {
+  "name": "Spaghetti bolognese",
+  "kcal": 150.0,
+  "protein": 7.0,
+  "carbs": 18.0,
+  "fat": 5.0,
+  "fiber": 1.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Spaghetti, cooked",
+  "kcal": 158.0,
+  "protein": 5.8,
+  "carbs": 31.0,
+  "fat": 0.9,
+  "fiber": 1.8,
+  "sugar": 0.6
+ },
+ {
+  "name": "Spaghetti, Filipino sweet style",
+  "kcal": 160.0,
+  "protein": 6.0,
+  "carbs": 22.0,
+  "fat": 5.0,
+  "fiber": 1.3,
+  "sugar": 7.0
+ },
+ {
+  "name": "Spam / luncheon meat",
+  "kcal": 315.0,
+  "protein": 13.0,
+  "carbs": 3.5,
+  "fat": 27.0,
+  "fiber": 0.0,
+  "sugar": 1.0
+ },
+ {
+  "name": "Spamsilog",
+  "kcal": 220.0,
+  "protein": 8.0,
+  "carbs": 22.0,
+  "fat": 11.0,
+  "fiber": 0.3,
+  "sugar": 1.0
+ },
+ {
+  "name": "Spanish bread",
+  "kcal": 330.0,
+  "protein": 7.0,
+  "carbs": 52.0,
+  "fat": 10.0,
+  "fiber": 1.5,
+  "sugar": 15.0
+ },
+ {
+  "name": "Spinach",
+  "kcal": 23.0,
+  "protein": 2.9,
+  "carbs": 3.6,
+  "fat": 0.4,
+  "fiber": 2.2,
+  "sugar": 0.4
+ },
+ {
+  "name": "Sports drink",
+  "kcal": 26.0,
+  "protein": 0.0,
+  "carbs": 6.4,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 5.4
+ },
+ {
+  "name": "Spring roll, fried",
+  "kcal": 250.0,
+  "protein": 5.0,
+  "carbs": 26.0,
+  "fat": 14.0,
+  "fiber": 1.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Squash (kalabasa)",
+  "kcal": 26.0,
+  "protein": 1.0,
+  "carbs": 6.5,
+  "fat": 0.1,
+  "fiber": 0.5,
+  "sugar": 2.8
+ },
+ {
+  "name": "Squid, cooked",
+  "kcal": 175.0,
+  "protein": 18.0,
+  "carbs": 8.0,
+  "fat": 7.5,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Sriracha",
+  "kcal": 93.0,
+  "protein": 1.9,
+  "carbs": 19.0,
+  "fat": 0.9,
+  "fiber": 2.2,
+  "sugar": 15.0
+ },
+ {
+  "name": "Star fruit (balimbing)",
+  "kcal": 31.0,
+  "protein": 1.0,
+  "carbs": 6.7,
+  "fat": 0.3,
+  "fiber": 2.8,
+  "sugar": 4.0
+ },
+ {
+  "name": "Steamed mixed vegetables",
+  "kcal": 50.0,
+  "protein": 2.5,
+  "carbs": 10.0,
+  "fat": 0.3,
+  "fiber": 3.5,
+  "sugar": 3.0
+ },
+ {
+  "name": "Strawberries",
+  "kcal": 32.0,
+  "protein": 0.7,
+  "carbs": 7.7,
+  "fat": 0.3,
+  "fiber": 2.0,
+  "sugar": 4.9
+ },
+ {
+  "name": "Sugar, white",
+  "kcal": 387.0,
+  "protein": 0.0,
+  "carbs": 100.0,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 100.0
+ },
+ {
+  "name": "Suman sa ibos",
+  "kcal": 200.0,
+  "protein": 3.5,
+  "carbs": 42.0,
+  "fat": 2.5,
+  "fiber": 0.8,
+  "sugar": 3.0
+ },
+ {
+  "name": "Sundubu jjigae",
+  "kcal": 55.0,
+  "protein": 4.5,
+  "carbs": 2.5,
+  "fat": 3.5,
+  "fiber": 0.5,
+  "sugar": 1.0
+ },
+ {
+  "name": "Sunflower seeds",
+  "kcal": 584.0,
+  "protein": 21.0,
+  "carbs": 20.0,
+  "fat": 51.0,
+  "fiber": 8.6,
+  "sugar": 2.6
+ },
+ {
+  "name": "Sushi nigiri (salmon)",
+  "kcal": 170.0,
+  "protein": 8.0,
+  "carbs": 26.0,
+  "fat": 3.5,
+  "fiber": 0.3,
+  "sugar": 5.0
+ },
+ {
+  "name": "Sushi roll (california)",
+  "kcal": 140.0,
+  "protein": 4.0,
+  "carbs": 22.0,
+  "fat": 3.5,
+  "fiber": 1.0,
+  "sugar": 3.0
+ },
+ {
+  "name": "Sweet and sour pork",
+  "kcal": 230.0,
+  "protein": 11.0,
+  "carbs": 22.0,
+  "fat": 11.0,
+  "fiber": 0.6,
+  "sugar": 14.0
+ },
+ {
+  "name": "Sweet potato (kamote), boiled",
+  "kcal": 76.0,
+  "protein": 1.4,
+  "carbs": 17.7,
+  "fat": 0.1,
+  "fiber": 2.5,
+  "sugar": 5.7
+ },
+ {
+  "name": "Tabbouleh",
+  "kcal": 120.0,
+  "protein": 2.0,
+  "carbs": 13.0,
+  "fat": 7.0,
+  "fiber": 3.0,
+  "sugar": 1.5
+ },
+ {
+  "name": "Taho",
+  "kcal": 80.0,
+  "protein": 3.0,
+  "carbs": 15.0,
+  "fat": 1.0,
+  "fiber": 0.3,
+  "sugar": 12.0
+ },
+ {
+  "name": "Takoyaki",
+  "kcal": 160.0,
+  "protein": 6.0,
+  "carbs": 18.0,
+  "fat": 7.0,
+  "fiber": 0.6,
+  "sugar": 2.0
+ },
+ {
+  "name": "Tandoori chicken",
+  "kcal": 150.0,
+  "protein": 22.0,
+  "carbs": 3.0,
+  "fat": 5.5,
+  "fiber": 0.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Tapa (beef)",
+  "kcal": 230.0,
+  "protein": 24.0,
+  "carbs": 6.0,
+  "fat": 12.0,
+  "fiber": 0.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "Tapsilog (tapa, rice, egg)",
+  "kcal": 190.0,
+  "protein": 11.0,
+  "carbs": 20.0,
+  "fat": 7.0,
+  "fiber": 0.3,
+  "sugar": 1.5
+ },
+ {
+  "name": "Taro (gabi), cooked",
+  "kcal": 142.0,
+  "protein": 0.5,
+  "carbs": 35.0,
+  "fat": 0.1,
+  "fiber": 5.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Tempeh",
+  "kcal": 192.0,
+  "protein": 20.0,
+  "carbs": 7.6,
+  "fat": 10.8,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Tempura shrimp",
+  "kcal": 250.0,
+  "protein": 11.0,
+  "carbs": 18.0,
+  "fat": 15.0,
+  "fiber": 0.7,
+  "sugar": 0.5
+ },
+ {
+  "name": "Tilapia, cooked",
+  "kcal": 128.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 2.7,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Tinola",
+  "kcal": 55.0,
+  "protein": 6.0,
+  "carbs": 2.5,
+  "fat": 2.3,
+  "fiber": 0.6,
+  "sugar": 0.8
+ },
+ {
+  "name": "Tiramisu",
+  "kcal": 280.0,
+  "protein": 5.0,
+  "carbs": 28.0,
+  "fat": 16.0,
+  "fiber": 0.5,
+  "sugar": 20.0
+ },
+ {
+  "name": "Tocino",
+  "kcal": 300.0,
+  "protein": 16.0,
+  "carbs": 20.0,
+  "fat": 17.0,
+  "fiber": 0.0,
+  "sugar": 18.0
+ },
+ {
+  "name": "Tofu, firm",
+  "kcal": 144.0,
+  "protein": 17.0,
+  "carbs": 2.8,
+  "fat": 8.7,
+  "fiber": 2.3,
+  "sugar": 0.6
+ },
+ {
+  "name": "Tokwa't baboy",
+  "kcal": 230.0,
+  "protein": 14.0,
+  "carbs": 5.0,
+  "fat": 17.0,
+  "fiber": 0.8,
+  "sugar": 2.0
+ },
+ {
+  "name": "Tokwa, fried",
+  "kcal": 270.0,
+  "protein": 17.0,
+  "carbs": 9.0,
+  "fat": 20.0,
+  "fiber": 3.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Tom yum soup",
+  "kcal": 40.0,
+  "protein": 4.0,
+  "carbs": 3.0,
+  "fat": 1.5,
+  "fiber": 0.5,
+  "sugar": 1.5
+ },
+ {
+  "name": "Tomato",
+  "kcal": 18.0,
+  "protein": 0.9,
+  "carbs": 3.9,
+  "fat": 0.2,
+  "fiber": 1.2,
+  "sugar": 2.6
+ },
+ {
+  "name": "Tonkatsu",
+  "kcal": 290.0,
+  "protein": 17.0,
+  "carbs": 15.0,
+  "fat": 18.0,
+  "fiber": 0.8,
+  "sugar": 1.0
+ },
+ {
+  "name": "Tortang talong",
+  "kcal": 140.0,
+  "protein": 7.0,
+  "carbs": 6.0,
+  "fat": 10.0,
+  "fiber": 2.2,
+  "sugar": 3.0
+ },
+ {
+  "name": "Tosilog (tocino, rice, egg)",
+  "kcal": 210.0,
+  "protein": 9.0,
+  "carbs": 26.0,
+  "fat": 8.0,
+  "fiber": 0.3,
+  "sugar": 7.0
+ },
+ {
+  "name": "Trail mix",
+  "kcal": 462.0,
+  "protein": 14.0,
+  "carbs": 45.0,
+  "fat": 29.0,
+  "fiber": 5.0,
+  "sugar": 30.0
+ },
+ {
+  "name": "Tteokbokki",
+  "kcal": 160.0,
+  "protein": 3.0,
+  "carbs": 33.0,
+  "fat": 1.5,
+  "fiber": 1.0,
+  "sugar": 8.0
+ },
+ {
+  "name": "Tuna, canned in oil",
+  "kcal": 198.0,
+  "protein": 29.0,
+  "carbs": 0.0,
+  "fat": 8.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Tuna, canned in water",
+  "kcal": 116.0,
+  "protein": 26.0,
+  "carbs": 0.0,
+  "fat": 0.8,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Turkey breast, roasted",
+  "kcal": 135.0,
+  "protein": 30.0,
+  "carbs": 0.0,
+  "fat": 1.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Turon",
+  "kcal": 260.0,
+  "protein": 2.0,
+  "carbs": 42.0,
+  "fat": 10.0,
+  "fiber": 2.0,
+  "sugar": 20.0
+ },
+ {
+  "name": "Tuyo (dried fish), fried",
+  "kcal": 320.0,
+  "protein": 55.0,
+  "carbs": 0.0,
+  "fat": 11.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Tzatziki",
+  "kcal": 95.0,
+  "protein": 4.0,
+  "carbs": 4.0,
+  "fat": 7.0,
+  "fiber": 0.4,
+  "sugar": 3.5
+ },
+ {
+  "name": "Ube (purple yam), cooked",
+  "kcal": 120.0,
+  "protein": 1.5,
+  "carbs": 28.0,
+  "fat": 0.2,
+  "fiber": 4.0,
+  "sugar": 0.5
+ },
+ {
+  "name": "Ube halaya",
+  "kcal": 240.0,
+  "protein": 2.0,
+  "carbs": 45.0,
+  "fat": 6.0,
+  "fiber": 2.0,
+  "sugar": 30.0
+ },
+ {
+  "name": "Udon noodles, cooked",
+  "kcal": 105.0,
+  "protein": 2.6,
+  "carbs": 22.0,
+  "fat": 0.4,
+  "fiber": 1.0,
+  "sugar": 0.2
+ },
+ {
+  "name": "Upo (bottle gourd)",
+  "kcal": 14.0,
+  "protein": 0.6,
+  "carbs": 3.4,
+  "fat": 0.0,
+  "fiber": 0.5,
+  "sugar": 0.0
+ },
+ {
+  "name": "Vegetable oil",
+  "kcal": 884.0,
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "fiber": 0.0,
+  "sugar": 0.0
+ },
+ {
+  "name": "Vinegar",
+  "kcal": 18.0,
+  "protein": 0.0,
+  "carbs": 0.04,
+  "fat": 0.0,
+  "fiber": 0.0,
+  "sugar": 0.04
+ },
+ {
+  "name": "Wafer cookies",
+  "kcal": 500.0,
+  "protein": 5.0,
+  "carbs": 67.0,
+  "fat": 24.0,
+  "fiber": 1.5,
+  "sugar": 38.0
+ },
+ {
+  "name": "Waffles",
+  "kcal": 291.0,
+  "protein": 7.9,
+  "carbs": 33.0,
+  "fat": 14.0,
+  "fiber": 1.7,
+  "sugar": 7.0
+ },
+ {
+  "name": "Walnuts",
+  "kcal": 654.0,
+  "protein": 15.0,
+  "carbs": 14.0,
+  "fat": 65.0,
+  "fiber": 6.7,
+  "sugar": 2.6
+ },
+ {
+  "name": "Watermelon",
+  "kcal": 30.0,
+  "protein": 0.6,
+  "carbs": 7.6,
+  "fat": 0.2,
+  "fiber": 0.4,
+  "sugar": 6.2
+ },
+ {
+  "name": "Whey protein powder",
+  "kcal": 400.0,
+  "protein": 80.0,
+  "carbs": 8.0,
+  "fat": 6.0,
+  "fiber": 0.0,
+  "sugar": 4.0
+ },
+ {
+  "name": "White bread",
+  "kcal": 265.0,
+  "protein": 9.0,
+  "carbs": 49.0,
+  "fat": 3.2,
+  "fiber": 2.7,
+  "sugar": 5.0
+ },
+ {
+  "name": "White rice, cooked",
+  "kcal": 130.0,
+  "protein": 2.7,
+  "carbs": 28.2,
+  "fat": 0.3,
+  "fiber": 0.4,
+  "sugar": 0.1
+ },
+ {
+  "name": "Whole wheat bread",
+  "kcal": 247.0,
+  "protein": 13.0,
+  "carbs": 41.0,
+  "fat": 3.4,
+  "fiber": 7.0,
+  "sugar": 6.0
+ },
+ {
+  "name": "Wonton soup",
+  "kcal": 50.0,
+  "protein": 3.5,
+  "carbs": 6.0,
+  "fat": 1.2,
+  "fiber": 0.3,
+  "sugar": 0.4
+ },
+ {
+  "name": "Yogurt, plain whole",
+  "kcal": 61.0,
+  "protein": 3.5,
+  "carbs": 4.7,
+  "fat": 3.3,
+  "fiber": 0.0,
+  "sugar": 4.7
+ },
+ {
+  "name": "Zucchini",
+  "kcal": 17.0,
+  "protein": 1.2,
+  "carbs": 3.1,
+  "fat": 0.3,
+  "fiber": 1.0,
+  "sugar": 2.5
+ }
+]
