@@ -4,7 +4,7 @@ import { POST } from '../../api/scan.js';
 const PHOTO = '/9j/4AAQSkZJRg==';
 const send = (body, token = 'good') =>
   POST(new Request('http://x/api/scan', { method: 'POST', headers: token ? { Authorization: `Bearer ${token}` } : {}, body: typeof body === 'string' ? body : JSON.stringify(body) }));
-let gemini, calls;
+let gemini, calls, lookup, person = 0;
 
 beforeEach(() => {
   vi.stubEnv('GEMINI_API_KEY', 'secret-key');
@@ -12,9 +12,11 @@ beforeEach(() => {
   vi.stubEnv('VITE_USE_EMULATORS', '');
   vi.spyOn(console, 'error').mockImplementation(() => {});
   calls = [];
+  const localId = `person${++person}`;
+  lookup = () => Response.json({ users: [{ localId }] });
   gemini = () => Response.json({ candidates: [{ content: { parts: [{ text: '{"foods":[{"name":"Rice","grams":150,"kcal_per_100g":130}]}' }] } }] });
   vi.stubGlobal('fetch', async (url, o) => {
-    if (url.includes('accounts:lookup')) return JSON.parse(o.body).idToken === 'good' ? Response.json({ users: [{ localId: 'a' }] }) : Response.json({}, { status: 400 });
+    if (url.includes('accounts:lookup')) return JSON.parse(o.body).idToken === 'good' ? lookup() : Response.json({ error: { message: 'INVALID_ID_TOKEN' } }, { status: 400 });
     calls.push(o);
     return gemini();
   });
@@ -48,4 +50,28 @@ test('keeps Gemini error details out of the answer, and passes on the limit', as
 test('says so when the key is not set', async () => {
   vi.stubEnv('GEMINI_API_KEY', '');
   expect((await send({ image: PHOTO })).status).toBe(503);
+});
+test('a site setup problem is not reported as an expired sign-in', async () => {
+  for (const status of [400, 403, 429]) {
+    lookup = () => Response.json({ error: { message: 'API key not valid. Please pass a valid API key.' } }, { status });
+    expect((await send({ image: PHOTO })).status).toBe(502);
+  }
+  expect(calls).toHaveLength(0);
+});
+test('limits one account without holding up others', async () => {
+  for (let i = 0; i < 10; i++) expect((await send({ image: PHOTO })).status).toBe(200);
+  expect((await send({ image: PHOTO })).status).toBe(429);
+  expect(calls).toHaveLength(10);
+  lookup = () => Response.json({ users: [{ localId: 'someone else' }] });
+  expect((await send({ image: PHOTO })).status).toBe(200);
+});
+test('does not blame the visitor when the server cannot reach Gemini', async () => {
+  gemini = () => { throw new TypeError('fetch failed'); };
+  const res = await send({ image: PHOTO });
+  expect(res.status).toBe(502);
+  expect(await res.text()).not.toMatch(/connection/);
+});
+test('a tiny typed weight still counts as weighed', async () => {
+  await send({ image: PHOTO, grams: 0.4 });
+  expect(calls[0].body).toMatch(/weighed on a scale: 1 g/);
 });

@@ -11,7 +11,7 @@ If there is no food, return {"foods":[]}.`;
 
 /** Sends one JPEG (base64) to Gemini and returns the foods in it. Errors carry a message that is fit to show. */
 export async function askGemini(key, image, totalGrams) {
-  const g = totalGrams && Math.round(totalGrams);
+  const g = totalGrams && Math.max(1, Math.round(totalGrams));
   const text = g
     ? `${PROMPT}\nThe food in this photo was weighed on a scale: ${g} g in total, not counting the plate or container. ` +
       `Split that weight across the items so their "grams" add up to exactly ${g}.`
@@ -30,9 +30,8 @@ export async function askGemini(key, image, totalGrams) {
     });
     raw = await res.text();
   } catch (e) {
-    throw new Error(
-      e.name === 'TimeoutError' ? 'The scan took too long. Please try again.' : 'Could not reach Gemini. Check your connection.',
-    );
+    if (e.name === 'TimeoutError') throw new Error('The scan took too long. Please try again.');
+    throw Object.assign(new Error('Could not reach Gemini. Check your connection.'), { unreachable: true });
   }
   let body = null;
   try { body = JSON.parse(raw); } catch { /* handled below */ }
