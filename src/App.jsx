@@ -1,0 +1,142 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { MdAdd, MdBarChart, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
+import { num } from './lib/calc.js';
+import { configured } from './lib/firebase.js';
+import { searchLocal } from './lib/foods.js';
+import { go, useRoute } from './lib/router.js';
+import { StoreProvider, useStore } from './lib/store.jsx';
+import Auth from './screens/Auth.jsx';
+import CustomFood from './screens/CustomFood.jsx';
+import Day from './screens/Day.jsx';
+import Foods, { Portion } from './screens/Foods.jsx';
+import History from './screens/History.jsx';
+import Landing from './screens/Landing.jsx';
+import Plan from './screens/Plan.jsx';
+import Scan from './screens/Scan.jsx';
+import Settings from './screens/Settings.jsx';
+import { Link, Logo, Sheet, ThemeToggle } from './ui.jsx';
+
+export default function App() {
+  if (!configured)
+    return <main className="message"><h1>Database not connected</h1><p>Follow “Go live” in website/README.md to connect Firebase.</p></main>;
+  return <StoreProvider><Screens /><Toast /></StoreProvider>;
+}
+
+const PAGES = { '/history': History, '/foods': Foods, '/custom-food': CustomFood, '/scan': Scan, '/settings': Settings, '/plan': Plan };
+
+function Screens() {
+  const { user, profile } = useStore();
+  const { path } = useRoute();
+  const [menu, setMenu] = useState(false);
+  const [food, setFood] = useState(null);
+  const ready = Boolean(user && profile?.sex);
+  useEffect(() => {
+    if (!ready) return;
+    const key = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (!document.querySelector('dialog[open]')) setMenu(true);
+      }
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [ready]);
+
+  if (user === undefined || (user && profile === undefined)) return <Loading />;
+  if (!user) return path === '/signup' || path === '/login' ? <Auth key={path} start={path === '/login' ? 'in' : 'up'} /> : <Landing />;
+  if (!profile?.sex) return <Plan first />;
+  const Page = PAGES[path] ?? Day;
+  const here = (...p) => (p.includes(path) ? 'page' : undefined);
+  return (
+    <div className="app">
+      <header className="bar">
+        <Link to="/" className="home"><Logo /></Link>
+        <nav aria-label="Main">
+          <Link to="/" aria-current={Page === Day ? 'page' : undefined}><MdGridView />Overview</Link>
+          <Link to="/history" aria-current={here('/history')}><MdBarChart />Insights</Link>
+          <Link to="/foods" className="add" aria-current={here('/foods', '/scan', '/custom-food')}><MdAdd />Add food</Link>
+          <Link to="/scan" className="phone" aria-current={here('/scan')}><MdPhotoCamera />Scan</Link>
+          <Link to="/settings" aria-current={here('/settings', '/plan')}><MdSettings />Settings</Link>
+        </nav>
+        <div className="end-tools">
+          <button className="find" onClick={() => setMenu(true)} aria-label="Search, Ctrl K"><MdSearch /><kbd>Ctrl K</kbd></button>
+          <ThemeToggle />
+          <Account />
+        </div>
+      </header>
+      <Top key={path}><Page /></Top>
+      {menu && <Menu onClose={() => setMenu(false)} onFood={(f) => (setMenu(false), setFood(f))} />}
+      {food && <Portion food={food} onClose={() => setFood(null)} />}
+    </div>
+  );
+}
+
+function Account() {
+  const { profile, pending } = useStore();
+  return <Link to="/settings" className="me" title={`${profile.name}. ${pending ? 'Saving' : 'All changes saved'}`} aria-label={`${profile.name}, open settings`}>{profile.name[0].toUpperCase()}</Link>;
+}
+
+const ACTIONS = [['Overview', '/', MdGridView], ['Scan a meal photo', '/scan', MdPhotoCamera], ['Create a food', '/custom-food', MdAdd], ['Insights', '/history', MdBarChart], ['Edit plan', '/plan', MdTune], ['Settings', '/settings', MdSettings]];
+
+/** Ctrl K: jump to a page or log a food from anywhere. */
+function Menu({ onClose, onFood }) {
+  const { allFoods } = useStore();
+  const [q, setQ] = useState('');
+  const [at, setAt] = useState(0);
+  const list = useRef();
+  const rows = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    return [
+      ...ACTIONS.filter(([n]) => n.toLowerCase().includes(t)).map(([name, to, Icon]) => ({ name, Icon, run: () => (onClose(), go(to)) })),
+      ...(t ? searchLocal(allFoods, t).slice(0, 7).map((f) => ({ name: f.name, side: `${num(f.kcal)} kcal / 100 g`, Icon: MdRestaurant, run: () => onFood(f) })) : []),
+      ...(t.length > 1 ? [{ name: `Search all foods for “${q.trim()}”`, Icon: MdSearch, run: () => (onClose(), go(`/foods?${new URLSearchParams({ q: q.trim() })}`)) }] : []),
+    ];
+  }, [q, allFoods]);
+  useEffect(() => { list.current?.children[at]?.scrollIntoView({ block: 'nearest' }); }, [at]);
+  function keys(e) {
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d && rows.length) { e.preventDefault(); setAt((at + d + rows.length) % rows.length); }
+    if (e.key === 'Enter') { e.preventDefault(); rows[at]?.run(); }
+  }
+  return (
+    <Sheet onClose={onClose} label="Search" className="menu">
+      <label><MdSearch /><input autoFocus role="combobox" aria-expanded="true" aria-controls="menu-list" aria-activedescendant={rows[at] ? `menu-${at}` : undefined} aria-label="Search foods and pages" placeholder="Log a food or go to a page" value={q} onKeyDown={keys} onChange={(e) => (setQ(e.target.value), setAt(0))} /></label>
+      <ul ref={list} id="menu-list" role="listbox">
+        {rows.map(({ name, side, Icon, run }, i) => (
+          <li key={name + i} id={`menu-${i}`} role="option" aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={run}><Icon /><span>{name}</span>{side && <small>{side}</small>}</li>
+        ))}
+      </ul>
+    </Sheet>
+  );
+}
+
+function Loading() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
+  return <main className="message" role="status"><i className="spin" /><p>{slow ? 'Still connecting. Check your internet connection.' : 'Loading your records'}</p></main>;
+}
+
+function Toast() {
+  const { toast, clearToast } = useStore();
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(clearToast, 5000);
+    return () => clearTimeout(t);
+  }, [toast]);
+  return (
+    <div className="toast" role="status">
+      {toast && (
+        <p key={toast.id}>{toast.text}{toast.action && <button onClick={() => (toast.action.run(), clearToast())}>{toast.action.label}</button>}</p>
+      )}
+    </div>
+  );
+}
+
+/** Every screen opens at the top. */
+function Top({ children }) {
+  useEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, []);
+  return children;
+}
