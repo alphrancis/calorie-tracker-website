@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { MdClose } from 'react-icons/md';
 import { MEALS, guessMeal, num, rescale, sumMacros } from '../lib/calc.js';
 import { fmt } from '../lib/dates.js';
-import { analyzePhoto, getKey } from '../lib/gemini.js';
+import { analyzePhoto } from '../lib/gemini.js';
 import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
 import { AddTabs, Field, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
-// Keeps the photo while the user visits Settings to add a key.
+// Keeps the photo while the user visits Settings, for example to add their own key.
 let draft = null;
 
 /** Photo → weight (optional) → AI scan → check grams per item → log. */
@@ -100,9 +100,6 @@ export default function Scan() {
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} data-testid="gallery" />
       <input ref={nativeCam} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
       {selected !== today && <p className="notice">You are logging to {fmt(selected, { weekday: 'long', month: 'long', day: 'numeric' })}.</p>}
-      {!getKey(user.uid) && !error && (
-        <p className="notice">Scanning needs a free Gemini key. <button className="plain" onClick={openSettings}>Add a key in Settings</button></p>
-      )}
       <div className="scan-cols">
         <div className="card stack">
           {image ? <Tilt className={`plate ${busy ? 'busy' : ''}`} max={12}><img className="photo" src={image} alt="Your meal" /></Tilt> : <p className="photo blank">Photograph the whole plate from above. Leave a fork or spoon in the picture so the AI can judge the size.</p>}

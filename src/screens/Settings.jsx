@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MdDeleteOutline } from 'react-icons/md';
 import { ACTIVITIES, GOALS, maintenance, num } from '../lib/calc.js';
-import { SITE_KEY, ownKey, setKey } from '../lib/gemini.js';
+import { ownKey, setKey } from '../lib/gemini.js';
 import { useStore } from '../lib/store.jsx';
 import { useTheme } from '../lib/theme.js';
 import { Field, Link, ThemeToggle, useTitle } from '../ui.jsx';
@@ -41,8 +41,8 @@ export default function Settings() {
         <h2>Photo scanning</h2>
         <form className="stack" onSubmit={(e) => { e.preventDefault(); setKey(user.uid, key); setKeyText(''); setHasKey(true); showToast('Key saved'); }}>
           <p>
-            {hasKey ? <b>Your own Gemini key is in use. </b> : SITE_KEY ? <b>Photo scanning is ready to use. </b> : <b>No Gemini key saved yet. </b>}
-            Photos you scan are sent to Google Gemini. {SITE_KEY ? 'You can use your own free key instead, from' : 'You can get a free key at'} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com</a>.
+            {hasKey && <b>Your own Gemini key is in use. </b>}
+            Photos you scan are sent to Google Gemini. You don’t need a key to scan, but you can use your own free one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com</a>.
             Your key stays in this browser and is never stored in the database, so remove it on a shared computer.
           </p>
           <Field label="Gemini API key" type="password" autoComplete="off" value={key} onChange={(e) => setKeyText(e.target.value)} />

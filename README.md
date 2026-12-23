@@ -27,7 +27,13 @@ things without touching real records, use a local test database. It is emptied w
 4. Project settings > Your apps: add a **Web app**. Copy `.env.production.example` to
    `.env.production` and fill in the four values.
 5. `firebase login --reauth`, then `firebase use --add` in this folder and pick the project.
-6. `npm run deploy` publishes the privacy rules and the website.
+6. `firebase deploy --only firestore:rules` publishes the privacy rules.
+7. Import this repository in Vercel. Add the four values from `.env.production` and `GEMINI_API_KEY` as
+   environment variables, then deploy.
+8. Authentication > Settings > Authorized domains: add the Vercel address, so Google sign-in works there.
+
+`npm run deploy` publishes to Firebase Hosting instead. Photo scanning then needs each person's own key,
+because the function runs only on Vercel.
 
 ## Where records are stored
 
@@ -43,10 +49,13 @@ things without touching real records, use a local test database. It is emptied w
 
 `firestore.rules` lets each user read and write only their own records.
 
-The Gemini key for photo scanning is `VITE_GEMINI_KEY` in `.env.local`, which git ignores. It becomes
-part of the built website, so anyone who visits the published site can read it. Before going live,
-move scanning behind a server function or accept that others can use up the key's quota. People can also
-add their own key in Settings; that one stays in their browser.
+## Photo scanning
+
+`api/scan.js` is a Vercel function. It checks that the person is signed in, then asks Gemini with
+`GEMINI_API_KEY`, which never reaches the browser. On this computer, put `GEMINI_API_KEY=...` in
+`.env.local`, which git ignores; `npm run dev` runs the same function. Don't start the name with
+`VITE_`, because those values are made public. People can also add their own key in Settings; that one stays
+in their browser.
 
 `src/lib/foods.json` is a copy of the food list in the Flutter app. `src/lib/meals.json` adds more meals,
 with typical values per 100 g.

@@ -5,7 +5,7 @@ import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescal
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
 import { strength } from '../../src/lib/password.js';
-import { parseResponse } from '../../src/lib/gemini.js';
+import { parseResponse } from '../../src/lib/gemini-request.js';
 
 const male = { age: 30, sex: 'male', heightCm: 180, weightKg: 80, activity: 'moderate', goal: 'lose', manualMaintenance: null };
 
