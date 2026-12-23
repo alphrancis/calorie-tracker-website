@@ -1,0 +1,198 @@
+import { useEffect, useRef, useState } from 'react';
+import { MdClose } from 'react-icons/md';
+import { MEALS, guessMeal, num, rescale, sumMacros } from '../lib/calc.js';
+import { fmt } from '../lib/dates.js';
+import { analyzePhoto, getKey } from '../lib/gemini.js';
+import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
+import { go, useRoute } from '../lib/router.js';
+import { useStore } from '../lib/store.jsx';
+import { AddTabs, Field, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
+
+// Keeps the photo while the user visits Settings to add a key.
+let draft = null;
+
+/** Photo → weight (optional) → AI scan → check grams per item → log. */
+export default function Scan() {
+  const { user, logFoods, findFood, selected, today, entries, limit, showToast } = useStore();
+  const { params } = useRoute();
+  const preset = MEALS.includes(params.get('meal')) ? params.get('meal') : draft?.meal;
+  useTitle('Scan a meal');
+  const [image, setImage] = useState(draft?.image ?? null);
+  const [weightText, setWeightText] = useState(draft?.weightText ?? '');
+  const [mode, setMode] = useState(draft?.mode ?? localStorage.getItem('scanWeight') ?? 'ai'); // ai | manual
+  const [items, setItems] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [meal, setMeal] = useState(preset ?? guessMeal());
+  const [camera, setCamera] = useState(false);
+  const fileRef = useRef();
+  const nativeCam = useRef();
+  useEffect(() => { draft = null; }, []);
+
+  const manual = mode === 'manual';
+  const weight = manual && Number(weightText) > 0 ? Number(weightText) : null;
+  const grams = (items ?? []).reduce((a, i) => a + i.grams, 0);
+  const kcal = (items ?? []).reduce((a, i) => a + (i.kcal * i.grams) / 100, 0);
+  const fit = (w) => items && setItems(rescale(items, w));
+
+  function pickMode(m) {
+    if (busy || m === mode) return;
+    setMode(m);
+    localStorage.setItem('scanWeight', m);
+    // An AI result can be fitted to a typed weight. The other way round needs a new scan.
+    if (m === 'ai' && items && !items.some((i) => i.estimated)) setItems(null);
+  }
+  function usePicture(dataUrl) {
+    setImage(dataUrl);
+    setItems(null);
+    setError('');
+  }
+  async function onFile(e) {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      usePicture(await fileToJpeg(file));
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+  // Phones open their own camera app; computers use the webcam window.
+  const openCamera = () =>
+    matchMedia('(pointer: coarse)').matches || !navigator.mediaDevices?.getUserMedia ? nativeCam.current.click() : setCamera(true);
+
+  async function scan() {
+    setBusy(true);
+    setError('');
+    setItems(null);
+    try {
+      const found = (await analyzePhoto(user.uid, image, weight)).map((f, id) => {
+        // Prefer our own database values when the AI names a food we know.
+        const { name, kcal, protein, carbs, fat } = findFood(f.name) ?? f;
+        return { name, kcal, protein, carbs, fat, grams: f.grams, id, text: String(Math.round(f.grams)), estimated: weight === null };
+      });
+      // Make the AI's split add up to exactly what the scale said.
+      setItems(weight && found.length ? rescale(found, weight) : found);
+    } catch (err) {
+      setError(err.message);
+    }
+    setBusy(false);
+  }
+
+  async function logAll() {
+    setSaving(true);
+    const thumb = await thumbnail(image).catch(() => null);
+    const list = items
+      .filter((i) => i.grams > 0)
+      .map(({ grams: g, ...food }) => ({ food, grams: g }));
+    logFoods(list, meal, selected, thumb);
+    showToast(`Logged ${list.length} item${list.length === 1 ? '' : 's'}`);
+    go('/');
+  }
+
+  const openSettings = () => { draft = { image, weightText, meal, mode }; go('/settings'); };
+
+  return (
+    <main className="page scan">
+      <h1>Add food</h1>
+      <AddTabs current="/scan" meal={preset} />
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} data-testid="gallery" />
+      <input ref={nativeCam} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
+      {selected !== today && <p className="notice">You are logging to {fmt(selected, { weekday: 'long', month: 'long', day: 'numeric' })}.</p>}
+      {!getKey(user.uid) && !error && (
+        <p className="notice">Scanning needs a free Gemini key. <button className="plain" onClick={openSettings}>Add a key in Settings</button></p>
+      )}
+      <div className="scan-cols">
+        <div className="card stack">
+          {image ? <Tilt className={`plate ${busy ? 'busy' : ''}`} max={12}><img className="photo" src={image} alt="Your meal" /></Tilt> : <p className="photo blank">Photograph the whole plate from above. Leave a fork or spoon in the picture so the AI can judge the size.</p>}
+          <div className="pair">
+            <button className={`btn ${image ? 'ghost' : ''}`} disabled={busy} onClick={openCamera}>{image ? 'Retake photo' : 'Take a photo'}</button>
+            <button className="btn ghost" disabled={busy} onClick={() => fileRef.current.click()}>{image ? 'Choose another' : 'Choose a photo'}</button>
+          </div>
+        </div>
+        <div className={`stack ${image ? 'card' : ''}`}>
+          {image && (
+            <form className="stack" onSubmit={(e) => (e.preventDefault(), items ? weight && fit(weight) : !busy && scan())}>
+              <Segmented label="Food weight" showLabel options={[['ai', 'AI estimates it'], ['manual', 'I’ll enter it']]} value={mode} onChange={pickMode} />
+              {!manual && !items && <p className="soft">The AI judges each food’s weight from the photo. You can correct every number before logging.</p>}
+              {manual && <><Field
+                label="Total food weight" suffix="g" type="number" inputMode="decimal" min="0" max="10000" step="any" value={weightText}
+                hint="Weigh the food without the plate, or use the weight on the package. The AI splits it between the foods it finds." onChange={(e) => setWeightText(e.target.value)}
+              />
+              <div className="quick">
+                {[100, 200, 300, 400, 500].map((g) => <button key={g} type="button" onClick={() => (setWeightText(String(g)), fit(g))}>{g} g</button>)}
+              </div></>}
+              {items?.length > 0 && weight && Math.abs(grams - weight) >= 1 && (
+                <button type="button" className="btn ghost" onClick={() => fit(weight)}>Fit items to {num(weight)} g</button>
+              )}
+              {!items && <button className="btn" disabled={busy || (manual && !weight)}>{busy ? 'Scanning' : manual ? (weight ? `Scan ${num(weight)} g of food` : 'Enter the weight to scan') : 'Scan and estimate weight'}</button>}
+            </form>
+          )}
+          {error && <p className="warm" role="alert">{error} <button className="plain" onClick={openSettings}>Open Settings</button></p>}
+          {items?.length === 0 && <p role="status">No food found in this photo. Try another one.</p>}
+          {items?.length > 0 && (
+            <>
+              <header className="found"><h2>{items.length} item{items.length === 1 ? '' : 's'} found</h2><span>{num(grams)} g</span></header>
+              {items.some((i) => i.estimated) && <p className="notice">Weights marked “AI estimate” are guessed from the photo. Type the real grams to correct them.</p>}
+              <div>
+                {items.map((i) => (
+                  <div key={i.id} className="entry item">
+                    <div><b>{i.name}</b><small>{num(i.kcal)} kcal per 100 g</small></div>
+                    <strong>{num((i.kcal * i.grams) / 100)}</strong>
+                    <Field
+                      label={i.estimated ? 'AI estimate' : 'Weight'} className={i.estimated ? 'est' : ''} suffix="g" type="number" inputMode="decimal" min="0" step="any" value={i.text}
+                      onChange={(e) => {
+                        const text = e.target.value;
+                        setItems(items.map((x) => (x.id === i.id ? { ...x, text, grams: Math.max(0, Number(text) || 0), estimated: false } : x)));
+                      }}
+                    />
+                    <button className="icon" aria-label={`Remove ${i.name}`} onClick={() => setItems(items.filter((x) => x.id !== i.id))}><MdClose /></button>
+                  </div>
+                ))}
+              </div>
+              <p className="soft">{num(Math.abs(limit - sumMacros(entries).kcal - kcal))} kcal {limit < sumMacros(entries).kcal + kcal ? 'over' : 'left'} after this</p>
+              <MealPicker value={meal} onChange={setMeal} />
+              <button className="btn" disabled={grams <= 0 || saving} onClick={logAll}>Log {num(kcal)} kcal</button>
+            </>
+          )}
+        </div>
+      </div>
+      {camera && (
+        <Webcam
+          onClose={() => setCamera(false)}
+          onShot={(d) => (setCamera(false), usePicture(d))}
+          onFail={() => (setCamera(false), setError('The camera could not be opened. Allow camera access in your browser, or choose a photo.'))}
+        />
+      )}
+    </main>
+  );
+}
+
+function Webcam({ onClose, onShot, onFail }) {
+  const video = useRef();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let stream, gone = false;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }).then(
+      (s) => {
+        if (gone) return s.getTracks().forEach((t) => t.stop());
+        stream = s;
+        video.current.srcObject = s;
+      },
+      () => !gone && onFail(),
+    );
+    return () => { gone = true; stream?.getTracks().forEach((t) => t.stop()); };
+  }, []);
+  return (
+    <Sheet onClose={onClose} label="Camera">
+      <div className="stack">
+        <video ref={video} autoPlay playsInline muted onLoadedData={() => setReady(true)} />
+        <button className="btn" disabled={!ready} onClick={() => onShot(toJpeg(video.current, video.current.videoWidth, video.current.videoHeight, 1024, 0.8))}>
+          {ready ? 'Take photo' : 'Starting camera'}
+        </button>
+        <button className="btn ghost" onClick={onClose}>Cancel</button>
+      </div>
+    </Sheet>
+  );
+}
