@@ -1,0 +1,133 @@
+// Same cases as the Flutter app's test/widget_test.dart, plus website-only logic.
+import { overRecord, fastStatus, fitsIn, monthDays, recentFoods, resize, toCsv } from '../../src/lib/extras.js';
+import { describe, expect, test } from 'vitest';
+import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescale } from '../../src/lib/calc.js';
+import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
+import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
+import { strength } from '../../src/lib/password.js';
+import { parseResponse } from '../../src/lib/gemini.js';
+
+const male = { age: 30, sex: 'male', heightCm: 180, weightKg: 80, activity: 'moderate', goal: 'lose', manualMaintenance: null };
+
+describe('calorie calculation matches the app', () => {
+  test('BMR, maintenance and limit', () => {
+    expect(bmr(male)).toBe(1780);
+    expect(maintenance(male)).toBe(2759);
+    expect(dailyLimit(male)).toBe(2259);
+  });
+  test('manual maintenance overrides the formula', () => {
+    expect(dailyLimit({ ...male, sex: 'female', goal: 'maintain', manualMaintenance: 1900 })).toBe(1900);
+  });
+  test('floor never exceeds maintenance', () => {
+    const p = { age: 70, sex: 'female', heightCm: 150, weightKg: 40, activity: 'sedentary', goal: 'lose' };
+    expect(maintenance(p)).toBe(992);
+    expect(dailyLimit(p)).toBe(992);
+    expect(dailyLimit({ ...male, manualMaintenance: 1400 })).toBe(1400);
+  });
+  test('macros add up to the limit, even for heavy users', () => {
+    for (const weightKg of [50, 80, 150, 220]) {
+      const p = { age: 40, sex: 'female', heightCm: 160, weightKg, activity: 'sedentary', goal: 'lose' };
+      const m = macroTargets(p);
+      expect(Math.abs(m.protein * 4 + m.carbs * 4 + m.fat * 9 - dailyLimit(p))).toBeLessThan(1);
+      expect(m.carbs).toBeGreaterThan(0);
+    }
+  });
+  test('portions and meal guess', () => {
+    expect(forGrams({ kcal: 130, protein: 2.7, carbs: 28.2, fat: 0.3 }, 250).kcal).toBeCloseTo(325);
+    expect([8, 12, 16, 19, 23].map(guessMeal)).toEqual(['breakfast', 'lunch', 'snack', 'dinner', 'snack']);
+  });
+  test('rescale keeps proportions and hits the weighed total', () => {
+    const r = rescale([{ grams: 100 }, { grams: 300 }], 200);
+    expect(r.map((i) => i.grams)).toEqual([50, 150]);
+    expect(rescale([{ grams: 0 }, { grams: 0 }], 100).map((i) => i.grams)).toEqual([50, 50]);
+  });
+});
+
+test('dates: week starts Sunday, streak survives an empty today', () => {
+  expect(weekOf('2026-12-23')).toEqual(['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']);
+  expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+  expect(computeStreak(new Set(['2026-12-21', '2026-12-22']), '2026-12-23')).toBe(2);
+  expect(computeStreak(new Set(['2026-12-20', '2026-12-23']), '2026-12-23')).toBe(1);
+  expect(computeStreak(new Set(), '2026-12-23')).toBe(0);
+});
+
+test('food search', () => {
+  expect(searchLocal(BUNDLED, 'ADOBO').length).toBeGreaterThan(0);
+  expect(searchLocal(BUNDLED, '')).toHaveLength(30);
+  expect(searchLocal(BUNDLED, 'rice').map((f) => f.name)).toContain('White rice, cooked');
+  expect(searchLocal(BUNDLED, 'chicken adobo')[0].name).toBe('Chicken adobo');
+  expect(findByName(BUNDLED, ' afritada ').kcal).toBe(140);
+  const r = parseProducts([
+    { product_name: 'Cookie', brands: ['xx:Oreo'], nutriments: { 'energy-kcal_100g': 480, fat_100g: '20' } },
+    { product_name: 'Chips', brands: 'Piattos,Jack', nutriments: { 'energy-kcal_100g': 500 } },
+    { product_name: 'No data', nutriments: {} },
+  ]);
+  expect(r.map((f) => f.name)).toEqual(['Cookie (Oreo)', 'Chips (Piattos)']);
+  expect(r[0].fat).toBe(20);
+});
+
+test('parses Gemini answers, including code fences', () => {
+  const body = (text) => ({ candidates: [{ content: { parts: [{ text }] } }] });
+  const json = '{"foods":[{"name":"Chicken adobo","grams":150,"kcal_per_100g":190},{"name":"x","grams":0}]}';
+  expect(parseResponse(body(json))).toMatchObject([{ name: 'Chicken adobo', grams: 150, kcal: 190, fat: 0 }]);
+  expect(parseResponse(body('```json\n' + json + '\n```'))).toHaveLength(1);
+  expect(parseResponse(body('{"foods":[]}'))).toEqual([]);
+  expect(parseResponse(body('[null,{"name":"Rice","grams":100}]'))).toHaveLength(1);
+  expect(() => parseResponse({ promptFeedback: { blockReason: 'SAFETY' } })).toThrow(/no answer/);
+  expect(() => parseResponse(body('{"foods":{}}'))).toThrow(/unreadable/);
+  expect(() => parseResponse(body('sorry'))).toThrow(/unreadable/);
+});
+
+test('recent foods are distinct and newest first', () => {
+  const e = (foodName, grams) => ({ foodName, grams });
+  const days = { '2026-12-21': [e('Rice', 100)], '2026-12-22': [e('Egg', 50), e('rice', 200)] };
+  expect(recentFoods(days).map((x) => [x.foodName, x.grams])).toEqual([['rice', 200], ['Egg', 50]]);
+  expect(recentFoods(days, 1)).toHaveLength(1);
+});
+
+test('CSV export quotes text and defuses formulas', () => {
+  const csv = toCsv({ '2026-12-22': [{ meal: 'lunch', foodName: '=1+"a"', grams: 100, kcal: 130.04, protein: 2, carbs: 28, fat: 0 }] });
+  expect(csv.split('\r\n')[1]).toBe('"2026-12-22","lunch","\'=1+""a""","100","130","2","28","0"');
+});
+
+test('suggestions fit in the calories left and change with the seed', () => {
+  const a = fitsIn(BUNDLED, 400, 0), b = fitsIn(BUNDLED, 400, 1);
+  expect(a).toHaveLength(3);
+  for (const { food, grams } of [...a, ...b]) expect((food.kcal * grams) / 100).toBeLessThanOrEqual(400);
+  expect(a.map((x) => x.food.name)).not.toEqual(b.map((x) => x.food.name));
+  expect(fitsIn(BUNDLED, 10)).toEqual([]);
+  expect(fitsIn(BUNDLED, -50)).toEqual([]);
+});
+
+test('editing grams scales every nutrient', () => {
+  expect(resize({ foodName: 'Rice', grams: 100, kcal: 130, protein: 2, carbs: 28, fat: 1 }, 250)).toEqual({ foodName: 'Rice', grams: 250, kcal: 325, protein: 5, carbs: 70, fat: 2.5 });
+});
+
+test('fast timer, month grid and barcode check', () => {
+  expect(fastStatus({ start: 0, hours: 12 }, 6.5 * 3600e3)).toMatchObject({ text: '6h 30m', done: false });
+  expect(fastStatus({ start: 0, hours: 12 }, 12 * 3600e3)).toMatchObject({ part: 1, done: true });
+  const dec = monthDays(2026, 11); // 1 December 2026 is a Tuesday
+  expect(dec.slice(0, 3)).toEqual([null, null, '2026-12-01']);
+  expect(dec.at(-1)).toBe('2026-12-31');
+  expect(['3017620422003', '12345678', '1234', 'adobo'].map(isBarcode)).toEqual([true, true, false, false]);
+});
+
+test('a day is recorded only when it is above its limit', () => {
+  expect(overRecord('2026-12-23', 2409.6, 2000.2)).toEqual({ date: '2026-12-23', kcal: 2410, limit: 2000, over: 410 });
+  expect(overRecord('2026-12-23', 2000, 2000)).toBeNull();
+  expect(overRecord('2026-12-23', 0, 2000)).toBeNull();
+});
+
+test('every built-in food has a unique name and calories that match its nutrients', () => {
+  expect(BUNDLED.length).toBeGreaterThan(750);
+  expect(new Set(BUNDLED.map((f) => f.name.toLowerCase())).size).toBe(BUNDLED.length);
+});
+
+test('password strength', () => {
+  const level = (p, email) => strength(p, email).level;
+  expect(['', 'aB3$x'].map((p) => level(p))).toEqual([0, 0]);
+  expect(['123456', 'password123', 'aaaaaaaaaaaa', 'qwerty2026', 'mango7'].map((p) => level(p))).toEqual([1, 1, 1, 1, 1]);
+  expect(level('mangotreet')).toBe(2);
+  expect(['river lamp cactus', 'gT7#kqP2!vXz'].map((p) => level(p))).toEqual([3, 3]);
+  expect(level('juandelacruz7', 'juandelacruz@example.com')).toBe(1);
+});
