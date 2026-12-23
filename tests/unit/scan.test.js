@@ -75,3 +75,10 @@ test('a tiny typed weight still counts as weighed', async () => {
   await send({ image: PHOTO, grams: 0.4 });
   expect(calls[0].body).toMatch(/weighed on a scale: 1 g/);
 });
+test('passes a hint to Gemini and refuses one that is too long', async () => {
+  expect((await send({ image: PHOTO, hint: 'kilawin, "shirataki" rice' })).status).toBe(200);
+  expect(JSON.parse(calls[0].body).contents[0].parts[0].text).toContain('describes it as: "kilawin, \\"shirataki\\" rice"');
+  await send({ image: PHOTO, hint: '  ' });
+  expect(calls[1].body).not.toContain('describes it as');
+  for (const hint of ['x'.repeat(201), 5, {}]) expect((await send({ image: PHOTO, hint })).status).toBe(400);
+});

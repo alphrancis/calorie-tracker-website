@@ -3,24 +3,29 @@ import { MdClose } from 'react-icons/md';
 import { MEALS, guessMeal, num, rescale, sumMacros } from '../lib/calc.js';
 import { fmt } from '../lib/dates.js';
 import { analyzePhoto } from '../lib/gemini.js';
+import { searchLocal, searchOnline } from '../lib/foods.js';
 import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
+import { Rows } from './Foods.jsx';
 import { AddTabs, Field, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
 // Keeps the photo while the user visits Settings, for example to add their own key.
 let draft = null;
 
-/** Photo → weight (optional) → AI scan → check grams per item → log. */
+/** Photo → weight and hint (optional) → AI scan → check each food and its grams → log. */
 export default function Scan() {
-  const { user, logFoods, findFood, selected, today, entries, limit, showToast } = useStore();
+  const { user, logFoods, addFood, findFood, selected, today, entries, limit, showToast } = useStore();
   const { params } = useRoute();
   const preset = MEALS.includes(params.get('meal')) ? params.get('meal') : draft?.meal;
   useTitle('Scan a meal');
   const [image, setImage] = useState(draft?.image ?? null);
   const [weightText, setWeightText] = useState(draft?.weightText ?? '');
+  const [hint, setHint] = useState(draft?.hint ?? '');
+  const [changing, setChanging] = useState(null); // id of the item whose food is being replaced
   const [mode, setMode] = useState(draft?.mode ?? localStorage.getItem('scanWeight') ?? 'ai'); // ai | manual
   const [items, setItems] = useState(null);
+  const [before, setBefore] = useState(null); // results kept while scanning again, so corrections aren't lost
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -41,11 +46,17 @@ export default function Scan() {
     setMode(m);
     localStorage.setItem('scanWeight', m);
     // An AI result can be fitted to a typed weight. The other way round needs a new scan.
-    if (m === 'ai' && items && !items.some((i) => i.estimated)) setItems(null);
+    if (m === 'ai' && items && !items.some((i) => i.estimated)) startOver();
+  }
+  function startOver() {
+    if (items?.length) setBefore(items);
+    setItems(null);
   }
   function usePicture(dataUrl) {
     setImage(dataUrl);
+    setHint('');
     setItems(null);
+    setBefore(null);
     setError('');
   }
   async function onFile(e) {
@@ -62,18 +73,26 @@ export default function Scan() {
   const openCamera = () =>
     matchMedia('(pointer: coarse)').matches || !navigator.mediaDevices?.getUserMedia ? nativeCam.current.click() : setCamera(true);
 
+  // Prefer our own database values when the AI names a food we know.
+  const known = (f) => pick(findFood(f.name) ?? f);
+  /** Another food in the same place on the plate: its grams stay. The old one stays on offer, in case of a wrong tap. */
+  const swap = (id, food) => setItems(items.map((i) => (i.id !== id ? i : {
+    ...i, ...pick(food), online: food.source === 'openfoodfacts' ? food : null, couldBe: [pick(i), ...i.couldBe].filter((o) => !same(o, food)).slice(0, 4),
+  })));
+
   async function scan() {
     setBusy(true);
     setError('');
     setItems(null);
     try {
-      const found = (await analyzePhoto(user.uid, image, weight)).map((f, id) => {
-        // Prefer our own database values when the AI names a food we know.
-        const { name, kcal, protein, carbs, fat } = findFood(f.name) ?? f;
-        return { name, kcal, protein, carbs, fat, grams: f.grams, id, text: String(Math.round(f.grams)), estimated: weight === null };
+      const found = (await analyzePhoto(user.uid, image, weight, hint.trim())).map((f, id) => {
+        const food = known(f);
+        const couldBe = f.couldBe.map(known).filter((o, i, all) => o.kcal !== null && !same(o, food) && all.findIndex((x) => same(x, o)) === i);
+        return { ...food, couldBe, grams: f.grams, id, text: String(Math.round(f.grams)), estimated: weight === null };
       });
       // Make the AI's split add up to exactly what the scale said.
       setItems(weight && found.length ? rescale(found, weight) : found);
+      if (found.length) setBefore(null);
     } catch (err) {
       setError(err.message);
     }
@@ -85,13 +104,16 @@ export default function Scan() {
     const thumb = await thumbnail(image).catch(() => null);
     const list = items
       .filter((i) => i.grams > 0)
-      .map(({ grams: g, ...food }) => ({ food, grams: g }));
+      .map((i) => ({ food: pick(i), grams: i.grams }));
+    // Remember online foods so they show up in the normal search next time.
+    const online = new Map(items.filter((i) => i.online && i.grams > 0).map((i) => [i.online.name.toLowerCase(), i.online]));
+    for (const food of online.values()) if (!findFood(food.name)) addFood(food);
     logFoods(list, meal, selected, thumb);
     showToast(`Logged ${list.length} item${list.length === 1 ? '' : 's'}`);
     go('/');
   }
 
-  const openSettings = () => { draft = { image, weightText, meal, mode }; go('/settings'); };
+  const openSettings = () => { draft = { image, weightText, hint, meal, mode }; go('/settings'); };
 
   return (
     <main className="page scan">
@@ -123,11 +145,13 @@ export default function Scan() {
               {items?.length > 0 && weight && Math.abs(grams - weight) >= 1 && (
                 <button type="button" className="btn ghost" onClick={() => fit(weight)}>Fit items to {num(weight)} g</button>
               )}
+              {!items && <Field label="What is it? (optional)" maxLength={200} placeholder="kilawin, shirataki rice" hint="Helps with foods that look alike." value={hint} disabled={busy} onChange={(e) => setHint(e.target.value)} />}
               {!items && <button className="btn" disabled={busy || (manual && !weight)}>{busy ? 'Scanning' : manual ? (weight ? `Scan ${num(weight)} g of food` : 'Enter the weight to scan') : 'Scan and estimate weight'}</button>}
+              {before && !items?.length && <button type="button" className="btn ghost" disabled={busy} onClick={() => (setItems(before), setBefore(null), setError(''))}>Back to the last results</button>}
             </form>
           )}
           {error && <p className="warm" role="alert">{error} <button className="plain" onClick={openSettings}>Open Settings</button></p>}
-          {items?.length === 0 && <p role="status">No food found in this photo. Try another one.</p>}
+          {items?.length === 0 && <p role="status">No food found in this photo. Try another one, or <button className="plain" onClick={startOver}>scan again with a hint</button>.</p>}
           {items?.length > 0 && (
             <>
               <header className="found"><h2>{items.length} item{items.length === 1 ? '' : 's'} found</h2><span>{num(grams)} g</span></header>
@@ -135,7 +159,14 @@ export default function Scan() {
               <div>
                 {items.map((i) => (
                   <div key={i.id} className="entry item">
-                    <div><b>{i.name}</b><small>{num(i.kcal)} kcal per 100 g</small></div>
+                    <div>
+                      <b>{i.name}</b><small>{num(i.kcal)} kcal per 100 g. <button className="plain" aria-label={`Change ${i.name} to another food`} onClick={() => setChanging(i.id)}>Change food</button></small>
+                      {i.couldBe.length > 0 && (
+                        <div className="quick" role="group" aria-label={`${i.name} could also be`}><small>Could also be</small>
+                          {i.couldBe.map((o) => <button key={o.name} type="button" onClick={() => swap(i.id, o)}>{o.name}</button>)}
+                        </div>
+                      )}
+                    </div>
                     <strong>{num((i.kcal * i.grams) / 100)}</strong>
                     <Field
                       label={i.estimated ? 'AI estimate' : 'Weight'} className={i.estimated ? 'est' : ''} suffix="g" type="number" inputMode="decimal" min="0" step="any" value={i.text}
@@ -148,6 +179,7 @@ export default function Scan() {
                   </div>
                 ))}
               </div>
+              <button className="btn ghost" onClick={startOver}>Scan again with a hint</button>
               <p className="soft">{num(Math.abs(limit - sumMacros(entries).kcal - kcal))} kcal {limit < sumMacros(entries).kcal + kcal ? 'over' : 'left'} after this</p>
               <MealPicker value={meal} onChange={setMeal} />
               <button className="btn" disabled={grams <= 0 || saving} onClick={logAll}>Log {num(kcal)} kcal</button>
@@ -155,6 +187,7 @@ export default function Scan() {
           )}
         </div>
       </div>
+      {changing !== null && <ChangeFood item={items.find((i) => i.id === changing)} onClose={() => setChanging(null)} onPick={(f) => (swap(changing, f), setChanging(null))} />}
       {camera && (
         <Webcam
           onClose={() => setCamera(false)}
@@ -163,6 +196,45 @@ export default function Scan() {
         />
       )}
     </main>
+  );
+}
+
+const pick = ({ name, kcal, protein, carbs, fat }) => ({ name, kcal, protein, carbs, fat });
+const same = (a, b) => a.name.toLowerCase() === b.name.toLowerCase();
+
+/** Search for the right food when the AI named the wrong one. */
+function ChangeFood({ item, onPick, onClose }) {
+  const { allFoods } = useStore();
+  const [q, setQ] = useState('');
+  const [online, setOnline] = useState(null); // null | 'loading' | 'failed' | foods
+  const term = q.trim();
+  const now = useRef(term);
+  now.current = term;
+  const list = searchLocal(allFoods, term);
+  const box = useRef();
+  useEffect(() => { if (online) box.current.scrollTop = 0; }, [online]); // online results come first
+  async function runOnline() {
+    if (!term || online === 'loading') return;
+    setOnline('loading');
+    const r = await searchOnline(term).catch(() => 'failed');
+    if (now.current === term) setOnline(r); // unless the search text has changed since
+  }
+  return (
+    <Sheet onClose={onClose} label={`Change ${item.name}`}>
+      <form className="stack" onSubmit={(e) => (e.preventDefault(), runOnline())}>
+        <h2>Change {item.name}</h2>
+        <Field label="What is it?" type="search" autoFocus autoComplete="off" placeholder="kilawin" value={q} onChange={(e) => (setQ(e.target.value), setOnline(null))} />
+        <div className="tall" ref={box}>
+          {online === 'failed' && <p role="status">Could not search online. Check your connection.</p>}
+          {Array.isArray(online) && <><h2>Open Food Facts</h2>{online.length ? <Rows list={online} onPick={onPick} /> : <p role="status">Nothing found. Try another name.</p>}</>}
+          {Array.isArray(online) && list.length > 0 && <h2 className="rows-title">Food list</h2>}
+          <Rows list={list} onPick={onPick} />
+          {term && !list.length && <p className="soft">Not in the food list.</p>}
+        </div>
+        {term && !Array.isArray(online) && <button className="btn ghost" disabled={online === 'loading'}>{online === 'loading' ? 'Searching Open Food Facts' : 'Search Open Food Facts'}</button>}
+        <button type="button" className="btn ghost" onClick={onClose}>Cancel</button>
+      </form>
+    </Sheet>
   );
 }
 

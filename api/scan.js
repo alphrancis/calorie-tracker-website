@@ -1,4 +1,4 @@
-// Vercel function: POST /api/scan { image: base64 JPEG, grams: number | null } -> { foods } or { error }.
+// Vercel function: POST /api/scan { image: base64 JPEG, grams: number | null, hint: string } -> { foods } or { error }.
 // Keeps GEMINI_API_KEY on the server and scans only for people who are signed in.
 import { askGemini } from '../src/lib/gemini-request.js';
 
@@ -53,18 +53,19 @@ export async function POST(request) {
     return fail(502, 'Could not check your sign-in. Please try again.');
   }
 
-  const { image, grams } = (await request.json().catch(() => null)) ?? {};
+  const { image, grams, hint } = (await request.json().catch(() => null)) ?? {};
   // Every base64 JPEG starts with /9j/.
   if (typeof image !== 'string' || image.length > MAX_IMAGE || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image))
     return fail(400, 'That photo could not be read. Try another one.');
   if (grams != null && !(typeof grams === 'number' && grams > 0 && grams <= 10000))
     return fail(400, 'Enter a weight from 1 to 10,000 g.');
+  if (hint != null && !(typeof hint === 'string' && hint.length <= 200)) return fail(400, 'Keep the hint under 200 characters.');
 
   const wait = tooMany(uid);
   if (wait) return fail(429, wait);
 
   try {
-    return Response.json({ foods: await askGemini(key, image, grams) });
+    return Response.json({ foods: await askGemini(key, image, grams, hint?.trim()) });
   } catch (e) {
     console.error('Scan failed:', e.message);
     // Gemini's own error text can describe the key, so it stays in the server log.

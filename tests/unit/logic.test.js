@@ -73,6 +73,11 @@ test('parses Gemini answers, including code fences', () => {
   expect(parseResponse(body('```json\n' + json + '\n```'))).toHaveLength(1);
   expect(parseResponse(body('{"foods":[]}'))).toEqual([]);
   expect(parseResponse(body('[null,{"name":"Rice","grams":100}]'))).toHaveLength(1);
+  const doubt = '{"foods":[{"name":"Dinuguan","grams":120,"could_be":[{"name":"Kilawin","kcal_per_100g":"150"},null,{"kcal_per_100g":5}]},{"name":"Rice","grams":90,"could_be":"no"}]}';
+  expect(parseResponse(body(doubt)).map((f) => f.couldBe)).toEqual([[{ name: 'Kilawin', kcal: 150, protein: 0, carbs: 0, fat: 0 }], []]);
+  // No calories is not the same as 0 kcal.
+  const gaps = '{"foods":[{"name":"Cola","grams":200,"could_be":[{"name":"Diet cola","kcal_per_100g":0},{"name":"Kilawin"},{"name":"Tea","kcal_per_100g":""}]}]}';
+  expect(parseResponse(body(gaps))[0].couldBe.map((o) => o.kcal)).toEqual([0, null, null]);
   expect(() => parseResponse({ promptFeedback: { blockReason: 'SAFETY' } })).toThrow(/no answer/);
   expect(() => parseResponse(body('{"foods":{}}'))).toThrow(/unreadable/);
   expect(() => parseResponse(body('sorry'))).toThrow(/unreadable/);

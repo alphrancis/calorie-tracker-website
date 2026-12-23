@@ -78,10 +78,10 @@ export default function Foods() {
   );
 }
 
-const Rows = ({ list, onPick }) => (
+export const Rows = ({ list, onPick }) => (
   <div className="rows">
     {list.map((f, i) => (
-      <button key={f.id ?? `${f.name}${i}`} onClick={() => onPick(f)}>
+      <button type="button" key={f.id ?? `${f.name}${i}`} onClick={() => onPick(f)}>
         <span>{f.name}<small>Protein {f.protein.toFixed(1)}, carbs {f.carbs.toFixed(1)}, fat {f.fat.toFixed(1)} g per 100 g</small></span>
         <b>{num(f.kcal)} kcal</b>
       </button>

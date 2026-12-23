@@ -8,16 +8,16 @@ export const ownKey = (uid) => localStorage.getItem(slot(uid)) ?? '';
 export const setKey = (uid, key) =>
   key.trim() ? localStorage.setItem(slot(uid), key.trim()) : localStorage.removeItem(slot(uid));
 
-export async function analyzePhoto(uid, dataUrl, totalGrams) {
+export async function analyzePhoto(uid, dataUrl, totalGrams, hint) {
   const image = dataUrl.split(',')[1], key = ownKey(uid);
-  if (key) return askGemini(key, image, totalGrams);
+  if (key) return askGemini(key, image, totalGrams, hint);
   let res, body;
   try {
     const token = await auth.currentUser.getIdToken();
     res = await fetch('/api/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ image, grams: totalGrams }),
+      body: JSON.stringify({ image, grams: totalGrams, hint }),
       signal: AbortSignal.timeout(58000),
     });
     body = await res.text();
