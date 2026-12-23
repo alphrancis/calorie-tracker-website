@@ -22,7 +22,7 @@ a, .plain { color: var(--link); text-underline-offset: 3px; } .plain { text-deco
 kbd { font: inherit; font-size: 12px; color: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 1px 7px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 660; font-size: 17px; letter-spacing: -.035em; color: var(--text); white-space: nowrap; } .logo .drum { width: 30px; height: 30px; } a:has(> .logo) { text-decoration: none; }
 .drum { display: block; overflow: visible; } .drum path { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; } .drum .fill { stroke: var(--orange); transition: stroke-dasharray .6s; } .drum.met path { fill: var(--orange); stroke: var(--orange); }
-.scene { position: relative; } .scene canvas { position: absolute; inset: 0; display: block; } .chicken { height: 340px; cursor: grab; } .chicken:active { cursor: grabbing; } .chicken canvas { touch-action: pan-y; } .chicken > .drum { height: 80%; margin: 10% auto; }
+.scene { position: relative; } .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .chicken { height: 340px; cursor: grab; } .chicken:active { cursor: grabbing; } .chicken canvas { touch-action: pan-y; } .chicken > .drum { height: 80%; margin: 10% auto; }
 .left strong { display: block; font-size: 84px; line-height: .95; letter-spacing: -.065em; } .left span { font-size: 18px; font-weight: 600; }
 
 /* Switching mode spreads from the button */
@@ -87,7 +87,7 @@ input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; hei
 .found { display: flex; justify-content: space-between; } .item .field { width: 104px; } .item .field > span { font-size: 12px; margin-bottom: 3px; } .item .field input { height: 40px; } .item .est > div { box-shadow: inset 0 0 0 2px var(--orange); }
 
 /* Settings, plan, sign-in */
-.settings > section { margin-bottom: 14px; } .settings > section > h2, .card.row h2 { font-size: 18px; } .settings > section > h2 { margin-bottom: 12px; }
+.settings > section { margin-bottom: 14px; overflow-wrap: anywhere; } .settings > section > h2, .card.row h2 { font-size: 18px; } .settings > section > h2 { margin-bottom: 12px; }
 .plan { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 14px; align-items: start; } .plan aside { position: sticky; top: 90px; } .plan .chicken { height: 280px; } .plan .total { font-size: 17px; } .plan .total strong { font-size: 44px; } .plan dl { display: flex; justify-content: space-between; margin-top: 14px; } .setup { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; } .setup > h1 { margin: 26px 0 20px; }
 .auth { min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 10px 30px; padding: 6px 40px 40px; } .auth .land-top { grid-column: 1/-1; } .auth-side { align-self: center; justify-self: center; width: min(520px, 100%); padding: 10px 34px 34px; border-radius: 36px; background: linear-gradient(160deg, var(--pick), var(--card) 75%); box-shadow: inset 0 0 0 1px var(--line); } .auth-side h2 { font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; margin-bottom: 20px; } .auth-side ul { display: grid; gap: 14px; } .auth-side li { display: flex; align-items: center; gap: 14px; color: var(--soft); } .auth-side li svg { flex: none; box-sizing: content-box; padding: 9px; font-size: 20px; border-radius: 50%; background: var(--raise); color: var(--food); } .auth-side .chicken { height: 320px; }
 .google svg { font-size: 21px; } .or { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 14px; } .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
@@ -149,3 +149,18 @@ dialog { width: min(480px, 94vw); max-width: none; max-height: 94dvh; padding: 0
   .day .flag { padding: 4px 10px 4px 6px; font-size: 12px; line-height: 1.25; border-radius: 14px; } .day .flag svg { flex: none; } .day .sum .macros { grid-column: 1/-1; order: 3; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 4px 0; } .day .sum .macros p { flex-direction: column; font-size: 13px; line-height: 1.35; margin-bottom: 5px; }
   .quick-add { grid-column: 1/-1; order: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .quick-add a { min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 9px 0 8px; border-radius: 16px; background: var(--raise); color: var(--text); font-size: 12px; font-weight: 580; text-decoration: none; } .quick-add svg { font-size: 22px; color: var(--food); } .quick-add a:active { background: var(--orange); }
 }
+
+/* Phones: bars sit flush with the screen edges, so nothing shows around or between them. */
+@media (max-width: 860px) {
+  html:has(.app) { scroll-padding: 70px 0 90px; }
+  .bar { position: static; width: 100%; margin: 0; padding: 8px 10px 8px 16px; background: none; box-shadow: none; border-radius: 0; } .bar + .page { padding-top: 6px; }
+  .bar nav { left: 0; right: 0; bottom: 0; padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); border-radius: 0; box-shadow: 0 -1px 0 var(--line), 0 30px 0 var(--card); }
+  .bar nav .add { width: 50px; height: 50px; margin: 0; box-shadow: none; } .bar nav .add svg { font-size: 28px; }
+  .page { padding-bottom: calc(92px + env(safe-area-inset-bottom)); } .toast { bottom: calc(80px + env(safe-area-inset-bottom)); padding: 0 14px; }
+  .day-tabs { top: 0; margin: -6px -14px; padding: 6px 14px; background: var(--bg); } .day-tabs .seg > div { box-shadow: none; }
+  .land > .land-top { top: 0; width: 100%; margin: 0; padding: 8px 12px 8px 16px; border-radius: 0; background: var(--bg); backdrop-filter: none; box-shadow: 0 1px 0 var(--line); }
+  .stats .card { min-width: 0; } .stats dd em { display: block; } .rows span small { text-wrap: pretty; } .photo.blank ~ * .btn, .scan-cols .btn { padding-inline: 10px; }
+  dialog, .portion, .menu { width: 100%; } .item { flex-wrap: wrap; } .item > div:not(.field) { flex: 1 0 100%; } .item > strong { flex: 1; }
+  .settings .entry { flex-wrap: wrap; gap: 0 12px; } .settings .entry > div { flex: 1 0 calc(100% - 60px); } .settings .entry > span { order: 3; width: 100%; color: var(--soft); font-size: 14px; }
+}
+@media (max-width: 400px) { .inline { flex-direction: column; align-items: stretch; } .inline .btn { align-self: stretch; } .quick-add { gap: 5px; margin: 0 -6px; } .quick-add a { font-size: 11px; } .tabs a { min-width: 0; padding: 0 8px; gap: 5px; } }
