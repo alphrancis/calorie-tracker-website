@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MdAdd, MdBarChart, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
+import { MdAdd, MdBarChart, MdDashboard, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
 import { num } from './lib/calc.js';
 import { configured } from './lib/firebase.js';
 import { searchLocal } from './lib/foods.js';
@@ -14,6 +14,7 @@ import Landing from './screens/Landing.jsx';
 import Plan from './screens/Plan.jsx';
 import Scan from './screens/Scan.jsx';
 import Settings from './screens/Settings.jsx';
+import { useLens } from './Lens.jsx';
 import { Link, Logo, Sheet, ThemeToggle } from './ui.jsx';
 
 export default function App() {
@@ -23,6 +24,8 @@ export default function App() {
 }
 
 const PAGES = { '/history': History, '/foods': Foods, '/custom-food': CustomFood, '/scan': Scan, '/settings': Settings, '/plan': Plan };
+/** Shown in the phone toolbar once the large title has scrolled away. */
+const TITLES = { '/history': 'Insights', '/settings': 'Settings', '/plan': 'Edit plan', '/foods': 'Add food', '/scan': 'Add food', '/custom-food': 'Add food' };
 
 function Screens() {
   const { user, profile } = useStore();
@@ -30,6 +33,19 @@ function Screens() {
   const [menu, setMenu] = useState(false);
   const [food, setFood] = useState(null);
   const ready = Boolean(user && profile?.sex);
+  const [lens, lensed] = useLens();
+  // The phone toolbar changes once the page has moved under it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const move = () => {
+      root.toggleAttribute('data-scrolled', scrollY > 24);
+      // The small title takes over once the large one is behind it.
+      const large = document.querySelector('.page h1'), small = document.querySelector('.bar-title');
+      root.toggleAttribute('data-titled', Boolean(large && small) && large.getBoundingClientRect().bottom < small.offsetTop + 22);
+    };
+    addEventListener('scroll', move, { passive: true });
+    return () => removeEventListener('scroll', move);
+  }, []);
   useEffect(() => {
     if (!ready) return;
     const key = (e) => {
@@ -51,8 +67,9 @@ function Screens() {
     <div className="app">
       <header className="bar">
         <Link to="/" className="home"><Logo /></Link>
-        <nav aria-label="Main">
-          <Link to="/" aria-current={Page === Day ? 'page' : undefined}><MdGridView />Overview</Link>
+        {TITLES[path] && <p className="bar-title phone-only" aria-hidden="true">{TITLES[path]}</p>}
+        <nav aria-label="Main" {...lensed}>
+          <Link to="/" aria-current={Page === Day ? 'page' : undefined}><MdGridView /><MdDashboard className="phone-only" />Overview</Link>
           <Link to="/history" aria-current={here('/history')}><MdBarChart />Insights</Link>
           <Link to="/foods" className="add" aria-current={here('/foods', '/scan', '/custom-food')}><MdAdd />Add food</Link>
           <Link to="/scan" className="phone" aria-current={here('/scan')}><MdPhotoCamera />Scan</Link>
@@ -64,6 +81,7 @@ function Screens() {
           <Account />
         </div>
       </header>
+      {lens}
       <Top key={path}><Page /></Top>
       {menu && <Menu onClose={() => setMenu(false)} onFood={(f) => (setMenu(false), setFood(f))} />}
       {food && <Portion food={food} onClose={() => setFood(null)} />}
@@ -123,7 +141,7 @@ function Toast() {
   const { toast, clearToast } = useStore();
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(clearToast, 5000);
+    const t = setTimeout(clearToast, toast.action ? 8000 : 5000);
     return () => clearTimeout(t);
   }, [toast]);
   return (

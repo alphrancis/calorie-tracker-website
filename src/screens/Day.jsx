@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MdAdd, MdBookmarkAdd, MdChevronLeft, MdChevronRight, MdContentCopy, MdDeleteOutline, MdLocalFireDepartment, MdPhotoCamera, MdRemove, MdReplay, MdShuffle } from 'react-icons/md';
+import { MdAdd, MdBakeryDining, MdBookmarkAdd, MdChevronLeft, MdChevronRight, MdContentCopy, MdCookie, MdDeleteOutline, MdDinnerDining, MdLocalFireDepartment, MdLunchDining, MdPhotoCamera, MdRemove, MdReplay, MdShuffle } from 'react-icons/md';
 import { MEALS, capitalize, guessMeal, num, sumMacros } from '../lib/calc.js';
 import { addDays, fmt, fromKey, weekOf } from '../lib/dates.js';
 import { GLASS, WATER_GOAL, fastStatus, fitsIn, recentFoods, resize } from '../lib/extras.js';
@@ -11,12 +11,28 @@ import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitl
 import { Portion } from './Foods.jsx';
 
 const FIRST = '2020-01-01';
+const ICONS = { breakfast: MdBakeryDining, lunch: MdLunchDining, dinner: MdDinnerDining, snack: MdCookie };
 
 export default function Day() {
   const { entries, profile, selected, today, targets, exceeded, selectDay } = useStore();
   const date = useRef();
   const [tab, setTab] = useState('meals'); // phones show one group at a time
+  const tabs = useRef();
   useTitle();
+  // The tabs turn to glass while they are pinned under the phone toolbar.
+  useEffect(() => {
+    const el = tabs.current;
+    let io;
+    const watch = () => {
+      io?.disconnect();
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      io = new IntersectionObserver(([e]) => el.classList.toggle('pinned', e.intersectionRatio < 1), { rootMargin: `-${top + 1}px 0px 9999px`, threshold: [0, 1] });
+      io.observe(el);
+    };
+    watch();
+    addEventListener('resize', watch); // turning the phone moves the toolbar
+    return () => (io.disconnect(), removeEventListener('resize', watch));
+  }, []);
   const h = new Date().getHours();
   const hello = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
   const isToday = selected === today;
@@ -27,11 +43,12 @@ export default function Day() {
     <main className="page day">
       <header className="head">
         <div><p className="soft">{hello}, {profile.name}</p><h1>{isToday ? 'Today' : fmt(selected, { weekday: 'long' })}</h1></div>
+        {!isToday && <button className="btn small ghost phone-only" onClick={() => selectDay(today)}>Today</button>}
         <div className="day-nav">
           {!isToday && <button onClick={() => selectDay(today)}>Today</button>}
           <button aria-label="Previous day" disabled={selected <= FIRST} onClick={() => selectDay(addDays(selected, -1))}><MdChevronLeft /></button>
           <span>
-            <button onClick={() => date.current.showPicker()} aria-label="Pick a date">{fmt(selected, { month: 'short', day: 'numeric', year: 'numeric' })}</button>
+            <button onClick={() => date.current.showPicker()} aria-label="Pick a date"><span>{fmt(selected, { month: 'short', day: 'numeric' })}<span className={selected.slice(0, 4) === today.slice(0, 4) ? 'year' : undefined}>, {selected.slice(0, 4)}</span></span></button>
             <input ref={date} type="date" tabIndex={-1} aria-hidden="true" min={FIRST} max={today} value={selected}
               onChange={(e) => e.target.value >= FIRST && e.target.value <= today && selectDay(e.target.value)} />
           </span>
@@ -48,11 +65,11 @@ export default function Day() {
           </div>
           <Macros now={eaten} goal={targets} />
           <nav className="quick-add" aria-label="Add food">
-            {MEALS.map((m) => <Link key={m} to={`/foods?meal=${m}`}><MdAdd />{capitalize(m)}</Link>)}
+            {MEALS.map((m) => { const Icon = ICONS[m]; return <Link key={m} to={`/foods?meal=${m}`}><Icon />{capitalize(m)}</Link>; })}
             <Link to="/scan"><MdPhotoCamera />Scan</Link>
           </nav>
         </section>
-        <div className="day-tabs"><Segmented label="Show" options={[['meals', 'Meals'], ['quick', 'Quick add'], ['progress', 'Progress']]} value={tab} onChange={setTab} /></div>
+        <div className="day-tabs" ref={tabs}><Segmented label="Show" options={[['meals', 'Meals'], ['quick', 'Quick add'], ['progress', 'Progress']]} value={tab} onChange={setTab} /></div>
         <Week />
         <Water /><Fasting /><Weight />
         <div className="meals">{MEALS.map((m) => <Meal key={m} meal={m} list={entries.filter((e) => e.meal === m)} />)}</div>
@@ -106,7 +123,7 @@ function Meal({ meal, list }) {
         <Sheet onClose={() => setNaming(false)} label="Save as a meal">
           <form className="stack" onSubmit={(e) => { e.preventDefault(); saveMeal(name.trim(), list); setNaming(false); setName(''); }}>
             <h2>Save as a meal</h2>
-            <p className="soft">{list.map((e) => e.foodName).join(', ')}. You can log all of it again with one click.</p>
+            <p className="soft">{list.map((e) => e.foodName).join(', ')}. You can log all of it again later.</p>
             <Field label="Meal name" required autoFocus maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
             <div className="pair"><button type="button" className="btn ghost" onClick={() => setNaming(false)}>Cancel</button><button className="btn" disabled={!name.trim()}>Save meal</button></div>
           </form>
@@ -136,12 +153,13 @@ function Entry({ e }) {
       </button>
       <strong>{num(e.kcal)}</strong>
       <button className="icon" aria-label={`Delete ${e.foodName}`} onClick={() => deleteEntry(e)}><MdDeleteOutline /></button>
-      {edit && <Edit e={e} onClose={() => setEdit(false)} />}
+      <MdChevronRight className="more phone-only" />
+      {edit && <Edit e={e} onClose={() => setEdit(false)} onDelete={() => (setEdit(false), deleteEntry(e))} />}
     </div>
   );
 }
 
-function Edit({ e, onClose }) {
+function Edit({ e, onClose, onDelete }) {
   const { updateEntry, showToast } = useStore();
   const tbsp = tablespoon({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
   const [unit, setUnit] = useState((tbsp && e.unit) || 'g');
@@ -158,6 +176,7 @@ function Edit({ e, onClose }) {
         <Grams text={text} setText={setText} kcal={next.kcal} tbsp={tbsp} unit={unit} setUnit={setUnit} />
         <MealPicker value={meal} onChange={setMeal} />
         <div className="pair"><button type="button" className="btn ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={!grams}>Save changes</button></div>
+        <button type="button" className="btn danger phone-only" onClick={onDelete}>Delete</button>
       </form>
     </Sheet>
   );

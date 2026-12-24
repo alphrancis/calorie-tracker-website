@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { MdAddCircleOutline, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch } from 'react-icons/md';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { MdAddCircleOutline, MdClose, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch } from 'react-icons/md';
 import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
 import { UNITS, unitGrams } from './lib/spoons.js';
@@ -59,21 +59,45 @@ export function useTitle(title) {
 }
 
 export function Sheet({ onClose, label, className, children }) {
-  const ref = useRef(), outside = useRef(false);
-  useEffect(() => {
+  const ref = useRef(), outside = useRef(false), from = useRef(null), typed = useRef(false);
+  // A layout effect closes the dialog while it is still on the page, so the focus goes back to what opened it.
+  useLayoutEffect(() => {
     const d = ref.current;
+    // Start in the first field, except for an amount: that is only selected once it is tapped.
+    const amount = d.querySelector('.grams');
+    d.firstChild.inert = Boolean(amount); // or the browser focuses it for a moment, and phones show the keyboard
     d.showModal();
+    d.firstChild.inert = false;
+    (amount ? d : d.querySelector('input'))?.focus();
     return () => d.close();
   }, []);
+  // Phones: pull the top of the sheet down to close it.
+  const pull = (e) => Math.max(0, e.clientY - from.current);
+  const release = () => { from.current = null; ref.current.style.translate = ref.current.style.transition = ''; }; // springs back
+  const drag = {
+    onPointerDown: (e) => { if (e.target.closest('button')) return; from.current = e.clientY; ref.current.style.transition = 'none'; e.currentTarget.setPointerCapture(e.pointerId); },
+    onPointerMove: (e) => { if (from.current !== null) ref.current.style.translate = `0 ${pull(e)}px`; },
+    // Not after typing: only Close and Cancel throw that away.
+    onPointerUp: (e) => { if (from.current === null) return; if (pull(e) > 90 && !typed.current) onClose(); else release(); },
+    onPointerCancel: release,
+  };
   return (
     <dialog
-      ref={ref} aria-label={label} className={className}
+      ref={ref} aria-label={label} className={className} tabIndex={-1}
       onCancel={(e) => (e.preventDefault(), onClose())}
+      onChange={(e) => { if (e.target.type !== 'range') typed.current = true; }}
+      // Enter saves, also when no field has the focus. Not while it is held down from opening the sheet.
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' || e.repeat || e.target.closest('button, input, a')) return;
+        e.preventDefault(); // or the same press opens the sheet again
+        ref.current.querySelector('form .btn:not([type=button])')?.click();
+      }}
       // Dragging out of the box ends in a click on the backdrop, so look at where the press began.
       onPointerDown={(e) => { outside.current = e.target === ref.current; }}
       onClick={(e) => e.target === ref.current && outside.current && onClose()}
     >
       <div>{children}</div>
+      <div className="sheet-top phone-only" {...drag}><i /><button type="button" className="icon" aria-label="Close" onClick={onClose}><MdClose /></button></div>
     </dialog>
   );
 }

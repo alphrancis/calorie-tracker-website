@@ -26,7 +26,7 @@ export default function Settings() {
         </form>
       </section>
       <section className="card row">
-        <div><h2>Appearance</h2><p className="soft">{theme === 'dark' ? 'Dark' : 'Light'} mode is on in this browser.</p></div>
+        <div><h2>Appearance</h2><p className="soft">{theme === 'dark' ? 'Dark' : 'Light'} mode is on.</p></div>
         <ThemeToggle />
       </section>
       <section className="card">
@@ -48,7 +48,7 @@ export default function Settings() {
           <Field label="Gemini API key" type="password" autoComplete="off" value={key} onChange={(e) => setKeyText(e.target.value)} />
           <div className="pair">
             <button className="btn" disabled={!key.trim()}>Save key</button>
-            {hasKey && <button type="button" className="btn ghost" onClick={() => (setKey(user.uid, ''), setHasKey(false))}>Remove key</button>}
+            {hasKey && <button type="button" className="btn ghost danger" onClick={() => (setKey(user.uid, ''), setHasKey(false))}>Remove key</button>}
           </div>
         </form>
       </section>
@@ -73,7 +73,7 @@ export default function Settings() {
         <h2>Account</h2>
         <div className="stack">
           <p>{user.email}<br /><span className="soft">{pending ? 'Some records are waiting to be saved online.' : 'All records are saved online.'}</span></p>
-          <button className="btn ghost" onClick={signOut}>Sign out</button>
+          <button className="btn ghost danger" onClick={signOut}>Sign out</button>
         </div>
       </section>
     </main>

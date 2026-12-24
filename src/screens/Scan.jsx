@@ -7,6 +7,7 @@ import { searchLocal, searchOnline } from '../lib/foods.js';
 import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
+import { phone } from '../lib/theme.js';
 import { Rows } from './Foods.jsx';
 import { AddTabs, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
@@ -34,6 +35,9 @@ export default function Scan() {
   const fileRef = useRef();
   const nativeCam = useRef();
   useEffect(() => { draft = null; }, []);
+  // On phones the answer arrives below the screen, so go to it.
+  const answer = useRef();
+  useEffect(() => { if (phone.matches) answer.current?.scrollIntoView({ block: error ? 'nearest' : 'start' }); }, [!items, error]);
 
   const manual = mode === 'manual';
   const weight = manual && Number(weightText) > 0 ? Number(weightText) : null;
@@ -152,11 +156,11 @@ export default function Scan() {
               {before && !items?.length && <button type="button" className="btn ghost" disabled={busy} onClick={() => (setItems(before), setBefore(null), setError(''))}>Back to the last results</button>}
             </form>
           )}
-          {error && <p className="warm" role="alert">{error} <button className="plain" onClick={openSettings}>Open Settings</button></p>}
-          {items?.length === 0 && <p role="status">No food found in this photo. Try another one, or <button className="plain" onClick={startOver}>scan again with a hint</button>.</p>}
+          {error && <p ref={answer} className="warm" role="alert">{error} <button className="plain" onClick={openSettings}>Open Settings</button></p>}
+          {items?.length === 0 && <p ref={answer} role="status">No food found in this photo. Try another one, or <button className="plain" onClick={startOver}>scan again with a hint</button>.</p>}
           {items?.length > 0 && (
             <>
-              <header className="found"><h2>{items.length} item{items.length === 1 ? '' : 's'} found</h2><span>{num(grams)} g</span></header>
+              <header ref={answer} className="found"><h2>{items.length} item{items.length === 1 ? '' : 's'} found</h2><span>{num(grams)} g</span></header>
               {items.some((i) => i.estimated) && <p className="notice">Weights marked “AI estimate” are guessed from the photo. Type the real grams to correct them.</p>}
               <div>
                 {items.map((i) => (
@@ -235,7 +239,7 @@ function ChangeFood({ item, onPick, onClose }) {
           {term && !list.length && <p className="soft">Not in the food list.</p>}
         </div>
         {term && !Array.isArray(online) && <button className="btn ghost" disabled={online === 'loading'}>{online === 'loading' ? 'Searching Open Food Facts' : 'Search Open Food Facts'}</button>}
-        <button type="button" className="btn ghost" onClick={onClose}>Cancel</button>
+        <button type="button" className="btn ghost cancel" onClick={onClose}>Cancel</button>
       </form>
     </Sheet>
   );
@@ -263,7 +267,7 @@ export function Webcam({ onClose, onShot, onFail, max = 1024 }) {
         <button className="btn" disabled={!ready} onClick={() => onShot(toJpeg(video.current, video.current.videoWidth, video.current.videoHeight, max, 0.8))}>
           {ready ? 'Take photo' : 'Starting camera'}
         </button>
-        <button className="btn ghost" onClick={onClose}>Cancel</button>
+        <button className="btn ghost cancel" onClick={onClose}>Cancel</button>
       </div>
     </Sheet>
   );

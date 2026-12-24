@@ -42,7 +42,7 @@ export default function Landing() {
           </Tilt>
           <Tilt className="card third rise">
             <h3>Saved meals</h3>
-            <p>Save a usual breakfast once, then log all of it with one click.</p>
+            <p>Save a usual breakfast once, then log it again in one go.</p>
             <div className="chip" aria-hidden="true"><MdBookmarkAdded /><b>Tapsilog</b><span>3 items</span></div>
           </Tilt>
           <Tilt className="card third rise">
@@ -53,6 +53,7 @@ export default function Landing() {
           <Tilt className="card third rise">
             <h3>Quick search</h3>
             <p>Press Ctrl K anywhere and type a food. Packaged food also works by barcode number.</p>
+            <p className="phone-only">Tap the search button at the top and type a food. Packaged food also works by barcode number.</p>
             <div className="keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></div>
           </Tilt>
         </section>

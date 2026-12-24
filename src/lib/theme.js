@@ -5,9 +5,14 @@ const root = document.documentElement;
 const current = () => root.dataset.theme; // set in index.html before the first paint
 const system = matchMedia('(prefers-color-scheme: dark)');
 
+export const phone = matchMedia('(max-width: 860px)'); // the same width as in the CSS
+const [dark, light] = phone.matches ? ['#000000', '#f2f2f7'] : ['#080c10', '#f1f6f9'];
+const paint = () => { document.querySelector('meta[name=theme-color]').content = current() === 'dark' ? dark : light; };
+if (phone.matches) paint();
+
 function apply(theme) {
   root.dataset.theme = theme;
-  document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#080c10' : '#f1f6f9';
+  paint();
   subs.forEach((f) => f());
 }
 // Follow the device until the person picks a mode.
