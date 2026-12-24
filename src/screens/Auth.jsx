@@ -83,7 +83,8 @@ export default function Auth({ start }) {
       if (mode === 'up') await createUserWithEmailAndPassword(auth, email.trim(), password);
       else if (mode === 'in') await signInWithEmailAndPassword(auth, email.trim(), password);
       else {
-        await sendPasswordResetEmail(auth, email.trim());
+        // Say the same for an unknown email, so nobody can find out who has an account.
+        await sendPasswordResetEmail(auth, email.trim()).catch((e) => { if (e.code !== 'auth/user-not-found') throw e; });
         setNote('If that email has an account, a reset link is on its way.');
       }
     });
