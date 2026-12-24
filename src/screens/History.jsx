@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { MdChevronLeft, MdChevronRight, MdDeleteOutline, MdFileDownload } from 'react-icons/md';
+import { MdDeleteOutline, MdFileDownload } from 'react-icons/md';
 import { num, sumMacros } from '../lib/calc.js';
-import { addDays, fmt, fromKey } from '../lib/dates.js';
-import { monthDays, toCsv } from '../lib/extras.js';
+import { addDays, dayKey, fmt, fromKey } from '../lib/dates.js';
+import { toCsv } from '../lib/extras.js';
 import { go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
+import Calendar from '../Calendar.jsx';
 import { Scene } from '../Scene.jsx';
-import { Drum, Macros, Segmented, useTitle } from '../ui.jsx';
+import { Macros, Segmented, useTitle } from '../ui.jsx';
 
 export default function History() {
   const { days: all, allDays, showToast, totals, limit, targets, exceeded, today, selectDay } = useStore();
@@ -91,28 +92,14 @@ export default function History() {
   );
 }
 
-/** A drumstick per day: the border shows how full the day was, a solid one means calories met. */
 function Month({ onOpen }) {
-  const { totals, limit, today } = useStore();
+  const { today } = useStore();
   const now = fromKey(today);
-  const [back, setBack] = useState(0);
-  const first = new Date(now.getFullYear(), now.getMonth() - back, 1);
-  const list = monthDays(first.getFullYear(), first.getMonth());
-  const cooked = list.filter((d) => d && totals[d] >= limit).length;
   return (
     <section className="card month">
-      <header>
-        <h2>{first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2>
-        <button className="icon" aria-label="Previous month" disabled={back >= 12} onClick={() => setBack(back + 1)}><MdChevronLeft /></button>
-        <button className="icon" aria-label="Next month" disabled={!back} onClick={() => setBack(back - 1)}><MdChevronRight /></button>
-      </header>
-      <div className="cal">
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <small key={i} aria-hidden="true">{d}</small>)}
-        {list.map((d, i) => d ? (
-          <button key={d} disabled={d > today} onClick={() => onOpen(d)} aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Drum value={(totals[d] ?? 0) / limit} /><small>{fromKey(d).getDate()}</small></button>
-        ) : <span key={i} />)}
-      </div>
-      <p className="soft">{cooked} chicken{cooked === 1 ? '' : 's'} cooked this month, one for each day you met your calories.</p>
+      <Calendar value={today} min={dayKey(new Date(now.getFullYear(), now.getMonth() - 12, 1))} onPick={onOpen}>
+        {(cooked) => <p className="soft">{cooked} chicken{cooked === 1 ? '' : 's'} cooked this month, one for each day you met your calories.</p>}
+      </Calendar>
     </section>
   );
 }

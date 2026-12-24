@@ -8,6 +8,8 @@ import { tablespoon, unitGrams } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
+import Calendar from '../Calendar.jsx';
+import { phone } from '../lib/theme.js';
 import { Portion } from './Foods.jsx';
 
 const FIRST = '2020-01-01';
@@ -18,6 +20,7 @@ export default function Day() {
   const date = useRef();
   const [tab, setTab] = useState('meals'); // phones show one group at a time
   const tabs = useRef();
+  const [picking, setPicking] = useState(false);
   useTitle();
   // The tabs turn to glass while they are pinned under the phone toolbar.
   useEffect(() => {
@@ -41,6 +44,7 @@ export default function Day() {
   const over = exceeded[selected];
   return (
     <main className="page day">
+      {picking && <Sheet onClose={() => setPicking(false)} label="Pick a date" className="picker"><Calendar value={selected} min={FIRST} onPick={(d) => (selectDay(d), setPicking(false))} /></Sheet>}
       <header className="head">
         <div><p className="soft">{hello}, {profile.name}</p><h1>{isToday ? 'Today' : fmt(selected, { weekday: 'long' })}</h1></div>
         {!isToday && <button className="btn small ghost phone-only" onClick={() => selectDay(today)}>Today</button>}
@@ -48,7 +52,7 @@ export default function Day() {
           {!isToday && <button onClick={() => selectDay(today)}>Today</button>}
           <button aria-label="Previous day" disabled={selected <= FIRST} onClick={() => selectDay(addDays(selected, -1))}><MdChevronLeft /></button>
           <span>
-            <button onClick={() => date.current.showPicker()} aria-label="Pick a date"><span>{fmt(selected, { month: 'short', day: 'numeric' })}<span className={selected.slice(0, 4) === today.slice(0, 4) ? 'year' : undefined}>, {selected.slice(0, 4)}</span></span></button>
+            <button onClick={() => (phone.matches ? setPicking(true) : date.current.showPicker())} aria-label="Pick a date"><span>{fmt(selected, { month: 'short', day: 'numeric' })}<span className={selected.slice(0, 4) === today.slice(0, 4) ? 'year' : undefined}>, {selected.slice(0, 4)}</span></span></button>
             <input ref={date} type="date" tabIndex={-1} aria-hidden="true" min={FIRST} max={today} value={selected}
               onChange={(e) => e.target.value >= FIRST && e.target.value <= today && selectDay(e.target.value)} />
           </span>

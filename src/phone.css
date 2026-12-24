@@ -33,7 +33,7 @@ strong { letter-spacing: -.025em; font-weight: 700; } small { font-size: var(--f
 
 /* ---------- Liquid Glass ----------
    One rule for everything that floats. --lens is only set where the browser can bend what is behind (see Lens.jsx). */
-.bar nav::before, .bar .icon, .bar .find, .bar nav .add, .day-nav, .day-tabs.pinned .seg > div, .land > .land-top, .toast p, dialog, .sheet-top .icon {
+.bar nav::before, .bar .icon, .bar .find, .bar nav .add, .day-nav, .day-tabs.pinned .seg > div, .land > .land-top, .toast p, dialog, .sheet-top .icon, .cal-nav {
   background: var(--fill); box-shadow: var(--rim), var(--lift);
   -webkit-backdrop-filter: blur(var(--blur, 12px)) var(--see); backdrop-filter: blur(var(--blur, 12px)) var(--see);
 }
@@ -167,7 +167,22 @@ input[type=range]:active::-moz-range-thumb { scale: 1.35; background: #ffffff59;
 .history .head { display: block; margin-bottom: 16px; } .history .tools { flex-wrap: wrap; gap: 8px; } .history .tools .seg { flex: 1 1 8em; order: -1; } .history .tools .btn { padding: 0 14px; }
 .stats { display: block; padding: 4px 16px; margin-bottom: 16px; border-radius: var(--r); background: var(--card); } .stats .card { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0; border-radius: 0; background: none; } .stats .card + .card { border-top: .5px solid var(--line); margin-right: -16px; padding-right: 16px; } .stats dt { min-height: 0; font-size: var(--body); color: var(--text); } .stats dd { font-size: var(--body); font-weight: 600; letter-spacing: 0; white-space: nowrap; } .stats dd em { display: inline; font-size: inherit; }
 .chart { padding: 16px 8px 8px; margin-bottom: 16px; } .chart > header { margin: 0; padding: 0 8px; } .chart .scene { height: 224px; } .legend { font-size: var(--foot); }
-.cal { gap: 2px; margin: 0 -8px 12px; } .cal button { padding: 6px 0 4px; min-height: 54px; } .cal button:hover:enabled { background: none; } .cal small { font-size: var(--cap); }
+/* Calendar: like the one on iPhone, with a small drumstick under each logged day. The arrows and the chosen day are glass. */
+:is(.month, .picker > div) > header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 0 0 8px; }
+:is(.month, .picker > div) > header h2 { font-size: min(var(--t3), 5.2vw); white-space: nowrap; flex: none; position: relative; display: flex; align-items: center; gap: 2px; min-height: 44px; } .choose { display: grid; color: var(--link); font-size: 24px; } .choose::after { content: ''; position: absolute; inset: 0; } .choose svg { transition: rotate .3s var(--slide); } .choose[aria-expanded=true] svg { rotate: 90deg; }
+.cal-nav { display: flex; border-radius: 99px; } .cal-nav .icon, .card > header .cal-nav .icon { margin: 0; color: var(--text); } .cal-nav .icon:disabled { opacity: .3; }
+.cal { gap: 2px 0; margin: 0 -8px; } .cal > small { font-size: var(--foot); font-weight: 600; padding-bottom: 4px; }
+.cal button, .cal-months button { position: relative; z-index: 0; border-radius: 0; } .cal button:hover:enabled { background: none; } .cal button { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 1px; min-height: 54px; padding: 0; }
+.cal button small { display: grid; place-items: center; height: 38px; font-size: min(var(--t3), 6vw); line-height: 1; color: var(--text); } .cal .drum { width: 14px; height: 14px; } .cal .drum path { stroke-width: 11; } .cal .empty .drum { visibility: hidden; }
+.cal .today small { color: var(--link); font-weight: 600; } .cal button[aria-current] small { color: #fff; font-weight: 600; }
+:is(.cal, .cal-months) [aria-current]::before { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: 38px; height: 38px; margin-left: -19px; border-radius: 99px; background: color-mix(in srgb, var(--blue) 92%, transparent); box-shadow: inset 1.5px 1.5px 1px -1px #ffffffb3, inset -1.5px -1.5px 1px -1px #ffffff80, inset 0 0 8px #ffffff40, 0 4px 12px color-mix(in srgb, var(--blue) 35%, transparent); }
+.cal button, .cal-months button { transition: scale .4s var(--spring); } :is(.cal, .cal-months) button:active:enabled { scale: 1.12; }
+.cal-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 0; } .cal-months button { min-height: 52px; font-size: var(--body); } .cal-months button:disabled { opacity: .35; } .cal-months [aria-current] { color: #fff; font-weight: 600; } .cal-months [aria-current]::before { inset: 4px 8px; width: auto; height: auto; margin: 0; }
+.month > .soft { margin-top: 12px; }
+/* The date picker drops from the date, clear enough to see the page through it. */
+dialog.picker { width: min(100% - 2 * var(--side), 380px); margin: calc(var(--under) + 4px) auto auto max(var(--side), calc(50% - var(--wide) / 2 + var(--side))); border-radius: 32px; --blur: 18px; --see: saturate(1.8) brightness(1.08); transform-origin: 70px 0; animation: drop .4s var(--spring); } @keyframes drop { from { scale: .5; opacity: 0; } }
+:root[data-theme=light] .picker { background: #ffffffb3; } :root[data-theme=dark] .picker { background: #1c1c1eb8; --see: saturate(1.6) brightness(.8); } .picker::backdrop { background: #0000001f; }
+dialog.picker > div:not(.sheet-top) { padding: 10px 18px 14px; } .picker .sheet-top { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; }
 .macros { gap: 14px; } .macros p { font-size: var(--sub); }
 
 /* ---------- Add food ---------- */

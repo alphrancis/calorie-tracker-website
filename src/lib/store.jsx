@@ -72,6 +72,7 @@ export function StoreProvider({ children }) {
   const saves = useRef(0);
   const [myFoods, setMyFoods] = useState([]);
   const [picked, setPicked] = useState(null); // null = follow today
+  const [reach, setReach] = useState(null); // oldest day a calendar has asked for
   const [toast, setToast] = useState(null);
   const [pending, setPending] = useState(false);
   const today = useToday();
@@ -171,6 +172,7 @@ export function StoreProvider({ children }) {
     setExceeded({});
     setMyFoods([]);
     setPicked(null);
+    setReach(null);
     live.current = { ...live.current, days: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false, cleanDays: false, cleanOver: false };
     unsure.current.clear();
     if (!uid) return;
@@ -220,7 +222,7 @@ export function StoreProvider({ children }) {
   // further back only when an older day is opened.
   const base = addDays(today, -400);
   const weekStart = weekOf(selected)[0];
-  const from = weekStart < base ? weekStart : base;
+  const from = [weekStart, base, reach ?? base].sort()[0];
   useEffect(() => {
     if (!uid) return;
     return onSnapshot(
@@ -380,6 +382,7 @@ export function StoreProvider({ children }) {
   const value = {
     user, profile, today, selected, days, weights, meals, water: water[selected] ?? 0, entries, totals, streak, myFoods, allFoods, toast, pending, showToast,
     selectDay: (d) => setPicked(d === today ? null : d),
+    loadFrom: (d) => { if (d < from) setReach(d); },
     clearToast: () => setToast(null),
     findFood: (name) => findByName(allFoods, name),
     limit, exceeded,
