@@ -75,7 +75,7 @@ export default function Plan({ first = false }) {
               <p className="soft">Maintenance is {num(maintenance(result))} kcal. {GOALS[d.goal].label}.</p>
               <dl><div><dt>Protein</dt><dd>{num(m.protein)} g</dd></div><div><dt>Carbs</dt><dd>{num(m.carbs)} g</dd></div><div><dt>Fat</dt><dd>{num(m.fat)} g</dd></div></dl>
             </>
-          ) : <p className="soft">{7 - answered} answer{answered === 6 ? '' : 's'} left until your daily calories appear here.</p>}
+          ) : <p className="soft">{answered === 7 ? 'Enter your maintenance calories to see your plan.' : `${7 - answered} answer${answered === 6 ? '' : 's'} left until your daily calories appear here.`}</p>}
         </aside>
       </div>
     </main>
