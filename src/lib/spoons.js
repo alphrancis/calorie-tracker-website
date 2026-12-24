@@ -37,7 +37,7 @@ function find(rows, { full, head }, kcal) {
   if (kind) head = `${kind} sugar`;
   const row = rows.find(([re]) => re.test(head));
   const [, grams, low = 0, high = Infinity] = row ?? [];
-  return row && (kcal === undefined || (kcal >= low && kcal <= high)) ? grams : null;
+  return row && (kcal === undefined || (kcal > low - 0.01 && kcal < high + 0.01)) ? grams : null;
 }
 
 /** Grams in a tablespoon of this food, or null when people don't measure it by the spoon. */
