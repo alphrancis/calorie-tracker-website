@@ -1,4 +1,4 @@
-import bundled from './foods.json'; // same list as the mobile app
+import bundled from './foods.json'; // the mobile app's list, with fishball and pork BBQ corrected
 import meals from './meals.json'; // extra meals, typical values per 100 g
 
 export const BUNDLED = [...bundled, ...meals].map((f) => ({ ...f, source: 'bundled' }));

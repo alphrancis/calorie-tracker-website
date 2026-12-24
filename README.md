@@ -60,5 +60,5 @@ in their browser.
 **Add food > New food** uses the same function to read the nutrition facts on a package. The AI copies the
 numbers as printed, and the site works out the values per 100 g.
 
-`src/lib/foods.json` is a copy of the food list in the Flutter app. `src/lib/meals.json` adds more meals,
+`src/lib/foods.json` is a copy of the food list in the Flutter app, with corrected values for fishball and pork BBQ. `src/lib/meals.json` adds more meals,
 with typical values per 100 g.
