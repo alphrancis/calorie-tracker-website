@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ACTIVITIES, GOALS, bmiInfo, macroTargets, maintenance, num } from '../lib/calc.js';
-import { go } from '../lib/router.js';
+import { back, go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
+import { phone } from '../lib/theme.js';
 import { Chicken } from '../Scene.jsx';
 import { Field, Logo, Segmented, ThemeToggle, useTitle } from '../ui.jsx';
 
@@ -46,7 +47,8 @@ export default function Plan({ first = false }) {
     saveProfile(result);
     if (first) return go('/');
     showToast('Plan updated');
-    go('/settings');
+    if (phone.matches) back(); // phones have a Back button and swipe, which must not lead here again
+    else go('/settings');
   }
 
   return (

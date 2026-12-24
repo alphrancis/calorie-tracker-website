@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { phone } from './theme.js';
 
 const subs = new Set();
 const notify = () => subs.forEach((f) => f());
@@ -10,7 +11,12 @@ export function useRoute() {
   const [path, query] = hash.slice(1).split('?');
   return { path: path || '/', params: new URLSearchParams(query) };
 }
+const page = (path) => path.split('?')[0];
+const ADDING = ['/foods', '/scan', '/custom-food']; // on phones these are tabs of one page, so one Back leaves them all
 export function go(path) {
+  const from = location.hash.slice(1) || '/';
+  if (path === from) return window.scrollTo(0, 0);
+  if (phone.matches && (page(path) === page(from) || [path, from].every((p) => ADDING.includes(page(p))))) return replace(path);
   history.pushState({ inApp: true }, '', `#${path}`);
   window.scrollTo(0, 0);
   notify();

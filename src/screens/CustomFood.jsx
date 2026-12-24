@@ -3,8 +3,9 @@ import { MEALS } from '../lib/calc.js';
 import { fmt } from '../lib/dates.js';
 import { readLabel } from '../lib/gemini.js';
 import { fileToJpeg } from '../lib/image.js';
-import { go, useRoute } from '../lib/router.js';
+import { back, go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
+import { phone } from '../lib/theme.js';
 import { AddTabs, Field, useTitle } from '../ui.jsx';
 import { Portion } from './Foods.jsx';
 import { Webcam } from './Scan.jsx';
@@ -75,7 +76,7 @@ export default function CustomFood() {
     const food = { name, ...Object.fromEntries(FIELDS.map(([k]) => [k, Math.round(((Number(v[k]) || 0) * 10000) / basis) / 100])), source: 'custom' };
     addFood(food);
     showToast(`Saved ${name}`);
-    if (params.get('from') === 'settings') return go('/settings');
+    if (params.get('from') === 'settings') return phone.matches ? back() : go('/settings'); // phones have a Back button and swipe, which must not lead here again
     // Ready to log one serving. A weight the person corrected counts for more than the AI's serving size.
     setSaved({ food, grams: (read && basis === scan.basis && scan.serving) || basis });
   }

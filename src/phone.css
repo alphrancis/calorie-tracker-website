@@ -48,6 +48,10 @@ strong { letter-spacing: -.025em; font-weight: 700; } small { font-size: var(--f
 .bar > * { pointer-events: auto; } .bar .home { display: none; }
 .end-tools { margin-left: auto; gap: 8px; } .bar .find { display: grid; } .bar .find svg { font-size: 24px; }
 .icon, .bar .find { width: 44px; height: 44px; padding: 0; place-items: center; border-radius: 50%; font-size: 24px; color: var(--text); }
+/* Swipe from the left edge to go back. iPhones have their own. */
+  .edge { position: fixed; z-index: 7; top: 0; bottom: 0; left: 0; width: var(--side); touch-action: pan-y; } .app { overflow-x: clip; }
+  @supports (-webkit-touch-callout: none) { .edge { display: none; } }
+  .bar .back svg { font-size: 20px; translate: -1px 0; }
 .bar-title { position: absolute; left: 50%; top: var(--top); height: 44px; line-height: 44px; font-weight: 600; translate: -50% 8px; opacity: 0; transition: .25s; pointer-events: none; }
 [data-titled] .bar-title { opacity: 1; translate: -50% 0; }
 /* Scroll edges: what passes under the bars softens and fades. There is no solid bar. */

@@ -4,7 +4,7 @@ import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
 import { UNITS, unitGrams } from './lib/spoons.js';
 import { toggleTheme, useTheme } from './lib/theme.js';
-import { go } from './lib/router.js';
+import { go, useRoute } from './lib/router.js';
 
 export const Link = ({ to, ...p }) => (
   <a href={`#${to}`} onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go(to); } }} {...p} />
@@ -156,7 +156,9 @@ export function Macros({ now, goal, soon }) {
 
 /** Search, photo and new food are three ways to do the same job, so they share one place. */
 export function AddTabs({ current, meal }) {
-  const q = meal ? `?meal=${meal}` : '';
+  const from = useRoute().params.get('from');
+  const p = new URLSearchParams({ ...(meal && { meal }), ...(from && { from }) });
+  const q = p.size ? `?${p}` : '';
   return (
     <nav className="tabs" aria-label="Ways to add food">
       {[['/foods', 'Search', MdSearch], ['/scan', 'Photo', MdPhotoCamera], ['/custom-food', 'New food', MdAddCircleOutline]].map(([to, text, Icon]) => (

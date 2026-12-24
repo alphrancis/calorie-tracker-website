@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MdAdd, MdBarChart, MdDashboard, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
+import { MdAdd, MdArrowBackIosNew, MdBarChart, MdDashboard, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
 import { num } from './lib/calc.js';
 import { configured } from './lib/firebase.js';
 import { searchLocal } from './lib/foods.js';
-import { go, useRoute } from './lib/router.js';
+import { back, go, useRoute } from './lib/router.js';
 import { StoreProvider, useStore } from './lib/store.jsx';
 import Auth from './screens/Auth.jsx';
 import CustomFood from './screens/CustomFood.jsx';
@@ -14,6 +14,7 @@ import Landing from './screens/Landing.jsx';
 import Plan from './screens/Plan.jsx';
 import Scan from './screens/Scan.jsx';
 import Settings from './screens/Settings.jsx';
+import EdgeSwipe from './EdgeSwipe.jsx';
 import { useLens } from './Lens.jsx';
 import { Link, Logo, Sheet, ThemeToggle } from './ui.jsx';
 
@@ -26,10 +27,12 @@ export default function App() {
 const PAGES = { '/history': History, '/foods': Foods, '/custom-food': CustomFood, '/scan': Scan, '/settings': Settings, '/plan': Plan };
 /** Shown in the phone toolbar once the large title has scrolled away. */
 const TITLES = { '/history': 'Insights', '/settings': 'Settings', '/plan': 'Edit plan', '/foods': 'Add food', '/scan': 'Add food', '/custom-food': 'Add food' };
+/** Pages with a Back button on phones; the others are one tap away in the tab bar. */
+const PUSHED = ['/plan', '/foods', '/scan', '/custom-food'];
 
 function Screens() {
   const { user, profile } = useStore();
-  const { path } = useRoute();
+  const { path, params } = useRoute();
   const [menu, setMenu] = useState(false);
   const [food, setFood] = useState(null);
   const ready = Boolean(user && profile?.sex);
@@ -66,6 +69,7 @@ function Screens() {
   return (
     <div className="app">
       <header className="bar">
+        {(PUSHED.includes(path) || params.get('from') === 'settings') && <button className="icon back phone-only" aria-label="Back" onClick={back}><MdArrowBackIosNew /></button>}
         <Link to="/" className="home"><Logo /></Link>
         {TITLES[path] && <p className="bar-title phone-only" aria-hidden="true">{TITLES[path]}</p>}
         <nav aria-label="Main" {...lensed}>
@@ -82,6 +86,7 @@ function Screens() {
         </div>
       </header>
       {lens}
+      {Page !== Day && <EdgeSwipe />}
       <Top key={path}><Page /></Top>
       {menu && <Menu onClose={() => setMenu(false)} onFood={(f) => (setMenu(false), setFood(f))} />}
       {food && <Portion food={food} onClose={() => setFood(null)} />}
