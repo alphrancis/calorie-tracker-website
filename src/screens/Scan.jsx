@@ -39,6 +39,7 @@ export default function Scan() {
   const weight = manual && Number(weightText) > 0 ? Number(weightText) : null;
   const grams = (items ?? []).reduce((a, i) => a + i.grams, 0);
   const kcal = (items ?? []).reduce((a, i) => a + (i.kcal * i.grams) / 100, 0);
+  const unknown = (items ?? []).filter((i) => i.kcal === null && i.grams > 0); // the AI gave no calories for these
   const fit = (w) => items && setItems(rescale(items, w));
 
   function pickMode(m) {
@@ -77,7 +78,7 @@ export default function Scan() {
   const known = (f) => pick(findFood(f.name) ?? f);
   /** Another food in the same place on the plate: its grams stay. The old one stays on offer, in case of a wrong tap. */
   const swap = (id, food) => setItems(items.map((i) => (i.id !== id ? i : {
-    ...i, ...pick(food), online: food.source === 'openfoodfacts' ? food : null, couldBe: [pick(i), ...i.couldBe].filter((o) => !same(o, food)).slice(0, 4),
+    ...i, ...pick(food), online: food.source === 'openfoodfacts' ? food : null, couldBe: [pick(i), ...i.couldBe].filter((o) => o.kcal !== null && !same(o, food)).slice(0, 4),
   })));
 
   async function scan() {
@@ -161,14 +162,14 @@ export default function Scan() {
                 {items.map((i) => (
                   <div key={i.id} className="entry item">
                     <div>
-                      <b>{i.name}</b><small>{num(i.kcal)} kcal per 100 g. <button className="plain" aria-label={`Change ${i.name} to another food`} onClick={() => setChanging(i.id)}>Change food</button></small>
+                      <b>{i.name}</b><small>{i.kcal === null ? 'No calories found.' : `${num(i.kcal)} kcal per 100 g.`} <button className="plain" aria-label={`Change ${i.name} to another food`} onClick={() => setChanging(i.id)}>Change food</button></small>
                       {i.couldBe.length > 0 && (
                         <div className="quick" role="group" aria-label={`${i.name} could also be`}><small>Could also be</small>
                           {i.couldBe.map((o) => <button key={o.name} type="button" onClick={() => swap(i.id, o)}>{o.name}</button>)}
                         </div>
                       )}
                     </div>
-                    <strong>{num((i.kcal * i.grams) / 100)}</strong>
+                    <strong>{i.kcal === null ? '–' : num((i.kcal * i.grams) / 100)}</strong>
                     <Field
                       label={i.estimated ? 'AI estimate' : 'Weight'} className={i.estimated ? 'est' : ''} suffix="g" type="number" inputMode="decimal" min="0" step="any" value={i.text}
                       onChange={(e) => {
@@ -183,7 +184,8 @@ export default function Scan() {
               <button className="btn ghost" onClick={startOver}>Scan again with a hint</button>
               <p className="soft">{num(Math.abs(limit - sumMacros(entries).kcal - kcal))} kcal {limit < sumMacros(entries).kcal + kcal ? 'over' : 'left'} after this</p>
               <MealPicker value={meal} onChange={setMeal} />
-              <button className="btn" disabled={grams <= 0 || saving} onClick={logAll}>Log {num(kcal)} kcal</button>
+              {unknown.length > 0 && <p className="warm" role="status">Tap Change food on {unknown.map((i) => i.name).join(', ')}, or remove it, so the total is right.</p>}
+              <button className="btn" disabled={grams <= 0 || saving || unknown.length > 0} onClick={logAll}>Log {num(kcal)} kcal</button>
             </>
           )}
         </div>

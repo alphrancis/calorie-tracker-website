@@ -76,7 +76,8 @@ async function ask(key, image, text) {
 }
 
 function readJson(body) {
-  const text = body?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? '').join('');
+  const parts = body?.candidates?.[0]?.content?.parts;
+  const text = Array.isArray(parts) && parts.filter((p) => p && !p.thought).map((p) => p.text ?? '').join('');
   if (!text) throw new Error('The AI gave no answer for this photo. Scan again or try another photo.');
   try {
     return JSON.parse(text.replace(/^```(json)?|```$/gm, '').trim());
@@ -86,22 +87,23 @@ function readJson(body) {
 }
 const UNREADABLE = 'The AI sent back an unreadable answer. Please scan again.';
 
+/** Text must be a plain number, with at most a unit we expect: "3%" and "350 mg" are not grams. Anything else is null. */
+function n(v) {
+  let x = v;
+  if (typeof v === 'string') {
+    const t = v.trim().match(/^(\d+(?:[.,]\d+)*)\s*(?:g|ml|kcal|kj|cal|calories)?$/i)?.[1];
+    // "1,200" is a thousand and more; "4,4" and "0,125" have a decimal comma.
+    x = t && Number(/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t) ? t.replaceAll(',', '') : t.replace(',', '.'));
+  }
+  return typeof x === 'number' && x >= 0 && x < 100000 ? Math.round(x * 100) / 100 : null;
+}
+
 /** The numbers as printed, for `basis` grams of the food. null means the label doesn't say. */
 export function parseLabel(body) {
   const data = readJson(body);
   const l = data?.label;
   if (l === null) return null;
   if (typeof l !== 'object') throw new Error(UNREADABLE);
-  // Text must be a plain number, with at most a unit we expect: "3%" and "350 mg" are not grams.
-  const n = (v) => {
-    let x = v;
-    if (typeof v === 'string') {
-      const t = v.trim().match(/^(\d+(?:[.,]\d+)*)\s*(?:g|ml|kcal|kj|cal|calories)?$/i)?.[1];
-      // "1,200" is a thousand and more; "4,4" and "0,125" have a decimal comma.
-      x = t && Number(/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t) ? t.replaceAll(',', '') : t.replace(',', '.'));
-    }
-    return typeof x === 'number' && x >= 0 && x < 100000 ? Math.round(x * 100) / 100 : null;
-  };
   const out = {
     name: typeof l.name === 'string' ? l.name.trim().slice(0, 100) : '',
     basis: n(l.basis_g) || null,
@@ -116,18 +118,16 @@ export function parseResponse(body) {
   const data = readJson(body);
   const foods = Array.isArray(data) ? data : data?.foods;
   if (!Array.isArray(foods)) throw new Error(UNREADABLE);
-  const n = (v) => Math.max(0, Number(v) || 0);
   const objects = (list) => (Array.isArray(list) ? list.filter((f) => f && typeof f === 'object') : []);
   const food = (f) => ({
     name: String(f.name ?? '').trim().slice(0, 300),
+    // Missing calories must not pass for 0 kcal. null leaves it to the caller, whose food list may know the food.
     kcal: n(f.kcal_per_100g),
-    protein: n(f.protein_per_100g),
-    carbs: n(f.carbs_per_100g),
-    fat: n(f.fat_per_100g),
+    protein: n(f.protein_per_100g) ?? 0,
+    carbs: n(f.carbs_per_100g) ?? 0,
+    fat: n(f.fat_per_100g) ?? 0,
   });
-  // A choice without calories must not pass for 0 kcal. null leaves it to the caller, whose food list may know the food.
-  const choice = (f) => ({ ...food(f), kcal: parseFloat(f.kcal_per_100g) >= 0 ? n(f.kcal_per_100g) : null });
   return objects(foods)
-    .map((f) => ({ ...food(f), grams: n(f.grams), couldBe: objects(f.could_be).map(choice).filter((o) => o.name).slice(0, 3) }))
+    .map((f) => ({ ...food(f), grams: n(f.grams) ?? 0, couldBe: objects(f.could_be).map(food).filter((o) => o.name).slice(0, 3) }))
     .filter((f) => f.name && f.grams > 0);
 }
