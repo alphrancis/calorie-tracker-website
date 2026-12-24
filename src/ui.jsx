@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MdAddCircleOutline, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch } from 'react-icons/md';
 import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
+import { UNITS, unitGrams } from './lib/spoons.js';
 import { toggleTheme, useTheme } from './lib/theme.js';
 import { go } from './lib/router.js';
 
@@ -24,17 +25,29 @@ export function ThemeToggle() {
   return <button className="icon theme" onClick={toggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>{dark ? <MdLightMode key="sun" /> : <MdDarkMode key="moon" />}</button>;
 }
 
-/** Grams with a slider, used when logging and when editing. */
-export function Grams({ text, setText, kcal }) {
+/** The amount, with a slider. `text` is always grams; with `tbsp` (grams in a tablespoon) it can also be entered in spoons. */
+export function Grams({ text, setText, kcal, tbsp, unit, setUnit }) {
   const grams = Math.max(0, Number(text) || 0);
+  const inUnit = (u) => (text === '' ? '' : String(Math.round((grams / unitGrams(u, tbsp)) * 100) / 100));
+  const [count, setCount] = useState(() => inUnit(unit)); // what is typed when measuring in spoons
+  const spoons = unit !== 'g';
+  const value = spoons ? count : text;
+  const n = Math.max(0, Number(value) || 0), max = spoons ? 10 : 500;
+  function change(v) {
+    if (!spoons) return setText(v);
+    setCount(v);
+    setText(v === '' ? '' : String(Math.round(Math.max(0, Number(v) || 0) * unitGrams(unit, tbsp) * 100) / 100));
+  }
   return (
     <>
+      {tbsp && <Segmented label="Measure in" options={[['g', 'Grams'], ['tsp', 'Teaspoons'], ['tbsp', 'Tablespoons']]} value={unit} onChange={(u) => (setCount(inUnit(u)), setUnit(u))} />}
       <div className="grams">
-        <label><input type="number" aria-label="Amount in grams" inputMode="decimal" min="0" max="10000" step="any" value={text} onFocus={(e) => e.target.select()} onChange={(e) => setText(e.target.value)} />grams</label>
+        <label><input type="number" aria-label={`Amount in ${UNITS[unit]}`} inputMode="decimal" min="0" max={Math.floor(10000 / unitGrams(unit, tbsp))} step="any" value={value} onFocus={(e) => e.target.select()} onChange={(e) => change(e.target.value)} />{spoons ? unit : 'grams'}</label>
         <p><strong>{num(kcal)}</strong> kcal</p>
       </div>
-      <input type="range" aria-label="Slide to set the amount" min="0" max="500" step="5" value={Math.min(500, grams)} style={{ '--n': Math.min(1, grams / 500) }} onChange={(e) => setText(e.target.value)} />
-      <div className="quick">{[50, 100, 150, 200, 250].map((g) => <button key={g} type="button" onClick={() => setText(String(g))}>{g} g</button>)}</div>
+      <input type="range" aria-label="Slide to set the amount" aria-valuetext={`${n} ${UNITS[unit]}`} min="0" max={max} step={spoons ? 0.5 : 5} value={Math.min(max, n)} style={{ '--n': Math.min(1, n / max) }} onChange={(e) => change(e.target.value)} />
+      <div className="quick">{(spoons ? [0.5, 1, 1.5, 2, 3] : [50, 100, 150, 200, 250]).map((g) => <button key={g} type="button" onClick={() => change(String(g))}>{spoons ? String(g).replace('0.5', '½').replace('1.5', '1½') : g} {unit}</button>)}</div>
+      {spoons && <p className="soft">About {Math.round(grams * 10) / 10} g, using level spoons.</p>}
     </>
   );
 }

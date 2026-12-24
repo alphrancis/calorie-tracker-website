@@ -267,7 +267,7 @@ export function StoreProvider({ children }) {
         save(batch.commit());
       },
       saveMeal(name, list) {
-        const items = list.map(({ foodName, grams, kcal, protein, carbs, fat }) => ({ foodName, grams, kcal, protein, carbs, fat, photoId: null }));
+        const items = list.map(({ foodName, grams, unit, kcal, protein, carbs, fat }) => ({ foodName, grams, ...(unit && { unit }), kcal, protein, carbs, fat, photoId: null }));
         save(setDoc(at('meals', newId()), { name, items }));
         showToast(`Saved ${name}`);
       },
@@ -292,15 +292,15 @@ export function StoreProvider({ children }) {
       saveProfile: (p) => save(setDoc(at(), p, { merge: true })),
       rename: (name) => save(setDoc(at(), { name }, { merge: true })),
 
-      /** items: [{ food, grams }]. Everything is saved together or not at all. */
+      /** items: [{ food, grams, unit? }], where unit (g, tsp or tbsp) is how it was measured. Everything is saved together or not at all. */
       logFoods(items, meal, date, thumb) {
         const batch = writeBatch(db);
         const photoId = thumb ? newId() : null;
         if (thumb) batch.set(at('photos', photoId), { data: thumb });
         const now = Date.now();
         const added = {};
-        items.forEach(({ food, grams }, i) => {
-          added[newId()] = { meal, foodName: food.name, grams, ...forGrams(food, grams), photoId, at: now + i };
+        items.forEach(({ food, grams, unit }, i) => {
+          added[newId()] = { meal, foodName: food.name, grams, ...forGrams(food, grams), ...(unit && { unit }), photoId, at: now + i };
         });
         write(date, added, batch);
       },

@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescale } from '../../src/lib/calc.js';
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
+import { startAmount, tablespoon } from '../../src/lib/spoons.js';
 import { strength } from '../../src/lib/password.js';
 import { parseLabel, parseResponse } from '../../src/lib/gemini-request.js';
 
@@ -151,4 +152,26 @@ test('reads label numbers as printed and leaves gaps empty', () => {
   expect(label({ name: 'Front of a box', kcal: null })).toBeNull();
   expect(() => label(undefined)).toThrow(/unreadable/);
   expect(() => label('none')).toThrow(/unreadable/);
+});
+
+test('spoons are offered only for foods measured that way', () => {
+  const food = (name) => findByName(BUNDLED, name);
+  const spoon = (name, kcal) => tablespoon({ name, kcal });
+  expect(['Coffee creamer, powder', 'Coffee creamer, liquid', 'Sugar, white', 'Honey', 'Olive oil', 'Peanut butter', 'Condensed milk, sweetened', 'Yogurt, plain whole', 'Rolled oats, dry'].map((n) => tablespoon(food(n))))
+    .toEqual([6, 15, 12.6, 21, 13.6, 16, 19, 15, 5]);
+  for (const name of ['Pancakes with syrup', 'Tuna, canned in oil', 'Butter chicken', 'Chicken parmesan', 'Coffee jelly (Filipino)', 'Atis (sugar apple)', 'Potato, boiled', 'Ice cream, vanilla', 'White rice, cooked', 'Milk, whole'])
+    expect(tablespoon(food(name)), name).toBeNull();
+  // Names from Open Food Facts: the calories tell a creamer powder from a liquid one, and a condiment from a dish.
+  expect([spoon('Creamer (Nestle)', 540), spoon('Coffee-mate Original', 530), spoon('French Vanilla Creamer', 230), spoon('Peanut Butter Crunchy 340g', 600), spoon('Sugar, brown', 380)]).toEqual([6, 6, 15, 16, 13.5]);
+  for (const [name, kcal] of [['Coca-Cola Zero Sugar', 0], ['Milk tea brown sugar', 80], ['Tuna mayo', 220], ['Tuna vegetable oil', 200], ['Biscuits & gravy', 100], ['Popcorn butter', 500], ['Popcorn salt', 480], ['Grass jelly', 40], ['Overnight oats', 120], ['Coffee w/ creamer', 40]])
+    expect(spoon(name, kcal), name).toBeNull();
+});
+test('only spoon foods start at a spoon', () => {
+  const start = (name) => startAmount(findByName(BUNDLED, name));
+  expect(start('Coffee creamer, powder')).toEqual({ grams: 6, unit: 'tbsp' });
+  expect(start('Honey')).toEqual({ grams: 21, unit: 'tbsp' });
+  for (const name of ['Greek yogurt, plain nonfat', 'Raisins', 'Mango graham']) expect(start(name)).toEqual({ grams: 100, unit: 'g' });
+  expect(startAmount(searchLocal(BUNDLED, 'shepu')[0])).toEqual({ grams: 15, unit: 'g' });
+  expect(startAmount({ name: 'Sardines tomato sauce', kcal: 160, source: 'openfoodfacts' }).grams).toBe(100);
+  expect(startAmount({ name: 'Creamer', kcal: 540, source: 'openfoodfacts' })).toEqual({ grams: 6, unit: 'tbsp' });
 });

@@ -4,6 +4,7 @@ import { MEALS, capitalize, guessMeal, num, sumMacros } from '../lib/calc.js';
 import { addDays, fmt, fromKey, weekOf } from '../lib/dates.js';
 import { GLASS, WATER_GOAL, fastStatus, fitsIn, recentFoods, resize } from '../lib/extras.js';
 import { BUNDLED } from '../lib/foods.js';
+import { tablespoon, unitGrams } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
@@ -115,6 +116,13 @@ function Meal({ meal, list }) {
   );
 }
 
+/** "2 tsp (4 g)" when it was measured in spoons, else "150 g". */
+function amount(e) {
+  const g = `${e.grams < 10 ? Math.round(e.grams * 10) / 10 : num(e.grams)} g`;
+  const tbsp = e.unit && e.unit !== 'g' && tablespoon({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
+  return tbsp ? `${Math.round((e.grams / unitGrams(e.unit, tbsp)) * 100) / 100} ${e.unit} (${g})` : g;
+}
+
 function Entry({ e }) {
   const { deleteEntry } = useStore();
   const photo = usePhoto(e.photoId);
@@ -124,7 +132,7 @@ function Entry({ e }) {
       {photo && <img src={photo} alt="" />}
       <button className="open" onClick={() => setEdit(true)} aria-label={`Edit ${e.foodName}`}>
         <b>{e.foodName}</b>
-        <small>{num(e.grams)} g · P {num(e.protein)} · C {num(e.carbs)} · F {num(e.fat)}</small>
+        <small>{amount(e)} · P {num(e.protein)} · C {num(e.carbs)} · F {num(e.fat)}</small>
       </button>
       <strong>{num(e.kcal)}</strong>
       <button className="icon" aria-label={`Delete ${e.foodName}`} onClick={() => deleteEntry(e)}><MdDeleteOutline /></button>
@@ -135,15 +143,19 @@ function Entry({ e }) {
 
 function Edit({ e, onClose }) {
   const { updateEntry, showToast } = useStore();
-  const [text, setText] = useState(String(Math.round(e.grams * 10) / 10));
+  const tbsp = tablespoon({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
+  const [unit, setUnit] = useState((tbsp && e.unit) || 'g');
+  const [start] = useState(() => String(Math.round(e.grams * 100) / 100));
+  const [text, setText] = useState(start);
   const [meal, setMeal] = useState(e.meal);
-  const grams = Math.max(0, Number(text) || 0);
-  const next = resize(e, grams);
+  // Untouched, the amount stays exactly as it was logged.
+  const grams = text === start ? e.grams : Math.max(0, Number(text) || 0);
+  const next = { ...resize(e, grams), ...(tbsp && { unit }) };
   return (
     <Sheet onClose={onClose} label={`Edit ${e.foodName}`}>
       <form className="stack" onSubmit={(ev) => { ev.preventDefault(); updateEntry({ ...next, meal }); showToast(`Updated ${e.foodName}`); onClose(); }}>
         <h2>{e.foodName}</h2>
-        <Grams text={text} setText={setText} kcal={next.kcal} />
+        <Grams text={text} setText={setText} kcal={next.kcal} tbsp={tbsp} unit={unit} setUnit={setUnit} />
         <MealPicker value={meal} onChange={setMeal} />
         <div className="pair"><button type="button" className="btn ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={!grams}>Save changes</button></div>
       </form>
