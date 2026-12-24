@@ -9,7 +9,7 @@ const TABLESPOON = [
   [/\b(butter|margarine)$/, 14.2, 550], [/\boil$/, 13.6, 700], [/\bmayo(nnaise)?$/, 13.8, 300], [/\btahini$/, 15, 450],
   [/\b(ketchup|catsup)$/, 17, 0, 160], [/\b(oyster|fish) sauce$|\bpatis$/, 18, 0, 130],
   [/\b(soy|banana|bbq|barbecue|hot|chili|tomato|worcestershire|hoisin|teriyaki|steak) sauce$|\btoyo$/, 16, 0, 250],
-  [/\btartar sauce$/, 15], [/\bbagoong( alamang)?$/, 17], [/\b(vinegar|suka|gravy|mustard|salsa)$/, 15, 0, 120], [/\b(dressing|hummus|guacamole)$/, 15],
+  [/\blechon sauce$|\bsarsa$/, 15, 0, 250], [/\btartar sauce$/, 15], [/\bbagoong( alamang)?$/, 17], [/\b(vinegar|suka|gravy|mustard|salsa)$/, 15, 0, 120], [/\b(dressing|hummus|guacamole)$/, 15],
   [/\bevaporated milk$/, 15.8], [/\bcoconut (milk|cream)$/, 15, 100], [/\bwhipped cream$/, 5, 150],
   [/\b(heavy|whipping|all[- ]purpose|sour|table) cream$|^(nestle )?cream$/, 15, 100, 450], [/\bcream cheese$/, 14.5, 200],
   [/\bparmesan( cheese)?$/, 5, 350], [/\b(chia|flax|sesame) ?seeds?$/, 10], [/\b(sunflower|pumpkin) seeds?$/, 9],

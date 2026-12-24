@@ -12,11 +12,13 @@ function rank(name, s) {
   const words = (head.includes(s) ? head : n).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return words.length + (n.startsWith(s) ? 0 : ` ${words.join(' ')}`.includes(` ${s}`) ? 0.5 : 50);
 }
+/** "Letchon" is a common spelling, so both sides are compared as "lechon". */
+const plain = (t) => t.toLowerCase().replaceAll('letchon', 'lechon');
 export function searchLocal(all, q, limit = 30) {
-  const s = q.trim().toLowerCase();
-  const found = all.filter((f) => f.name.toLowerCase().includes(s));
+  const s = plain(q.trim());
+  const found = all.filter((f) => plain(f.name).includes(s));
   if (!s) return found.sort(byName).slice(0, limit);
-  return found.map((f) => [f, rank(f.name, s)]).sort(([a, x], [b, y]) => x - y || byName(a, b)).slice(0, limit).map(([f]) => f);
+  return found.map((f) => [f, rank(plain(f.name), s)]).sort(([a, x], [b, y]) => x - y || byName(a, b)).slice(0, limit).map(([f]) => f);
 }
 export function findByName(all, name) {
   const s = name.trim().toLowerCase();

@@ -172,6 +172,8 @@ test('only spoon foods start at a spoon', () => {
   expect(start('Honey')).toEqual({ grams: 21, unit: 'tbsp' });
   for (const name of ['Greek yogurt, plain nonfat', 'Raisins', 'Mango graham']) expect(start(name)).toEqual({ grams: 100, unit: 'g' });
   expect(startAmount(searchLocal(BUNDLED, 'shepu')[0])).toEqual({ grams: 15, unit: 'g' });
+  for (const q of ['letchon sauce', 'mang tomas', 'sarsa']) expect(startAmount(searchLocal(BUNDLED, q)[0]), q).toEqual({ grams: 15, unit: 'tbsp' });
+  expect(searchLocal([{ name: 'Letchon ni nanay' }], 'letchon')).toHaveLength(1);
   expect(startAmount({ name: 'Sardines tomato sauce', kcal: 160, source: 'openfoodfacts' }).grams).toBe(100);
   expect(startAmount({ name: 'Creamer', kcal: 540, source: 'openfoodfacts' })).toEqual({ grams: 6, unit: 'tbsp' });
 });
