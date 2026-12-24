@@ -50,7 +50,8 @@ function useToday() {
     const check = () => setToday(dayKey(new Date()));
     const t = setInterval(check, 30000);
     window.addEventListener('focus', check);
-    return () => (clearInterval(t), window.removeEventListener('focus', check));
+    document.addEventListener('visibilitychange', check);
+    return () => (clearInterval(t), window.removeEventListener('focus', check), document.removeEventListener('visibilitychange', check));
   }, []);
   return today;
 }
@@ -134,6 +135,23 @@ export function StoreProvider({ children }) {
     },
     [mark, save],
   );
+  /**
+   * Two devices can change the same day at the same time, and each only knows its own part.
+   * So once everything is saved and loaded, compare the over-limit records with the real totals.
+   * Older days without a record are left alone: the limit they had is unknown.
+   */
+  const recheck = useCallback(
+    (id) => {
+      const l = live.current;
+      if (l.ready && l.cleanDays && l.cleanOver) {
+        const total = (date) => sumMacros(l.days[date] ?? []).kcal;
+        for (const [date, r] of Object.entries(l.exceeded)) if (date >= l.sure && Math.round(total(date)) !== r.kcal) unsure.current.add(date);
+        if (!l.exceeded[l.today] && overRecord(l.today, total(l.today), l.limit)) unsure.current.add(l.today);
+      }
+      settle(id);
+    },
+    [settle],
+  );
 
   useEffect(() => {
     let was = false;
@@ -153,7 +171,7 @@ export function StoreProvider({ children }) {
     setExceeded({});
     setMyFoods([]);
     setPicked(null);
-    live.current = { ...live.current, days: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false };
+    live.current = { ...live.current, days: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false, cleanDays: false, cleanOver: false };
     unsure.current.clear();
     if (!uid) return;
     track(); // changes from an earlier visit may still be waiting
@@ -190,12 +208,13 @@ export function StoreProvider({ children }) {
         setExceeded((l.exceeded = Object.fromEntries(s.docs.map((d) => [d.id, d.data()]))));
         l.seenOver = true;
         if (!s.metadata.fromCache) l.sureOver = true;
-        settle(uid);
+        l.cleanOver = !s.metadata.fromCache && !s.metadata.hasPendingWrites;
+        recheck(uid);
       },
       readFailed,
     );
     return () => (stopProfile(), stopFoods(), stopWeights(), stopMeals(), stopExceeded());
-  }, [uid, readFailed, settle, track]);
+  }, [uid, readFailed, recheck, track]);
 
   // About 13 months of days covers the week strip, insights and streak; reach
   // further back only when an older day is opened.
@@ -213,11 +232,12 @@ export function StoreProvider({ children }) {
         setDays((l.days = readDays(s)));
         l.seen = from;
         if (!s.metadata.fromCache) l.sure = from;
-        settle(uid);
+        l.cleanDays = !s.metadata.fromCache && !s.metadata.hasPendingWrites;
+        recheck(uid);
       },
       readFailed,
     );
-  }, [uid, from, readFailed, settle]);
+  }, [uid, from, readFailed, recheck]);
 
   const totals = useMemo(
     () => Object.fromEntries(Object.entries(days).filter(([, e]) => e.length).map(([d, e]) => [d, sumMacros(e).kcal])),
@@ -227,27 +247,33 @@ export function StoreProvider({ children }) {
   const allFoods = useMemo(() => [...BUNDLED, ...myFoods], [myFoods]);
   const entries = days[selected] ?? [];
   const limit = profile?.sex ? dailyLimit(profile) : 2000;
-  Object.assign(live.current, { limit, today });
+  Object.assign(live.current, { limit, today, ready: Boolean(profile?.sex) });
 
   const actions = useMemo(() => {
     if (!uid) return {};
     const at = (...p) => doc(db, 'users', uid, ...p);
     /** Marks a day at once when all its records are here; otherwise settle() does it once they are. */
-    const check = (batch, date) => {
+    const check = (batch, date, had) => {
       const l = live.current, list = l.days[date] ?? [];
       if (!l.sureOver || !l.sure || date < l.sure) unsure.current.add(date);
       // Today can't lose its recorded limit, so mark it from what is here even when offline.
-      if (!unsure.current.has(date) || (date === l.today && l.seen && l.seenOver)) mark(batch, uid, date, list);
+      if (!unsure.current.has(date) || (date === l.today && l.seen && l.seenOver)) mark(batch, uid, date, list, had);
     };
-    /** Every food change goes through here, so the day and its over-limit record are saved together. null removes an entry. */
-    const write = (date, changes, batch = writeBatch(db)) => {
-      const list = (live.current.days[date] ?? []).filter((e) => !(e.id in changes));
+    /** Every food change goes through here, so the day and its over-limit record are saved together. null removes an entry.
+     * had: the over-limit record from before a delete, for Undo; null when there was none. */
+    const write = (date, changes, batch = writeBatch(db), had = live.current.exceeded[date]) => {
+      if (!Object.keys(changes).length) return; // merging an empty map would clear the day
+      const l = live.current, old = l.days[date] ?? [];
+      const list = old.filter((e) => !(e.id in changes));
       for (const [id, e] of Object.entries(changes)) if (e) list.push({ ...e, id, date });
       live.current.days = { ...live.current.days, [date]: list };
       const entries = Object.fromEntries(Object.entries(changes).map(([id, e]) => [id, e ?? deleteField()]));
       batch.set(at('days', date), { date, entries }, { merge: true });
-      check(batch, date);
+      // A past day without a record was within the limit it had then. Only eating more can change that, not a new plan or an Undo.
+      const within = date !== l.today && !had && l.sureOver && l.sure && date >= l.sure && (had === null || sumMacros(list).kcal <= sumMacros(old).kcal);
+      if (!within) check(batch, date, had ?? undefined);
       save(batch.commit());
+      if (unsure.current.has(date)) settle(uid); // a day too old to be loaded sends no update of its own
     };
     const getPhoto = async (id) => (await getDoc(at('photos', id))).data()?.data;
     const remove = (date, ids) => write(date, Object.fromEntries(ids.map((id) => [id, null])));
@@ -267,6 +293,7 @@ export function StoreProvider({ children }) {
         save(batch.commit());
       },
       saveMeal(name, list) {
+        if (list.length > 50) return showToast('A saved meal can hold up to 50 foods.');
         const items = list.map(({ foodName, grams, unit, kcal, protein, carbs, fat }) => ({ foodName, grams, ...(unit && { unit }), kcal, protein, carbs, fat, photoId: null }));
         save(setDoc(at('meals', newId()), { name, items }));
         showToast(`Saved ${name}`);
@@ -305,6 +332,7 @@ export function StoreProvider({ children }) {
         write(date, added, batch);
       },
       deleteEntry({ id, date, ...e }) {
+        const had = live.current.exceeded[date] ?? null;
         remove(date, [id]);
         // The photo goes too, unless another entry still shows it.
         let photo, undone = false;
@@ -320,7 +348,7 @@ export function StoreProvider({ children }) {
             undone = true;
             const batch = writeBatch(db);
             if (photo) batch.set(at('photos', e.photoId), { data: photo });
-            write(date, { [id]: e }, batch);
+            write(date, { [id]: e }, batch, had);
           },
         });
       },
@@ -339,12 +367,13 @@ export function StoreProvider({ children }) {
         await signOut(auth); // leave() follows, in this and every other open tab
       },
     };
-  }, [uid, save, mark, showToast]);
+  }, [uid, save, mark, settle, showToast]);
 
   const hasProfile = Boolean(profile?.sex);
   const lastLimit = useRef(null);
   useEffect(() => {
     if (!uid || !hasProfile) return void (lastLimit.current = null);
+    if (lastLimit.current === null) recheck(uid); // the records may have arrived before the plan
     if (lastLimit.current !== null && lastLimit.current !== limit) actions.recheckToday();
     lastLimit.current = limit;
   }, [uid, hasProfile, limit]);
