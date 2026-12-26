@@ -8,10 +8,9 @@ import { tablespoon, unitGrams } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
-import Calendar from '../Calendar.jsx';
+import Calendar, { FIRST } from '../Calendar.jsx';
 import { Portion } from './Foods.jsx';
 
-const FIRST = '2020-01-01';
 const ICONS = { breakfast: MdBakeryDining, lunch: MdLunchDining, dinner: MdDinnerDining, snack: MdCookie };
 
 export default function Day() {
@@ -42,7 +41,7 @@ export default function Day() {
   const over = exceeded[selected];
   return (
     <main className="page day">
-      {picking && <Sheet onClose={() => setPicking(false)} label="Pick a date" className="picker"><Calendar value={selected} min={FIRST} onPick={(d) => (selectDay(d), setPicking(false))} /></Sheet>}
+      {picking && <Sheet onClose={() => setPicking(false)} label="Pick a date" className="picker"><Calendar value={selected} onPick={(d) => (selectDay(d), setPicking(false))} /></Sheet>}
       <header className="head">
         <div><p className="soft">{hello}, {profile.name}</p><h1>{isToday ? 'Today' : fmt(selected, { weekday: 'long' })}</h1></div>
         {!isToday && <button className="btn small ghost phone-only" onClick={() => selectDay(today)}>Today</button>}

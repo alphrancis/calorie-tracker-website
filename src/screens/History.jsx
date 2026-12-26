@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MdDeleteOutline, MdFileDownload } from 'react-icons/md';
 import { num, sumMacros } from '../lib/calc.js';
-import { addDays, dayKey, fmt, fromKey } from '../lib/dates.js';
+import { addDays, fmt } from '../lib/dates.js';
 import { toCsv } from '../lib/extras.js';
 import { go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
@@ -94,10 +94,9 @@ export default function History() {
 
 function Month({ onOpen }) {
   const { today } = useStore();
-  const now = fromKey(today);
   return (
     <section className="card month">
-      <Calendar value={today} min={dayKey(new Date(now.getFullYear(), now.getMonth() - 12, 1))} onPick={onOpen}>
+      <Calendar value={today} onPick={onOpen}>
         {(cooked) => <p className="soft">{cooked} chicken{cooked === 1 ? '' : 's'} cooked this month, one for each day you met your calories.</p>}
       </Calendar>
     </section>

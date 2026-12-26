@@ -6,14 +6,16 @@ import { monthDays } from './lib/extras.js';
 import { useStore } from './lib/store.jsx';
 import { Drum } from './ui.jsx';
 
+export const FIRST = '2015-01-01'; // the earliest day that can be opened
+
 /** A month of days, each with a drumstick for how full it was. The title opens the months, then switches between months and years. */
-export default function Calendar({ value, min, onPick, children }) {
+export default function Calendar({ value, onPick, children }) {
   const { totals, limit, today, loadFrom } = useStore();
   const [shown, setShown] = useState(value.slice(0, 7));
   const [choosing, setChoosing] = useState(null); // 'months' or 'years' while one of them is listed
   const start = useRef(null);
   const [year, month] = shown.split('-').map(Number);
-  const first = min.slice(0, 7), last = today.slice(0, 7);
+  const first = FIRST.slice(0, 7), last = today.slice(0, 7);
   /** The month n months away, kept between the first and the last. */
   const at = (n) => [first, dayKey(new Date(year, month - 1 + n, 1)).slice(0, 7), last].sort()[1];
   useEffect(() => loadFrom(`${year}-01-01`), [year]); // older years are only loaded when they are looked at
@@ -51,7 +53,7 @@ export default function Calendar({ value, min, onPick, children }) {
         <div className="cal" {...swipe}>
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <small key={i} aria-hidden="true">{d}</small>)}
           {list.map((d, i) => d ? (
-            <button key={d} type="button" className={`${d === today ? 'today' : ''} ${totals[d] ? '' : 'empty'}`} disabled={d > today || d < min} aria-current={d === value ? 'date' : undefined} onClick={() => onPick(d)}
+            <button key={d} type="button" className={`${d === today ? 'today' : ''} ${totals[d] ? '' : 'empty'}`} disabled={d > today || d < FIRST} aria-current={d === value ? 'date' : undefined} onClick={() => onPick(d)}
               aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Drum value={(totals[d] ?? 0) / limit} /><small>{fromKey(d).getDate()}</small></button>
           ) : <span key={i} />)}
         </div>
