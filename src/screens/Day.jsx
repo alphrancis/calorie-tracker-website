@@ -9,7 +9,6 @@ import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
 import Calendar from '../Calendar.jsx';
-import { phone } from '../lib/theme.js';
 import { Portion } from './Foods.jsx';
 
 const FIRST = '2020-01-01';
@@ -17,7 +16,6 @@ const ICONS = { breakfast: MdBakeryDining, lunch: MdLunchDining, dinner: MdDinne
 
 export default function Day() {
   const { entries, profile, selected, today, targets, exceeded, selectDay } = useStore();
-  const date = useRef();
   const [tab, setTab] = useState('meals'); // phones show one group at a time
   const tabs = useRef();
   const [picking, setPicking] = useState(false);
@@ -52,9 +50,7 @@ export default function Day() {
           {!isToday && <button onClick={() => selectDay(today)}>Today</button>}
           <button aria-label="Previous day" disabled={selected <= FIRST} onClick={() => selectDay(addDays(selected, -1))}><MdChevronLeft /></button>
           <span>
-            <button onClick={() => (phone.matches ? setPicking(true) : date.current.showPicker())} aria-label="Pick a date"><span>{fmt(selected, { month: 'short', day: 'numeric' })}<span className={selected.slice(0, 4) === today.slice(0, 4) ? 'year' : undefined}>, {selected.slice(0, 4)}</span></span></button>
-            <input ref={date} type="date" tabIndex={-1} aria-hidden="true" min={FIRST} max={today} value={selected}
-              onChange={(e) => e.target.value >= FIRST && e.target.value <= today && selectDay(e.target.value)} />
+            <button onClick={() => setPicking(true)} aria-label="Pick a date"><span>{fmt(selected, { month: 'short', day: 'numeric' })}<span className={selected.slice(0, 4) === today.slice(0, 4) ? 'year' : undefined}>, {selected.slice(0, 4)}</span></span></button>
           </span>
           <button aria-label="Next day" disabled={isToday} onClick={() => selectDay(addDays(selected, 1))}><MdChevronRight /></button>
         </div>

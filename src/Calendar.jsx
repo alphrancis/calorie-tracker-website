@@ -6,7 +6,7 @@ import { monthDays } from './lib/extras.js';
 import { useStore } from './lib/store.jsx';
 import { Drum } from './ui.jsx';
 
-/** A month of days, each with a drumstick for how full it was. On phones the title opens a list of months. */
+/** A month of days, each with a drumstick for how full it was. The title opens a list of months. */
 export default function Calendar({ value, min, onPick, children }) {
   const { totals, limit, today, loadFrom } = useStore();
   const [shown, setShown] = useState(value.slice(0, 7));
@@ -30,7 +30,7 @@ export default function Calendar({ value, min, onPick, children }) {
   return (
     <>
       <header>
-        <h2 aria-live="polite">{choosing ? year : fmt(`${shown}-01`, { month: 'long', year: 'numeric' })}<button type="button" className="choose phone-only" aria-label="Choose a month" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}><MdChevronRight /></button></h2>
+        <h2 aria-live="polite">{choosing ? year : fmt(`${shown}-01`, { month: 'long', year: 'numeric' })}<button type="button" className="choose" aria-label="Choose a month" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}><MdChevronRight /></button></h2>
         <div className="cal-nav">
           <button type="button" className="icon" aria-label={`Previous ${unit}`} disabled={shown.slice(0, part) <= first.slice(0, part)} onClick={() => setShown(at(-step))}><MdChevronLeft /></button>
           <button type="button" className="icon" aria-label={`Next ${unit}`} disabled={shown.slice(0, part) >= last.slice(0, part)} onClick={() => setShown(at(step))}><MdChevronRight /></button>
