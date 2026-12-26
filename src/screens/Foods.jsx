@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MEALS, forGrams, guessMeal, num, sumMacros } from '../lib/calc.js';
+import { MEALS, forGrams, guessMeal, num, share, sumMacros } from '../lib/calc.js';
 import { fmt } from '../lib/dates.js';
 import { isBarcode, searchBarcode, searchLocal, searchOnline } from '../lib/foods.js';
 import { go, replace, useRoute } from '../lib/router.js';
@@ -113,7 +113,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
   return (
     <Sheet onClose={onClose} label={food.name} className="portion">
       <aside>
-        <Chicken value={eaten.kcal / targets.kcal} extra={m.kcal / targets.kcal} />
+        <Chicken value={share(eaten.kcal, targets.kcal)} extra={share(eaten.kcal + m.kcal, targets.kcal) - share(eaten.kcal, targets.kcal)} />
         <Left eaten={eaten.kcal} extra={m.kcal} limit={targets.kcal} after />
         <Macros now={eaten} soon={m} goal={targets} />
       </aside>

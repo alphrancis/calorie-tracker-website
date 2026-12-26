@@ -1,7 +1,7 @@
 // Same cases as the Flutter app's test/widget_test.dart, plus website-only logic.
 import { overRecord, fastStatus, fitsIn, monthDays, recentFoods, resize, toCsv } from '../../src/lib/extras.js';
 import { describe, expect, test } from 'vitest';
-import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescale } from '../../src/lib/calc.js';
+import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescale, share } from '../../src/lib/calc.js';
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
 import { startAmount, tablespoon } from '../../src/lib/spoons.js';
@@ -176,4 +176,10 @@ test('only spoon foods start at a spoon', () => {
   expect(searchLocal([{ name: 'Letchon ni nanay' }], 'letchon')).toHaveLength(1);
   expect(startAmount({ name: 'Sardines tomato sauce', kcal: 160, source: 'openfoodfacts' }).grams).toBe(100);
   expect(startAmount({ name: 'Creamer', kcal: 540, source: 'openfoodfacts' })).toEqual({ grams: 6, unit: 'tbsp' });
+});
+test('a day that shows 0 left is full, and only a whole calorie more is over', () => {
+  expect(share(2189.6, 2190)).toBe(1);
+  expect(share(2190.4, 2190)).toBe(1);
+  expect(share(2189.4, 2190)).toBeLessThan(1);
+  expect(share(2190.6, 2190)).toBeGreaterThan(1);
 });

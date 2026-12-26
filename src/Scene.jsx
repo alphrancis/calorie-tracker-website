@@ -48,7 +48,7 @@ export const Chicken = ({ value, extra = 0, live = false }) => <Scene kind="drum
 
 /** Calories left, counting smoothly. */
 export function Left({ eaten, limit, extra = 0, after }) {
-  const left = limit - eaten - extra;
+  const left = Math.round(limit) - Math.round(eaten + extra);
   const shown = useTween(Math.abs(left));
   return <p className="left"><strong>{num(shown)}</strong><span>kcal {left < 0 ? 'over' : 'left'}{after ? ' after this' : ''}</span></p>;
 }

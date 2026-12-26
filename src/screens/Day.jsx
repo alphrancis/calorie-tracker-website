@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MdAdd, MdBakeryDining, MdBookmarkAdd, MdChevronLeft, MdChevronRight, MdContentCopy, MdCookie, MdDeleteOutline, MdDinnerDining, MdLocalFireDepartment, MdLunchDining, MdPhotoCamera, MdRemove, MdReplay, MdShuffle } from 'react-icons/md';
-import { MEALS, capitalize, guessMeal, num, sumMacros } from '../lib/calc.js';
+import { MEALS, capitalize, guessMeal, num, share, sumMacros } from '../lib/calc.js';
 import { addDays, fmt, fromKey, weekOf } from '../lib/dates.js';
 import { GLASS, WATER_GOAL, fastStatus, fitsIn, recentFoods, resize } from '../lib/extras.js';
 import { BUNDLED } from '../lib/foods.js';
@@ -37,7 +37,8 @@ export default function Day() {
   const hello = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
   const isToday = selected === today;
   const eaten = sumMacros(entries);
-  const met = eaten.kcal >= targets.kcal;
+  const full = share(eaten.kcal, targets.kcal);
+  const met = full >= 1;
   const over = exceeded[selected];
   return (
     <main className="page day">
@@ -56,10 +57,10 @@ export default function Day() {
       </header>
       <div className="grid" data-tab={tab}>
         <section className={`card sum ${over ? 'over' : ''}`}>
-          <Chicken key={selected} value={eaten.kcal / targets.kcal} />
+          <Chicken key={selected} value={full} />
           <div className="info">
             <Left eaten={eaten.kcal} limit={targets.kcal} />
-            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {num((eaten.kcal / targets.kcal) * 100)}%.{met && !over && ' Calories met, chicken cooked.'}</p>
+            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{met && !over && ' Calories met, chicken cooked.'}</p>
             {over && <Link to="/history" className="flag"><MdLocalFireDepartment />Over your limit, saved to your records</Link>}
           </div>
           <Macros now={eaten} goal={targets} />
@@ -72,7 +73,7 @@ export default function Day() {
         <Week />
         <Water /><Fasting /><Weight />
         <div className="meals">{MEALS.map((m) => <Meal key={m} meal={m} list={entries.filter((e) => e.meal === m)} />)}</div>
-        <div className="rail"><Fits left={targets.kcal - eaten.kcal} /><Again /><Saved /></div>
+        <div className="rail"><Fits left={Math.round(targets.kcal) - Math.round(eaten.kcal)} /><Again /><Saved /></div>
       </div>
     </main>
   );
@@ -88,8 +89,8 @@ function Week() {
           const v = totals[k] ?? 0;
           return (
             <button key={k} disabled={k > today} aria-pressed={k === selected} onClick={() => selectDay(k)}
-              aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${v > limit ? ', over the limit' : ''}`}>
-              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Drum value={v / limit} /><em>{v ? num(v) : '–'}</em>
+              aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${share(v, limit) > 1 ? ', over the limit' : ''}`}>
+              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Drum value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
             </button>
           );
         })}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MdDeleteOutline, MdFileDownload } from 'react-icons/md';
-import { num, sumMacros } from '../lib/calc.js';
+import { num, share, sumMacros } from '../lib/calc.js';
 import { addDays, fmt } from '../lib/dates.js';
 import { toCsv } from '../lib/extras.js';
 import { go } from '../lib/router.js';
@@ -17,7 +17,7 @@ export default function History() {
   const days = Array.from({ length: n }, (_, i) => addDays(today, i - n + 1));
   const logged = days.filter((d) => totals[d] > 0);
   const avg = logged.length ? logged.reduce((a, d) => a + totals[d], 0) / logged.length : 0;
-  const under = logged.filter((d) => totals[d] <= limit).length;
+  const under = logged.filter((d) => share(totals[d], limit) <= 1).length;
   const open = (d) => (selectDay(d), go('/'));
   const [exporting, setExporting] = useState(false);
   async function download() {
@@ -54,7 +54,7 @@ export default function History() {
           <h2>{h ? `${fmt(h, { weekday: 'short', month: 'short', day: 'numeric' })}: ${num(totals[h] ?? 0)} kcal` : 'Calories per day'}</h2>
           <p className="legend"><i className="a" />Eaten<i className="b" />Limit<i className="c" />Over</p>
         </header>
-        <Scene kind="bars" values={days.map((d) => totals[d] ?? 0)} limit={limit} onHover={setHover} onPick={(i) => open(days[i])}
+        <Scene kind="bars" values={days.map((d) => Math.round(totals[d] ?? 0))} limit={limit} onHover={setHover} onPick={(i) => open(days[i])}
           labels={days.map((d, i) => (n === 7 ? fmt(d, { weekday: 'short' }) : i % 7 === 1 ? fmt(d, { month: 'short', day: 'numeric' }) : ''))}
           fallback={<p className="soft">The 3D chart needs WebGL. The same numbers are listed below.</p>} />
       </section>
@@ -80,7 +80,7 @@ export default function History() {
             {[...logged].reverse().map((d) => (
               <button key={d} onClick={() => open(d)}>
                 <span>{fmt(d, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-                {totals[d] > limit && <small className="warm">{num(totals[d] - limit)} over</small>}
+                {share(totals[d], limit) > 1 && <small className="warm">{num(totals[d] - limit)} over</small>}
                 <b>{num(totals[d])}</b>
               </button>
             ))}

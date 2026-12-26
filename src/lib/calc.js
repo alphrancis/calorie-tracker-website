@@ -78,5 +78,8 @@ export function rescale(items, total) {
   });
 }
 
+/** How full a day is: 1 is exactly the limit. Counts whole calories, as they are shown, so "0 left" is always full. */
+export const share = (kcal, limit) => Math.round(kcal) / Math.round(limit);
+
 /** 1267.4 → "1,267" */
 export const num = (v) => Math.round(v).toLocaleString('en-US');
