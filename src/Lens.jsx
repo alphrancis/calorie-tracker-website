@@ -16,14 +16,13 @@ function draw(w, h) {
   return { w, h, src: c.toDataURL() };
 }
 
-/** Bends what passes under the edge of the phone tab bar. Only Chromium draws an SVG filter behind an element.
+/** Bends what passes under the edge of the tab bar. Only Chromium draws an SVG filter behind an element.
  * Other browsers accept the value and then draw nothing, so they never get it and keep the plain blur. */
 export function useLens() {
   const [map, setMap] = useState(null);
   const ref = useCallback((el) => {
     if (!navigator.userAgentData?.brands.some((b) => b.brand === 'Chromium')) return;
-    const phone = matchMedia('(max-width: 860px)');
-    const ro = new ResizeObserver(() => setMap(phone.matches ? draw(el.offsetWidth, el.offsetHeight) : null));
+    const ro = new ResizeObserver(() => setMap(draw(el.offsetWidth, el.offsetHeight)));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

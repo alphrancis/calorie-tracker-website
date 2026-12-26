@@ -6,9 +6,8 @@ const current = () => root.dataset.theme; // set in index.html before the first 
 const system = matchMedia('(prefers-color-scheme: dark)');
 
 export const phone = matchMedia('(max-width: 860px)'); // the same width as in the CSS
-const [dark, light] = phone.matches ? ['#000000', '#f2f2f7'] : ['#080c10', '#f1f6f9'];
-const paint = () => { document.querySelector('meta[name=theme-color]').content = current() === 'dark' ? dark : light; };
-if (phone.matches) paint();
+const paint = () => { document.querySelector('meta[name=theme-color]').content = current() === 'dark' ? '#000000' : '#f2f2f7'; };
+paint();
 
 function apply(theme) {
   root.dataset.theme = theme;

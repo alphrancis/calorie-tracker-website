@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MdAdd, MdArrowBackIosNew, MdBarChart, MdDashboard, MdGridView, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
+import { MdAdd, MdArrowBackIosNew, MdBarChart, MdDashboard, MdPhotoCamera, MdRestaurant, MdSearch, MdSettings, MdTune } from 'react-icons/md';
 import { num } from './lib/calc.js';
 import { configured } from './lib/firebase.js';
 import { searchLocal } from './lib/foods.js';
@@ -37,7 +37,7 @@ function Screens() {
   const [food, setFood] = useState(null);
   const ready = Boolean(user && profile?.sex);
   const [lens, lensed] = useLens();
-  // The phone toolbar changes once the page has moved under it.
+  // The toolbar changes once the page has moved under it.
   useEffect(() => {
     const root = document.documentElement;
     const move = () => {
@@ -73,7 +73,7 @@ function Screens() {
         <Link to="/" className="home"><Logo /></Link>
         {TITLES[path] && <p className="bar-title phone-only" aria-hidden="true">{TITLES[path]}</p>}
         <nav aria-label="Main" {...lensed}>
-          <Link to="/" aria-current={Page === Day ? 'page' : undefined}><MdGridView /><MdDashboard className="phone-only" />Overview</Link>
+          <Link to="/" aria-current={Page === Day ? 'page' : undefined}><MdDashboard />Overview</Link>
           <Link to="/history" aria-current={here('/history')}><MdBarChart />Insights</Link>
           <Link to="/foods" className="add" aria-current={here('/foods', '/scan', '/custom-food')}><MdAdd />Add food</Link>
           <Link to="/scan" className="phone" aria-current={here('/scan')}><MdPhotoCamera />Scan</Link>
@@ -99,7 +99,7 @@ function Account() {
   return <Link to="/settings" className="me" title={`${profile.name}. ${pending ? 'Saving' : 'All changes saved'}`} aria-label={`${profile.name}, open settings`}>{profile.name[0].toUpperCase()}</Link>;
 }
 
-const ACTIONS = [['Overview', '/', MdGridView], ['Scan a meal photo', '/scan', MdPhotoCamera], ['Create a food', '/custom-food', MdAdd], ['Insights', '/history', MdBarChart], ['Edit plan', '/plan', MdTune], ['Settings', '/settings', MdSettings]];
+const ACTIONS = [['Overview', '/', MdDashboard], ['Scan a meal photo', '/scan', MdPhotoCamera], ['Create a food', '/custom-food', MdAdd], ['Insights', '/history', MdBarChart], ['Edit plan', '/plan', MdTune], ['Settings', '/settings', MdSettings]];
 
 /** Ctrl K: jump to a page or log a food from anywhere. */
 function Menu({ onClose, onFood }) {
