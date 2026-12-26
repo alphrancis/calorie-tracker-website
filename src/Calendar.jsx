@@ -6,11 +6,11 @@ import { monthDays } from './lib/extras.js';
 import { useStore } from './lib/store.jsx';
 import { Drum } from './ui.jsx';
 
-/** A month of days, each with a drumstick for how full it was. The title opens a list of months. */
+/** A month of days, each with a drumstick for how full it was. The title opens the months, then switches between months and years. */
 export default function Calendar({ value, min, onPick, children }) {
   const { totals, limit, today, loadFrom } = useStore();
   const [shown, setShown] = useState(value.slice(0, 7));
-  const [choosing, setChoosing] = useState(false);
+  const [choosing, setChoosing] = useState(null); // 'months' or 'years' while one of them is listed
   const start = useRef(null);
   const [year, month] = shown.split('-').map(Number);
   const first = min.slice(0, 7), last = today.slice(0, 7);
@@ -19,6 +19,7 @@ export default function Calendar({ value, min, onPick, children }) {
   useEffect(() => loadFrom(`${year}-01-01`), [year]); // older years are only loaded when they are looked at
   const step = choosing ? 12 : 1, unit = choosing ? 'year' : 'month';
   const part = choosing ? 4 : 7; // compare years or months
+  const years = Array.from({ length: last.slice(0, 4) - first.slice(0, 4) + 1 }, (_, i) => Number(first.slice(0, 4)) + i);
   const list = monthDays(year, month - 1);
   const swipe = {
     onTouchStart: (e) => { start.current = [e.touches[0].clientX, e.touches[0].clientY]; },
@@ -30,16 +31,20 @@ export default function Calendar({ value, min, onPick, children }) {
   return (
     <>
       <header>
-        <h2 aria-live="polite">{choosing ? year : fmt(`${shown}-01`, { month: 'long', year: 'numeric' })}<button type="button" className="choose" aria-label="Choose a month" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}><MdChevronRight /></button></h2>
+        <h2 aria-live="polite">{choosing === 'months' ? year : fmt(`${shown}-01`, choosing ? { month: 'long' } : { month: 'long', year: 'numeric' })}<button type="button" className="choose" aria-label={choosing === 'months' ? 'Choose a year' : 'Choose a month'} aria-expanded={Boolean(choosing)} onClick={() => setChoosing(choosing === 'months' ? 'years' : 'months')}><MdChevronRight /></button></h2>
         <div className="cal-nav">
           <button type="button" className="icon" aria-label={`Previous ${unit}`} disabled={shown.slice(0, part) <= first.slice(0, part)} onClick={() => setShown(at(-step))}><MdChevronLeft /></button>
           <button type="button" className="icon" aria-label={`Next ${unit}`} disabled={shown.slice(0, part) >= last.slice(0, part)} onClick={() => setShown(at(step))}><MdChevronRight /></button>
         </div>
       </header>
-      {choosing ? (
+      {choosing === 'years' ? (
+        <div className="cal-months" {...swipe}>
+          {years.map((y) => <button key={y} type="button" aria-current={y === year ? 'date' : undefined} onClick={() => (setShown(at((y - year) * 12)), setChoosing('months'))}>{y}</button>)}
+        </div>
+      ) : choosing ? (
         <div className="cal-months" {...swipe}>
           {Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`).map((m) => (
-            <button key={m} type="button" disabled={m < first || m > last} aria-current={m === shown ? 'date' : undefined} onClick={() => (setShown(m), setChoosing(false))}>{fmt(`${m}-01`, { month: 'short' })}</button>
+            <button key={m} type="button" disabled={m < first || m > last} aria-current={m === shown ? 'date' : undefined} onClick={() => (setShown(m), setChoosing(null))}>{fmt(`${m}-01`, { month: 'short' })}</button>
           ))}
         </div>
       ) : (
