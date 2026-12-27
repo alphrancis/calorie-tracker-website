@@ -3,6 +3,7 @@ import { MEALS, forGrams, guessMeal, num, share, sumMacros } from '../lib/calc.j
 import { fmt } from '../lib/dates.js';
 import { isBarcode, searchBarcode, searchLocal, searchOnline } from '../lib/foods.js';
 import { go, replace, useRoute } from '../lib/router.js';
+import { searchProducts, useProducts } from '../lib/products.js';
 import { measure, per100, startAmount } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
@@ -19,9 +20,11 @@ export default function Foods() {
   const [food, setFood] = useState(null);
   const latest = useRef(q.trim());
   const term = q.trim();
+  const products = useProducts();
   const local = searchLocal(allFoods, term);
+  const packaged = searchProducts(products, term, allFoods);
   const known = useRef();
-  known.current = local.length;
+  known.current = local.length + packaged.length;
   const asked = params.get('q') ?? '';
   useTitle('Add food');
 
@@ -51,10 +54,10 @@ export default function Foods() {
     const t = setTimeout(() => {
       if (location.hash.startsWith('#/foods')) replace(`/foods${p.size ? `?${p}` : ''}`);
       // Not in the local list: look it up online automatically.
-      if (!known.current && term.length >= 3) runOnline();
+      if (products && !known.current && term.length >= 3) runOnline();
     }, 400);
     return () => clearTimeout(t);
-  }, [term]);
+  }, [term, !products]);
   useEffect(() => () => { latest.current = null; }, []);
   // A search started elsewhere (Ctrl K, back button) while this page is open.
   useEffect(() => { if (asked !== term) setQ(asked); }, [asked]);
@@ -69,6 +72,7 @@ export default function Foods() {
         <Field label="Food name or barcode number" type="search" enterKeyHint="search" autoFocus placeholder="adobo, rice, banana" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
       <Rows list={local} onPick={setFood} />
+      <Packaged list={packaged} onPick={setFood} />
       {term && <button className="btn ghost" disabled={loading} onClick={runOnline}>{loading ? 'Searching Open Food Facts' : `Search Open Food Facts for “${term}”`}</button>}
       {error && <p role="status">{error}</p>}
       {online.length > 0 && <h2 className="rows-title">Open Food Facts</h2>}
@@ -78,6 +82,15 @@ export default function Foods() {
     </main>
   );
 }
+
+/** Products sold in the Philippines, with the credit their license asks for. */
+export const Packaged = ({ list, onPick }) => list.length > 0 && (
+  <>
+    <h2 className="rows-title">Products in the Philippines</h2>
+    <Rows list={list} onPick={onPick} />
+    <p className="soft credit">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database License</a>. Volunteers enter these, so check the package.</p>
+  </>
+);
 
 export const Rows = ({ list, onPick }) => (
   <div className="rows">

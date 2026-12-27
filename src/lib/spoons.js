@@ -45,7 +45,7 @@ export function tablespoon({ name, kcal }) {
   const p = parse(name);
   if (!p) return null;
   // Creamer powder has about 550 kcal per 100 g, the liquid kind 100 to 250.
-  if (CREAMER.test(p.head)) return /\bliquid\b/.test(p.full) || kcal < 320 ? 15 : 6;
+  if (CREAMER.test(p.head)) return /\b(liquid|condensed|evaporated)\b/.test(p.full) || kcal < 320 ? 15 : 6;
   return find([...TABLESPOON, ...BY_THE_BOWL], p, kcal);
 }
 
@@ -80,7 +80,9 @@ export function measure(food) {
   const spoons = tbsp && { tsp: tbsp / 3, tbsp };
   const head = tbsp && parse(food.name).head;
   if (tbsp && (POURED.test(head) || (CREAMER.test(head) && tbsp === 15))) return { base: 'ml', small: true, per: { ml: tbsp / 15, oz: (tbsp / 15) * OZ, ...spoons } };
-  const row = !tbsp && drink(food);
+  // Packaged liquids are marked. An entry only keeps its unit, so ml or oz there says the same.
+  const marked = food.liquid || food.unit === 'ml' || food.unit === 'oz';
+  const row = !tbsp && (drink(food) ?? (marked && [null, 0, 250]));
   if (row) return { base: 'ml', small: row[2] < 100, serving: row[2], per: { ml: 1, oz: OZ } };
   return { base: 'g', per: { g: 1, ...spoons } };
 }
@@ -100,7 +102,7 @@ export const UNITS = { g: 'grams', ml: 'milliliters', oz: 'fluid ounces', tsp: '
 
 /** "150 g", "250 ml", "12 oz (355 ml)" or "2 tsp (4 g)" for something logged. Older drinks have no unit and show ml. */
 export function amount({ foodName, grams, kcal, unit }) {
-  const { base, per } = measure({ name: foodName, kcal: grams ? (kcal / grams) * 100 : undefined });
+  const { base, per } = measure({ name: foodName, kcal: grams ? (kcal / grams) * 100 : undefined, unit });
   const n = grams / per[base];
   const text = `${n < 10 ? Math.round(n * 10) / 10 : Math.round(n).toLocaleString('en-US')} ${base}`;
   return per[unit] && unit !== base ? `${Math.round((grams / per[unit]) * 100) / 100} ${unit} (${text})` : text;

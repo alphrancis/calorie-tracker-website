@@ -62,3 +62,6 @@ numbers as printed, and the site works out the values per 100 g.
 
 `src/lib/foods.json` is a copy of the food list in the Flutter app, with corrected values for fishball and pork BBQ. `src/lib/meals.json` adds more meals,
 with typical values per 100 g.
+
+`src/data/ph-products` holds about 4,000 packaged products sold in the Philippines, from [Open Food Facts](https://world.openfoodfacts.org)
+under the Open Database License. It loads only on the screens that search foods. `node scripts/ph-products.mjs` rebuilds it from the latest export.

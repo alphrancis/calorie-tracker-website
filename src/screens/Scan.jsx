@@ -6,10 +6,11 @@ import { analyzePhoto } from '../lib/gemini.js';
 import { searchLocal, searchOnline } from '../lib/foods.js';
 import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
+import { searchProducts, useProducts } from '../lib/products.js';
 import { measure } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { phone } from '../lib/theme.js';
-import { Rows } from './Foods.jsx';
+import { Packaged, Rows } from './Foods.jsx';
 import { AddTabs, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
 // Keeps the photo while the user visits Settings, for example to add their own key.
@@ -222,6 +223,7 @@ function ChangeFood({ item, onPick, onClose }) {
   const now = useRef(term);
   now.current = term;
   const list = searchLocal(allFoods, term);
+  const packaged = searchProducts(useProducts(), term, allFoods);
   const box = useRef();
   useEffect(() => { if (online) box.current.scrollTop = 0; }, [online]); // online results come first
   async function runOnline() {
@@ -240,7 +242,8 @@ function ChangeFood({ item, onPick, onClose }) {
           {Array.isArray(online) && <><h2>Open Food Facts</h2>{online.length ? <Rows list={online} onPick={onPick} /> : <p role="status">Nothing found. Try another name.</p>}</>}
           {Array.isArray(online) && list.length > 0 && <h2 className="rows-title">Food list</h2>}
           <Rows list={list} onPick={onPick} />
-          {term && !list.length && <p className="soft">Not in the food list.</p>}
+          <Packaged list={packaged} onPick={onPick} />
+          {term && !list.length && !packaged.length && <p className="soft">Not in the food list.</p>}
         </div>
         {term && !Array.isArray(online) && <button className="btn ghost" disabled={online === 'loading'}>{online === 'loading' ? 'Searching Open Food Facts' : 'Search Open Food Facts'}</button>}
         <button type="button" className="btn ghost cancel" onClick={onClose}>Cancel</button>

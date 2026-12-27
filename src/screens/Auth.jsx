@@ -29,7 +29,7 @@ const SIDE = {
     points: [
       [MdTune, 'Pick a username and enter your height, weight and activity.'],
       [MdFlag, 'Choose to lose, maintain or gain. You get your calories, protein, carbs and fat for the day.'],
-      [MdRestaurant, `Log from ${BUNDLED.length} built-in foods, a barcode number or a photo of your plate.`],
+      [MdRestaurant, `Log from ${BUNDLED.length} built-in foods, 4,000 products sold in the Philippines, a barcode number or a photo of your plate.`],
     ],
   },
   in: {

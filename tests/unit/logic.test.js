@@ -5,6 +5,8 @@ import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescal
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
 import { amount, measure, per100, startAmount, tablespoon } from '../../src/lib/spoons.js';
+import rows from '../../src/data/ph-products/products.json';
+import { searchProducts, unpack } from '../../src/lib/products.js';
 import { strength } from '../../src/lib/password.js';
 import { parseLabel, parseResponse } from '../../src/lib/gemini-request.js';
 
@@ -201,7 +203,32 @@ test('liquid amounts are stored in grams and shown in ml', () => {
   const cola = { foodName: 'Coca-Cola', grams: 354.88, kcal: 149 };
   expect([amount(cola), amount({ ...cola, unit: 'g' }), amount({ ...cola, unit: 'oz' })]).toEqual(['355 ml', '355 ml', '12 oz (355 ml)']);
   expect(amount({ foodName: 'Olive oil', grams: 13.6, kcal: 120, unit: 'tbsp' })).toBe('1 tbsp (15 ml)');
-  expect(amount({ foodName: 'White rice, cooked', grams: 150, kcal: 195, unit: 'oz' })).toBe('150 g');
+  expect(amount({ foodName: 'White rice, cooked', grams: 150, kcal: 195, unit: 'tbsp' })).toBe('150 g');
   expect(Math.round(per100(findByName(BUNDLED, 'Olive oil')).kcal)).toBe(801);
   expect(per100(findByName(BUNDLED, 'Milk, whole'))).toMatchObject({ unit: '100 ml', kcal: 61 });
+});
+test('Philippine products are complete, plausible and not in the food list already', () => {
+  const list = unpack(rows), names = new Set(BUNDLED.map((f) => f.name.toLowerCase()));
+  expect(list.length).toBeGreaterThan(3900);
+  expect(new Set(list.map((p) => p.name.toLowerCase())).size).toBe(list.length);
+  const wrong = list.filter((p) => !p.name || p.name.length > 300 || names.has(p.name.toLowerCase()) || !/^\d+$/.test(p.code)
+    || ![p.kcal, p.protein, p.carbs, p.fat, p.fiber, p.sugar].every((v) => Number.isFinite(v) && v >= 0) || p.kcal > 905 || p.protein + p.carbs + p.fat > 106);
+  expect(wrong).toEqual([]);
+});
+test('products are found by words in any order and by barcode', () => {
+  const list = unpack(rows), find = (q, listed) => searchProducts(list, q, listed).map((p) => p.name);
+  expect(find('lucky me canton')[0]).toMatch(/lucky me.*canton|canton.*lucky me/i);
+  expect(find('CANTON lucky').length).toBeGreaterThan(0);
+  expect(searchProducts(list, '4800016052057')[0].name).toMatch(/C2 Lemon/);
+  expect(searchProducts(list, '04800016052057')).toHaveLength(1);
+  expect(find('x')).toEqual([]);
+  expect(searchProducts(null, 'coke')).toEqual([]);
+  const [first] = find('piattos');
+  expect(find('piattos', [{ name: first }])).not.toContain(first);
+});
+test('packaged liquids are measured in ml, also after logging', () => {
+  const c2 = { name: 'C2 Lemon (URC)', kcal: 17.5, serving: 200, liquid: true };
+  expect(measure(c2).base).toBe('ml');
+  expect(startAmount(c2)).toEqual({ grams: 200, unit: 'ml' });
+  expect(amount({ foodName: c2.name, grams: 200, kcal: 35, unit: 'ml' })).toBe('200 ml');
 });

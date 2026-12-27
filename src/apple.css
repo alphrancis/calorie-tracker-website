@@ -149,6 +149,7 @@ input[type=range]:active::-moz-range-thumb { scale: 1.35; background: #ffffff59;
 .rows button, .again > button:not(.icon) { position: relative; min-height: 52px; padding: 8px 16px; gap: 12px; border-radius: 0; font-weight: 400; } .rows span, .again > button:not(.icon) { font-weight: 400; } .rows span small, .again small { font-size: var(--cap); margin-top: 1px; } .rows b { font-size: var(--sub); font-weight: 400; color: var(--soft); }
 .rows button:not(:first-child)::before, .again button + button:not(.icon)::before, .saved + .saved::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--line); }
 .rows button:hover, .again > button:hover { background: none; } .rows button:active, .again > button:not(.icon):active { background: var(--raise); }
+.credit { margin: 8px 16px 20px; font-size: var(--foot, 13px); }
 .rows-title { margin: 24px 16px 8px; }
 .again { position: relative; margin: 0 -16px; gap: 0; } .again svg, .again button:hover svg { font-size: 24px; color: var(--link); } .saved .icon { margin-right: 8px; } .saved .icon svg, .saved .icon:hover svg { color: var(--soft); }
 .entry { gap: 10px; min-height: 52px; margin-right: -16px; padding: 7px 6px 7px 0; border-top: .5px solid var(--line); animation: show .35s; } .meal > header + .entry { margin-top: 6px; } .entry b { font-weight: 400; } .entry strong { font-size: var(--body); font-weight: 600; letter-spacing: 0; } .entry img { border-radius: 10px; } .entry .icon { font-size: 22px; } .entry .open { min-height: 44px; }

@@ -4,6 +4,7 @@ import { num } from './lib/calc.js';
 import { configured } from './lib/firebase.js';
 import { searchLocal } from './lib/foods.js';
 import { back, go, useRoute } from './lib/router.js';
+import { searchProducts, useProducts } from './lib/products.js';
 import { per100 } from './lib/spoons.js';
 import { StoreProvider, useStore } from './lib/store.jsx';
 import Auth from './screens/Auth.jsx';
@@ -105,6 +106,7 @@ const ACTIONS = [['Overview', '/', MdDashboard], ['Scan a meal photo', '/scan', 
 /** Ctrl K: jump to a page or log a food from anywhere. */
 function Menu({ onClose, onFood }) {
   const { allFoods } = useStore();
+  const products = useProducts();
   const [q, setQ] = useState('');
   const [at, setAt] = useState(0);
   const list = useRef();
@@ -112,10 +114,10 @@ function Menu({ onClose, onFood }) {
     const t = q.trim().toLowerCase();
     return [
       ...ACTIONS.filter(([n]) => n.toLowerCase().includes(t)).map(([name, to, Icon]) => ({ name, Icon, run: () => (onClose(), go(to)) })),
-      ...(t ? searchLocal(allFoods, t).slice(0, 7).map((f) => ({ name: f.name, side: `${num(per100(f).kcal)} kcal / ${per100(f).unit}`, Icon: MdRestaurant, run: () => onFood(f) })) : []),
+      ...(t ? [...searchLocal(allFoods, t).slice(0, 7), ...searchProducts(products, t, allFoods, 5)].map((f) => ({ name: f.name, side: `${num(per100(f).kcal)} kcal / ${per100(f).unit}`, Icon: MdRestaurant, run: () => onFood(f) })) : []),
       ...(t.length > 1 ? [{ name: `Search all foods for “${q.trim()}”`, Icon: MdSearch, run: () => (onClose(), go(`/foods?${new URLSearchParams({ q: q.trim() })}`)) }] : []),
     ];
-  }, [q, allFoods]);
+  }, [q, allFoods, products]);
   useEffect(() => { list.current?.children[at]?.scrollIntoView({ block: 'nearest' }); }, [at]);
   function keys(e) {
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];

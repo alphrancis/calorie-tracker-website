@@ -154,7 +154,7 @@ function Entry({ e }) {
 
 function Edit({ e, onClose, onDelete }) {
   const { updateEntry, showToast } = useStore();
-  const how = measure({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
+  const how = measure({ name: e.foodName, kcal: (e.kcal / e.grams) * 100, unit: e.unit });
   const [unit, setUnit] = useState(how.per[e.unit] ? e.unit : how.base);
   const [start] = useState(() => String(Math.round(e.grams * 100) / 100));
   const [text, setText] = useState(start);
