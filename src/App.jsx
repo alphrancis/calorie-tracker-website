@@ -4,6 +4,7 @@ import { num } from './lib/calc.js';
 import { configured } from './lib/firebase.js';
 import { searchLocal } from './lib/foods.js';
 import { back, go, useRoute } from './lib/router.js';
+import { per100 } from './lib/spoons.js';
 import { StoreProvider, useStore } from './lib/store.jsx';
 import Auth from './screens/Auth.jsx';
 import CustomFood from './screens/CustomFood.jsx';
@@ -111,7 +112,7 @@ function Menu({ onClose, onFood }) {
     const t = q.trim().toLowerCase();
     return [
       ...ACTIONS.filter(([n]) => n.toLowerCase().includes(t)).map(([name, to, Icon]) => ({ name, Icon, run: () => (onClose(), go(to)) })),
-      ...(t ? searchLocal(allFoods, t).slice(0, 7).map((f) => ({ name: f.name, side: `${num(f.kcal)} kcal / 100 g`, Icon: MdRestaurant, run: () => onFood(f) })) : []),
+      ...(t ? searchLocal(allFoods, t).slice(0, 7).map((f) => ({ name: f.name, side: `${num(per100(f).kcal)} kcal / ${per100(f).unit}`, Icon: MdRestaurant, run: () => onFood(f) })) : []),
       ...(t.length > 1 ? [{ name: `Search all foods for “${q.trim()}”`, Icon: MdSearch, run: () => (onClose(), go(`/foods?${new URLSearchParams({ q: q.trim() })}`)) }] : []),
     ];
   }, [q, allFoods]);

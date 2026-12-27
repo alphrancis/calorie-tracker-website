@@ -321,7 +321,7 @@ export function StoreProvider({ children }) {
       saveProfile: (p) => save(setDoc(at(), p, { merge: true })),
       rename: (name) => save(setDoc(at(), { name }, { merge: true })),
 
-      /** items: [{ food, grams, unit? }], where unit (g, tsp or tbsp) is how it was measured. Everything is saved together or not at all. */
+      /** items: [{ food, grams, unit? }], where unit (g, ml, oz, tsp or tbsp) is how it was measured. Everything is saved together or not at all. */
       logFoods(items, meal, date, thumb) {
         const batch = writeBatch(db);
         const photoId = thumb ? newId() : null;

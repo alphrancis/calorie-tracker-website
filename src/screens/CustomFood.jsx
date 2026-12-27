@@ -6,6 +6,7 @@ import { fileToJpeg } from '../lib/image.js';
 import { back, go, useRoute } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
 import { phone } from '../lib/theme.js';
+import { measure } from '../lib/spoons.js';
 import { AddTabs, Field, useTitle } from '../ui.jsx';
 import { Portion } from './Foods.jsx';
 import { Webcam } from './Scan.jsx';
@@ -30,6 +31,7 @@ export default function CustomFood() {
   useTitle('New food');
   const busy = scan === 'busy', read = scan && !busy;
   const basis = Number(v.basis) || 0;
+  const drink = measure({ name: v.name, kcal: basis ? ((Number(v.kcal) || 0) * 100) / basis : 0 }).per.ml === 1; // counted as 1 g per ml
 
   async function scanLabel(dataUrl) {
     // The last label and its numbers stay until this scan works.
@@ -100,8 +102,8 @@ export default function CustomFood() {
         <h2>{read ? 'Check the numbers' : 'Or type them in'}</h2>
         {read && <p className="notice" role="status">Compare these with the label before saving. Anything the AI could not find is left empty.</p>}
         <Field label="Name" required maxLength={100} value={v.name} error={error} onChange={(e) => (setV({ ...v, name: e.target.value }), setError(''))} />
-        <Field label="These numbers are for" suffix="g" type="number" inputMode="decimal" min="0.1" max="10000" step="any" required value={v.basis}
-          hint={read && !scan.basis ? 'The label doesn’t give the weight of a serving. Weigh one, or look for it on the front of the package.' : 'Use the serving size on the label, or 100 g. For drinks, 1 ml is about 1 g.'}
+        <Field label="These numbers are for" suffix={drink ? 'ml' : 'g'} type="number" inputMode="decimal" min="0.1" max="10000" step="any" required value={v.basis}
+          hint={read && !scan.basis ? 'The label doesn’t give the weight of a serving. Weigh one, or look for it on the front of the package.' : drink ? 'Use the serving size on the label, or 100 ml.' : 'Use the serving size on the label, or 100 g. For drinks, 1 ml is about 1 g.'}
           onChange={(e) => setV({ ...v, basis: e.target.value })} />
         <div className="cols3">
           {FIELDS.map(([k, label, unit]) => (

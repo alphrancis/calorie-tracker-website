@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MdDeleteOutline } from 'react-icons/md';
 import { ACTIVITIES, GOALS, maintenance, num } from '../lib/calc.js';
 import { ownKey, setKey } from '../lib/gemini.js';
+import { per100 } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { useTheme } from '../lib/theme.js';
 import { Field, Link, ThemeToggle, useTitle } from '../ui.jsx';
@@ -60,7 +61,7 @@ export default function Settings() {
             <div>
               {custom.map((f) => (
                 <div key={f.id} className="entry">
-                  <div><b>{f.name}</b></div><span>{num(f.kcal)} kcal per 100 g</span>
+                  <div><b>{f.name}</b></div><span>{num(per100(f).kcal)} kcal per {per100(f).unit}</span>
                   <button className="icon" aria-label={`Delete ${f.name}`} onClick={() => deleteFood(f.id)}><MdDeleteOutline /></button>
                 </div>
               ))}

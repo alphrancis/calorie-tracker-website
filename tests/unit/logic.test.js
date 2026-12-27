@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { bmr, dailyLimit, forGrams, guessMeal, macroTargets, maintenance, rescale, share } from '../../src/lib/calc.js';
 import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
-import { startAmount, tablespoon } from '../../src/lib/spoons.js';
+import { amount, measure, per100, startAmount, tablespoon } from '../../src/lib/spoons.js';
 import { strength } from '../../src/lib/password.js';
 import { parseLabel, parseResponse } from '../../src/lib/gemini-request.js';
 
@@ -182,4 +182,26 @@ test('a day that shows 0 left is full, and only a whole calorie more is over', (
   expect(share(2190.4, 2190)).toBe(1);
   expect(share(2189.4, 2190)).toBeLessThan(1);
   expect(share(2190.6, 2190)).toBeGreaterThan(1);
+});
+test('liquids are measured in ml or oz, everything else in grams', () => {
+  const units = (name) => Object.keys(measure(findByName(BUNDLED, name)).per).join(' ');
+  for (const name of ['Coca-Cola', 'Diet cola (Coke Zero, zero sugar)', 'Milk, whole', 'Milk tea with pearls', 'Coffee, black', 'Red wine', 'Rum / whisky / vodka', "Sago't gulaman", 'Buko juice with coconut strips, sweetened']) expect(units(name), name).toBe('ml oz');
+  for (const name of ['Olive oil', 'Soy sauce', 'Vinegar', 'Honey', 'Coconut milk', 'Coffee creamer, liquid']) expect(units(name), name).toBe('ml oz tsp tbsp');
+  for (const name of ['Coffee creamer, powder', 'Sugar, white', 'Peanut butter']) expect(units(name), name).toBe('g tsp tbsp');
+  for (const name of ['White rice, cooked', 'Sinigang na baboy', 'Coffee jelly (Filipino)', 'Tuna, canned in water', 'Avocado with milk and sugar', 'Ice candy, buko', 'Orange', 'Taho', 'Watermelon']) expect(units(name), name).toBe('g');
+  // Open Food Facts names: a powder has far more calories than the drink, and some foods only end like one.
+  const base = (name, kcal) => measure({ name, kcal }).base;
+  for (const [name, kcal] of [['Coca-Cola Zero 330ml', 0], ['Pepsi Max (Pepsi)', 0], ['Orange Juice (Del Monte)', 45], ['Royal Tru-Orange', 48]]) expect(base(name, kcal), name).toBe('ml');
+  for (const [name, kcal] of [['Orange juice drink', 380], ['3in1 coffee', 450], ['Baking soda', 0], ['Tuna in water', 116], ['Cookies in milk', 120], ['Dairy Milk', 534], ['Tartar sauce', 400]]) expect(base(name, kcal), name).toBe('g');
+});
+test('liquid amounts are stored in grams and shown in ml', () => {
+  expect(startAmount(findByName(BUNDLED, 'Coca-Cola'))).toEqual({ grams: 250, unit: 'ml' });
+  expect(startAmount(findByName(BUNDLED, 'Rum / whisky / vodka'))).toEqual({ grams: 45, unit: 'ml' });
+  expect(startAmount(findByName(BUNDLED, 'Olive oil'))).toEqual({ grams: 13.6, unit: 'tbsp' });
+  const cola = { foodName: 'Coca-Cola', grams: 354.88, kcal: 149 };
+  expect([amount(cola), amount({ ...cola, unit: 'g' }), amount({ ...cola, unit: 'oz' })]).toEqual(['355 ml', '355 ml', '12 oz (355 ml)']);
+  expect(amount({ foodName: 'Olive oil', grams: 13.6, kcal: 120, unit: 'tbsp' })).toBe('1 tbsp (15 ml)');
+  expect(amount({ foodName: 'White rice, cooked', grams: 150, kcal: 195, unit: 'oz' })).toBe('150 g');
+  expect(Math.round(per100(findByName(BUNDLED, 'Olive oil')).kcal)).toBe(801);
+  expect(per100(findByName(BUNDLED, 'Milk, whole'))).toMatchObject({ unit: '100 ml', kcal: 61 });
 });

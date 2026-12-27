@@ -4,7 +4,7 @@ import { MEALS, capitalize, guessMeal, num, share, sumMacros } from '../lib/calc
 import { addDays, fmt, fromKey, weekOf } from '../lib/dates.js';
 import { GLASS, WATER_GOAL, fastStatus, fitsIn, recentFoods, resize } from '../lib/extras.js';
 import { BUNDLED } from '../lib/foods.js';
-import { tablespoon, unitGrams } from '../lib/spoons.js';
+import { amount, measure } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
@@ -133,13 +133,6 @@ function Meal({ meal, list }) {
   );
 }
 
-/** "2 tsp (4 g)" when it was measured in spoons, else "150 g". */
-function amount(e) {
-  const g = `${e.grams < 10 ? Math.round(e.grams * 10) / 10 : num(e.grams)} g`;
-  const tbsp = e.unit && e.unit !== 'g' && tablespoon({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
-  return tbsp ? `${Math.round((e.grams / unitGrams(e.unit, tbsp)) * 100) / 100} ${e.unit} (${g})` : g;
-}
-
 function Entry({ e }) {
   const { deleteEntry } = useStore();
   const photo = usePhoto(e.photoId);
@@ -161,19 +154,19 @@ function Entry({ e }) {
 
 function Edit({ e, onClose, onDelete }) {
   const { updateEntry, showToast } = useStore();
-  const tbsp = tablespoon({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
-  const [unit, setUnit] = useState((tbsp && e.unit) || 'g');
+  const how = measure({ name: e.foodName, kcal: (e.kcal / e.grams) * 100 });
+  const [unit, setUnit] = useState(how.per[e.unit] ? e.unit : how.base);
   const [start] = useState(() => String(Math.round(e.grams * 100) / 100));
   const [text, setText] = useState(start);
   const [meal, setMeal] = useState(e.meal);
   // Untouched, the amount stays exactly as it was logged.
   const grams = text === start ? e.grams : Math.max(0, Number(text) || 0);
-  const next = { ...resize(e, grams), ...(tbsp && { unit }) };
+  const next = { ...resize(e, grams), ...(unit !== 'g' || e.unit ? { unit } : {}) };
   return (
     <Sheet onClose={onClose} label={`Edit ${e.foodName}`}>
       <form className="stack" onSubmit={(ev) => { ev.preventDefault(); updateEntry({ ...next, meal }); showToast(`Updated ${e.foodName}`); onClose(); }}>
         <h2>{e.foodName}</h2>
-        <Grams text={text} setText={setText} kcal={next.kcal} tbsp={tbsp} unit={unit} setUnit={setUnit} />
+        <Grams text={text} setText={setText} kcal={next.kcal} how={how} unit={unit} setUnit={setUnit} />
         <MealPicker value={meal} onChange={setMeal} />
         <div className="pair"><button type="button" className="btn ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={!grams}>Save changes</button></div>
         <button type="button" className="btn danger phone-only" onClick={onDelete}>Delete</button>
@@ -193,7 +186,7 @@ function Fits({ left }) {
       <div className="again">
         {list.map((x) => (
           <button key={x.food.name} onClick={() => setPick(x)}>
-            <span>{x.food.name}<small>{x.grams} g, {num((x.food.kcal * x.grams) / 100)} kcal, {num((x.food.protein * x.grams) / 100)} g protein</small></span><MdAdd />
+            <span>{x.food.name}<small>{amount({ foodName: x.food.name, grams: x.grams, kcal: (x.food.kcal * x.grams) / 100 })}, {num((x.food.kcal * x.grams) / 100)} kcal, {num((x.food.protein * x.grams) / 100)} g protein</small></span><MdAdd />
           </button>
         ))}
       </div>
@@ -211,8 +204,8 @@ function Again() {
       {list.length === 0 && <p className="soft">Foods you log will show up here.</p>}
       <div className="again">
         {list.map((e) => (
-          <button key={e.id} onClick={() => repeat([{ ...e, photoId: null }], guessMeal(), selected)} aria-label={`Log ${e.foodName} again, ${num(e.grams)} grams`}>
-            <span>{e.foodName}<small>{num(e.grams)} g, {num(e.kcal)} kcal</small></span><MdReplay />
+          <button key={e.id} onClick={() => repeat([{ ...e, photoId: null }], guessMeal(), selected)} aria-label={`Log ${e.foodName} again, ${amount(e)}`}>
+            <span>{e.foodName}<small>{amount(e)}, {num(e.kcal)} kcal</small></span><MdReplay />
           </button>
         ))}
       </div>

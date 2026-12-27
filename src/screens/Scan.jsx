@@ -6,6 +6,7 @@ import { analyzePhoto } from '../lib/gemini.js';
 import { searchLocal, searchOnline } from '../lib/foods.js';
 import { fileToJpeg, thumbnail, toJpeg } from '../lib/image.js';
 import { go, useRoute } from '../lib/router.js';
+import { measure } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { phone } from '../lib/theme.js';
 import { Rows } from './Foods.jsx';
@@ -13,6 +14,9 @@ import { AddTabs, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } fr
 
 // Keeps the photo while the user visits Settings, for example to add their own key.
 let draft = null;
+
+/** Drinks count 1 g as 1 ml, so the same number can be shown as ml. Everything else on the plate stays in grams. */
+const scanUnit = (i) => (measure({ name: i.name, kcal: i.kcal ?? undefined }).per.ml === 1 ? 'ml' : 'g');
 
 /** Photo → weight and hint (optional) → AI scan → check each food and its grams → log. */
 export default function Scan() {
@@ -161,12 +165,12 @@ export default function Scan() {
           {items?.length > 0 && (
             <>
               <header ref={answer} className="found"><h2>{items.length} item{items.length === 1 ? '' : 's'} found</h2><span>{num(grams)} g</span></header>
-              {items.some((i) => i.estimated) && <p className="notice">Weights marked “AI estimate” are guessed from the photo. Type the real grams to correct them.</p>}
+              {items.some((i) => i.estimated) && <p className="notice">Amounts marked “AI estimate” are guessed from the photo. Type the real amount to correct them.</p>}
               <div>
                 {items.map((i) => (
                   <div key={i.id} className="entry item">
                     <div>
-                      <b>{i.name}</b><small>{i.kcal === null ? 'No calories found.' : `${num(i.kcal)} kcal per 100 g.`} <button className="plain" aria-label={`Change ${i.name} to another food`} onClick={() => setChanging(i.id)}>Change food</button></small>
+                      <b>{i.name}</b><small>{i.kcal === null ? 'No calories found.' : `${num(i.kcal)} kcal per 100 ${scanUnit(i)}.`} <button className="plain" aria-label={`Change ${i.name} to another food`} onClick={() => setChanging(i.id)}>Change food</button></small>
                       {i.couldBe.length > 0 && (
                         <div className="quick" role="group" aria-label={`${i.name} could also be`}><small>Could also be</small>
                           {i.couldBe.map((o) => <button key={o.name} type="button" onClick={() => swap(i.id, o)}>{o.name}</button>)}
@@ -175,7 +179,7 @@ export default function Scan() {
                     </div>
                     <strong>{i.kcal === null ? '–' : num((i.kcal * i.grams) / 100)}</strong>
                     <Field
-                      label={i.estimated ? 'AI estimate' : 'Weight'} className={i.estimated ? 'est' : ''} suffix="g" type="number" inputMode="decimal" min="0" step="any" value={i.text}
+                      label={i.estimated ? 'AI estimate' : 'Amount'} className={i.estimated ? 'est' : ''} suffix={scanUnit(i)} type="number" inputMode="decimal" min="0" step="any" value={i.text}
                       onChange={(e) => {
                         const text = e.target.value;
                         setItems(items.map((x) => (x.id === i.id ? { ...x, text, grams: Math.max(0, Number(text) || 0), estimated: false } : x)));

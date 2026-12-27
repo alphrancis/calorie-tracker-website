@@ -3,7 +3,7 @@ import { MEALS, forGrams, guessMeal, num, share, sumMacros } from '../lib/calc.j
 import { fmt } from '../lib/dates.js';
 import { isBarcode, searchBarcode, searchLocal, searchOnline } from '../lib/foods.js';
 import { go, replace, useRoute } from '../lib/router.js';
-import { startAmount, tablespoon } from '../lib/spoons.js';
+import { measure, per100, startAmount } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
 import { AddTabs, Field, Grams, Macros, MealPicker, Sheet, useTitle } from '../ui.jsx';
@@ -81,21 +81,24 @@ export default function Foods() {
 
 export const Rows = ({ list, onPick }) => (
   <div className="rows">
-    {list.map((f, i) => (
-      <button type="button" key={f.id ?? `${f.name}${i}`} onClick={() => onPick(f)}>
-        <span>{f.name}<small>Protein {f.protein.toFixed(1)}, carbs {f.carbs.toFixed(1)}, fat {f.fat.toFixed(1)} g per 100 g</small></span>
-        <b>{num(f.kcal)} kcal</b>
-      </button>
-    ))}
+    {list.map((f, i) => {
+      const p = per100(f);
+      return (
+        <button type="button" key={f.id ?? `${f.name}${i}`} onClick={() => onPick(f)}>
+          <span>{f.name}<small>Protein {p.protein.toFixed(1)}, carbs {p.carbs.toFixed(1)}, fat {p.fat.toFixed(1)} g per {p.unit}</small></span>
+          <b>{num(p.kcal)} kcal</b>
+        </button>
+      );
+    })}
   </div>
 );
 
 export function Portion({ food, meal: preset, grams: given, onClose }) {
   const { logFoods, addFood, findFood, selected, entries, targets, showToast } = useStore();
-  const [start] = useState(() => (given ? { grams: given, unit: 'g' } : startAmount(food)));
+  const how = measure(food);
+  const [start] = useState(() => (given ? { grams: given, unit: how.base } : startAmount(food)));
   const [text, setText] = useState(String(start.grams));
   const [unit, setUnit] = useState(start.unit);
-  const tbsp = tablespoon(food);
   const [meal, setMeal] = useState(preset ?? guessMeal());
   const grams = Math.max(0, Number(text) || 0);
   const m = forGrams(food, grams);
@@ -105,7 +108,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
     if (!grams) return;
     // Remember online foods so they show up in the normal search next time.
     if (food.source === 'openfoodfacts' && !findFood(food.name)) addFood(food);
-    logFoods([{ food, grams, unit: tbsp ? unit : null }], meal, selected);
+    logFoods([{ food, grams, unit: Object.keys(how.per).length > 1 ? unit : null }], meal, selected);
     showToast(`Logged ${food.name}`);
     onClose();
     go('/');
@@ -119,7 +122,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
       </aside>
       <form className="stack" onSubmit={log}>
         <h2>{food.name}</h2>
-        <Grams text={text} setText={setText} kcal={m.kcal} tbsp={tbsp} unit={unit} setUnit={setUnit} />
+        <Grams text={text} setText={setText} kcal={m.kcal} how={how} unit={unit} setUnit={setUnit} />
         <p className="soft">Protein {m.protein.toFixed(1)} g, carbs {m.carbs.toFixed(1)} g, fat {m.fat.toFixed(1)} g</p>
         <MealPicker value={meal} onChange={setMeal} />
         <div className="pair"><button type="button" className="btn ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={!grams}>Log food</button></div>
