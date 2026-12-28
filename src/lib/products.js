@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { isBarcode } from './foods.js';
 import { plainName } from './names.js';
 
-/** Turns the compact rows of products.json into foods. liquid means it is measured in ml. photos: barcode → photo, for products without one of their own. */
+/** Turns the compact rows of products.json into foods. liquid means it is measured in ml. photos: barcode → a better photo than its own, or the only one. */
 export const unpack = (rows, photos = {}) => rows.map(([name, kcal, protein, carbs, fat, fiber, sugar, serving, liquid, code, img]) => ({
-  name, kcal, protein, carbs, fat, fiber, sugar, ...(serving && { serving }), ...(liquid && { liquid: true }), code, photo: img ? `${code}/${img}` : photos[code]?.replace('off:', ''), source: 'packaged', plain: plainName(name),
+  name, kcal, protein, carbs, fat, fiber, sugar, ...(serving && { serving }), ...(liquid && { liquid: true }), code, photo: photos[code]?.replace('off:', '') ?? (img ? `${code}/${img}` : undefined), source: 'packaged', plain: plainName(name),
 }));
 
 const photos = import.meta.glob('../data/food-photos/product-photos.json', { import: 'default' });
