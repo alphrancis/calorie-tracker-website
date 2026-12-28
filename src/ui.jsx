@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { MdAddCircleOutline, MdClose, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch } from 'react-icons/md';
+import { createPortal } from 'react-dom';
+import { MdAddCircleOutline, MdClose, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch, MdVisibility } from 'react-icons/md';
 import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
+import { foodPhoto } from './lib/photos.js';
 import { UNITS } from './lib/spoons.js';
 import { toggleTheme, useTheme } from './lib/theme.js';
 import { go, useRoute } from './lib/router.js';
@@ -19,6 +21,41 @@ export const Drum = ({ value = 0, className = '' }) => (
 );
 
 export const Logo = () => <span className="logo"><Drum value={1} />Calorie Tracker</span>;
+
+const Google = ({ name }) => <a href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">More photos on Google</a>;
+
+/** The photo of a food, over the page or over another sheet. It is only fetched once this opens. */
+function Preview({ food, onClose }) {
+  const name = food.name ?? food.foodName, photo = foodPhoto(food);
+  const [state, setState] = useState('loading'); // loading | ready | failed
+  return createPortal(
+    <Sheet onClose={onClose} label={`Photo of ${name}`} className="preview">
+      <div className="stack">
+        {photo && state !== 'failed' && <figure className={state}><img src={photo.src} alt={photo.note || `Photo of ${name}`} onLoad={() => setState('ready')} onError={() => setState('failed')} />{state === 'loading' && <i className="spin" role="status" aria-label="Loading the photo" />}</figure>}
+        {photo && state === 'failed' && <p role="status">The photo could not be loaded. Check your connection.</p>}
+        <div>
+          <h2>{name}</h2>
+          {photo?.note && state !== 'failed' && <p className="soft">{photo.note}</p>}
+          {!photo && <p className="soft">No photo yet</p>}
+        </div>
+        <Google name={name} />
+        <button type="button" className="btn ghost cancel" onClick={onClose}>Close</button>
+      </div>
+    </Sheet>,
+    document.body,
+  );
+}
+/** Opens the photo of a food. It goes next to a row, never inside its button. */
+export function Eye({ food }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="icon eye" aria-label={`See a photo of ${food.name ?? food.foodName}`} onClick={() => setOpen(true)}><MdVisibility /></button>
+      {open && <Preview food={food} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+export const FoodTitle = ({ food }) => <header className="what"><h2>{food.name ?? food.foodName}</h2><Eye food={food} /></header>;
 
 export function ThemeToggle() {
   const dark = useTheme() === 'dark';
@@ -66,8 +103,8 @@ export function Sheet({ onClose, label, className, children }) {
   // A layout effect closes the dialog while it is still on the page, so the focus goes back to what opened it.
   useLayoutEffect(() => {
     const d = ref.current;
-    // Start in the first field, except for an amount: that is only selected once it is tapped.
-    const amount = d.querySelector('.grams');
+    // Start in the first field, except for an amount, which is only selected once it is tapped, and for sheets to read.
+    const amount = d.matches('.credits, .preview') || d.querySelector('.grams');
     d.firstChild.inert = Boolean(amount); // or the browser focuses it for a moment, and phones show the keyboard
     d.showModal();
     d.firstChild.inert = false;
@@ -87,11 +124,12 @@ export function Sheet({ onClose, label, className, children }) {
   return (
     <dialog
       ref={ref} aria-label={label} className={className} tabIndex={-1}
-      onCancel={(e) => (e.preventDefault(), onClose())}
+      // A preview on top is a sheet of its own, but its Esc and Enter pass through here.
+      onCancel={(e) => { if (e.target === ref.current) { e.preventDefault(); onClose(); } }}
       onChange={(e) => { if (e.target.type !== 'range') typed.current = true; }}
       // Enter saves, also when no field has the focus. Not while it is held down from opening the sheet.
       onKeyDown={(e) => {
-        if (e.key !== 'Enter' || e.repeat || e.target.closest('button, input, a')) return;
+        if (e.key !== 'Enter' || e.repeat || !ref.current.contains(e.target) || e.target.closest('button, input, a')) return;
         e.preventDefault(); // or the same press opens the sheet again
         ref.current.querySelector('form .btn:not([type=button])')?.click();
       }}

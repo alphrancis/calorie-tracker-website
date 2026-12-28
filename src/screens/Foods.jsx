@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { MEALS, forGrams, guessMeal, num, share, sumMacros } from '../lib/calc.js';
 import { fmt } from '../lib/dates.js';
 import { isBarcode, searchBarcode, searchLocal, searchOnline } from '../lib/foods.js';
@@ -7,7 +7,7 @@ import { searchProducts, useProducts } from '../lib/products.js';
 import { measure, per100, startAmount } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
-import { AddTabs, Field, Grams, Macros, MealPicker, Sheet, useTitle } from '../ui.jsx';
+import { AddTabs, Eye, Field, FoodTitle, Grams, Macros, MealPicker, Sheet, useTitle } from '../ui.jsx';
 
 export default function Foods() {
   const { allFoods, selected, today } = useStore();
@@ -88,7 +88,7 @@ export const Packaged = ({ list, onPick }) => list.length > 0 && (
   <>
     <h2 className="rows-title">Products in the Philippines</h2>
     <Rows list={list} onPick={onPick} />
-    <p className="soft credit">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database License</a>. Volunteers enter these, so check the package.</p>
+    <p className="soft credit">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database License</a>. Photos are under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Volunteers enter these, so check the package.</p>
   </>
 );
 
@@ -97,10 +97,10 @@ export const Rows = ({ list, onPick }) => (
     {list.map((f, i) => {
       const p = per100(f);
       return (
-        <button type="button" key={f.id ?? `${f.name}${i}`} onClick={() => onPick(f)}>
+        <Fragment key={f.id ?? `${f.name}${i}`}><button type="button" onClick={() => onPick(f)}>
           <span>{f.name}<small>Protein {p.protein.toFixed(1)}, carbs {p.carbs.toFixed(1)}, fat {p.fat.toFixed(1)} g per {p.unit}</small></span>
           <b>{num(p.kcal)} kcal</b>
-        </button>
+        </button><Eye food={f} /></Fragment>
       );
     })}
   </div>
@@ -134,7 +134,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
         <Macros now={eaten} soon={m} goal={targets} />
       </aside>
       <form className="stack" onSubmit={log}>
-        <h2>{food.name}</h2>
+        <FoodTitle food={food} />
         <Grams text={text} setText={setText} kcal={m.kcal} how={how} unit={unit} setUnit={setUnit} />
         <p className="soft">Protein {m.protein.toFixed(1)} g, carbs {m.carbs.toFixed(1)} g, fat {m.fat.toFixed(1)} g</p>
         <MealPicker value={meal} onChange={setMeal} />

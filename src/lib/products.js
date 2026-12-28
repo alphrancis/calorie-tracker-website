@@ -2,20 +2,21 @@ import { useEffect, useState } from 'react';
 import { isBarcode } from './foods.js';
 import { plainName } from './names.js';
 
-/** Turns the compact rows of products.json into foods. liquid means it is measured in ml. */
-export const unpack = (rows) => rows.map(([name, kcal, protein, carbs, fat, fiber, sugar, serving, liquid, code]) => ({
-  name, kcal, protein, carbs, fat, fiber, sugar, ...(serving && { serving }), ...(liquid && { liquid: true }), code, source: 'packaged', plain: plainName(name),
+/** Turns the compact rows of products.json into foods. liquid means it is measured in ml. photos: barcode → photo, for products without one of their own. */
+export const unpack = (rows, photos = {}) => rows.map(([name, kcal, protein, carbs, fat, fiber, sugar, serving, liquid, code, img]) => ({
+  name, kcal, protein, carbs, fat, fiber, sugar, ...(serving && { serving }), ...(liquid && { liquid: true }), code, photo: img ? `${code}/${img}` : photos[code]?.replace('off:', ''), source: 'packaged', plain: plainName(name),
 }));
 
+const photos = import.meta.glob('../data/food-photos/product-photos.json', { import: 'default' });
 let loading;
 /** Products sold in the Philippines. The file is large, so it is only fetched by the screens that search foods. */
-const load = () => (loading ??= import('../data/ph-products/products.json').then((m) => unpack(m.default)).catch((e) => { loading = null; throw e; }));
+export const loadProducts = () => (loading ??= Promise.all([import('../data/ph-products/products.json'), Object.values(photos)[0]?.().catch(() => {})]).then(([m, p]) => unpack(m.default, p)).catch((e) => { loading = null; throw e; }));
 /** null while loading, and an empty list when it could not be loaded. */
 export function useProducts() {
   const [list, setList] = useState(null);
   useEffect(() => {
     let gone = false;
-    load().catch(() => []).then((l) => { if (!gone) setList(l); });
+    loadProducts().catch(() => []).then((l) => { if (!gone) setList(l); });
     return () => { gone = true; };
   }, []);
   return list;

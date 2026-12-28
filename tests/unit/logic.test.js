@@ -8,6 +8,9 @@ import { amount, measure, per100, startAmount, tablespoon } from '../../src/lib/
 import rows from '../../src/data/ph-products/products.json';
 import { searchProducts, unpack } from '../../src/lib/products.js';
 import { strength } from '../../src/lib/password.js';
+import { existsSync } from 'node:fs';
+import { packPhoto, packUrl } from '../../src/lib/pack.js';
+import { PHOTOS, foodPhoto, readPhoto } from '../../src/lib/photos.js';
 import { parseLabel, parseResponse } from '../../src/lib/gemini-request.js';
 
 const male = { age: 30, sex: 'male', heightCm: 180, weightKg: 80, activity: 'moderate', goal: 'lose', manualMaintenance: null };
@@ -231,4 +234,63 @@ test('packaged liquids are measured in ml, also after logging', () => {
   expect(measure(c2).base).toBe('ml');
   expect(startAmount(c2)).toEqual({ grams: 200, unit: 'ml' });
   expect(amount({ foodName: c2.name, grams: 200, kcal: 35, unit: 'ml' })).toBe('200 ml');
+});
+
+const OFF = 'https://images.openfoodfacts.org/images/products';
+test('pack photos: addresses and their short form', () => {
+  const all = [['8936190133155/en.12', '893/619/013/3155/front_en.12'], ['48025515/en.34', '000/004/802/5515/front_en.34'], ['28006570000322/en.3', '280/065/700/00322/front_en.3']];
+  for (const [short, path] of all) {
+    expect(packUrl(short)).toBe(`${OFF}/${path}.400.jpg`);
+    expect(packUrl(packPhoto(`${OFF}/${path}.200.jpg`))).toBe(`${OFF}/${path}.400.jpg`);
+  }
+  for (const url of [undefined, '', 'http://images.openfoodfacts.org/images/products/893/619/013/3155/front_en.12.200.jpg', 'https://evil.example/images/products/893/619/013/3155/front_en.12.200.jpg', `${OFF}/invalid/front_en.12.200.jpg`])
+    expect(packPhoto(url)).toBeNull();
+});
+test('a stored photo value only ever gives an address of ours or of Open Food Facts', () => {
+  expect(readPhoto('chicken-adobo')).toEqual({ src: '/foods/chicken-adobo.webp', similar: false });
+  expect(readPhoto('~chicken-adobo').similar).toBe(true);
+  expect(readPhoto('~8936190133155/en.12')).toEqual({ src: `${OFF}/893/619/013/3155/front_en.12.400.jpg`, similar: true });
+  for (const bad of [null, 7, {}, '', '~', '~~a', '../x', 'a/b', 'A', 'a.b', 'https://evil.example/a.jpg', 'javascript:alert(1)', '893/en.12', '8936190133155/en.12/..', '8936190133155/en.12\n', 'a'.repeat(200)])
+    expect(readPhoto(bad)).toBeNull();
+});
+test('photos by name are only for built-in foods and entries, and similar ones say so', () => {
+  const had = new Map(PHOTOS);
+  PHOTOS.set('Test rice', 'test-rice').set('Test soup', '~test-stew');
+  expect(foodPhoto({ name: 'Test rice', source: 'bundled' })).toEqual({ src: '/foods/test-rice.webp', note: '' });
+  expect(foodPhoto({ foodName: 'Test soup' }).note).toBe('Similar food');
+  expect(foodPhoto({ foodName: 'Test soup', photo: '~8936190133155/en.12' }).note).toBe('Not this package');
+  for (const source of ['custom', 'openfoodfacts', 'packaged']) expect(foodPhoto({ name: 'Test rice', source })).toBeNull();
+  expect(foodPhoto({ foodName: 'Unknown' })).toBeNull();
+  PHOTOS.clear();
+  had.forEach((v, k) => PHOTOS.set(k, v));
+});
+test('products and online results carry their pack photo', () => {
+  const [a, b, c] = unpack([['A', 1, 0, 0, 0, 0, 0, 0, 0, '8936190133155', 'en.12'], ['B', 1, 0, 0, 0, 0, 0, 0, 0, '48025515', ''], ['C', 1, 0, 0, 0, 0, 0, 0, 0, '48025516', '']], { 48025515: '~off:8936190133155/en.12' });
+  expect([a.photo, b.photo, c.photo]).toEqual(['8936190133155/en.12', '~8936190133155/en.12', undefined]);
+  const list = unpack(rows).filter((p) => p.photo);
+  expect(list.length).toBeGreaterThan(2000);
+  expect(list.filter((p) => !foodPhoto(p)?.src.startsWith(OFF))).toEqual([]);
+  const online = (url) => parseProducts([{ product_name: 'X', nutriments: { 'energy-kcal_100g': 1 }, image_front_small_url: url }])[0];
+  expect(online(`${OFF}/893/619/013/3155/front_en.12.200.jpg`).photo).toBe('8936190133155/en.12');
+  expect(online('https://evil.example/x.jpg')).not.toHaveProperty('photo');
+});
+
+const data = Object.fromEntries(Object.entries(import.meta.glob('../../src/data/food-photos/*.json', { eager: true, import: 'default' })).map(([k, v]) => [k.split('/').pop(), v]));
+/** Every value is well formed, and every file it names exists and has a credit. */
+const faults = (values) => values.filter((v) => {
+  const p = readPhoto(v), file = p?.src.startsWith('/foods/'), c = file && (data['credits.json']?.[v.replace('~', '')] ?? data['product-credits.json']?.[v.replace('~', '')]);
+  return !p || (file && !(c?.by && c.license && /^https?:\/\//.test(c.licenseUrl) && /^https?:\/\//.test(c.source) && existsSync(`public${p.src}`)));
+});
+test.runIf(data['photos.json'] && data['credits.json'])('every built-in food has a photo with a credit', () => {
+  const names = new Set(BUNDLED.map((f) => f.name));
+  expect([...PHOTOS.keys()].filter((n) => !names.has(n))).toEqual([]);
+  expect([...names].filter((n) => !PHOTOS.has(n))).toEqual([]);
+  expect(faults([...PHOTOS.values()])).toEqual([]);
+});
+test.runIf(data['product-photos.json'] && data['product-credits.json'])('every product has a photo, and the borrowed ones have a credit', () => {
+  const photos = data['product-photos.json'], codes = new Set(rows.map((r) => r[9]));
+  expect(Object.keys(photos).filter((c) => !codes.has(c))).toEqual([]);
+  const list = unpack(rows, photos);
+  expect(list.filter((p) => !p.photo).map((p) => p.name)).toEqual([]);
+  expect(faults(list.map((p) => p.photo))).toEqual([]);
 });

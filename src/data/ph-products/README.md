@@ -8,4 +8,8 @@ What was changed: only products sold in the Philippines with complete nutrition 
 duplicates and entries with impossible numbers are left out, and values are rounded to one decimal.
 `node scripts/ph-products.mjs` makes a new copy from the latest export.
 
-Each row: name, then kcal, protein, carbs, fat, fiber and sugar per 100 g, one serving in g, 1 for liquids, barcode.
+Each row: name, then kcal, protein, carbs, fat, fiber and sugar per 100 g, one serving in g, 1 for liquids, barcode, front photo.
+
+The front photo is `language.version`, such as `en.12`, or empty when there is none. `src/lib/pack.js` turns it and the
+barcode into an address. The photos themselves are not in this repository: the app shows them from Open Food Facts,
+where they are available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

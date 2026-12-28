@@ -1,4 +1,5 @@
 import bundled from './foods.json'; // the mobile app's list, with fishball and pork BBQ corrected
+import { packPhoto } from './pack.js';
 import meals from './meals.json'; // extra meals, typical values per 100 g
 
 export const BUNDLED = [...bundled, ...meals].map((f) => ({ ...f, source: 'bundled' }));
@@ -25,7 +26,7 @@ export function findByName(all, name) {
   return all.find((f) => f.name.toLowerCase() === s);
 }
 
-const FIELDS = 'product_name,brands,nutriments';
+const FIELDS = 'product_name,brands,nutriments,image_front_small_url';
 async function getJson(url, ms) {
   const res = await fetch(url, { signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw new Error(`Online search failed (${res.status})`);
@@ -67,6 +68,7 @@ export function parseProducts(products) {
     // Comma-separated string (old API) or a list of tags like "xx:Oreo" (new API).
     const raw = Array.isArray(p.brands) ? p.brands[0] : p.brands?.split(',')[0];
     const brand = raw ? String(raw).replace(/^[a-z]{2}:/, '').trim() : '';
+    const photo = packPhoto(p.image_front_small_url);
     out.push({
       name: (brand ? `${name} (${brand})` : name).slice(0, 300),
       kcal,
@@ -75,6 +77,7 @@ export function parseProducts(products) {
       fat: num(n.fat_100g) ?? 0,
       fiber: num(n.fiber_100g) ?? 0,
       sugar: num(n.sugars_100g) ?? 0,
+      ...(photo && { photo }),
       source: 'openfoodfacts',
     });
   }

@@ -11,7 +11,7 @@ import { measure } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
 import { phone } from '../lib/theme.js';
 import { Packaged, Rows } from './Foods.jsx';
-import { AddTabs, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
+import { AddTabs, Eye, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle } from '../ui.jsx';
 
 // Keeps the photo while the user visits Settings, for example to add their own key.
 let draft = null;
@@ -178,6 +178,7 @@ export default function Scan() {
                         </div>
                       )}
                     </div>
+                    <Eye food={i} />
                     <strong>{i.kcal === null ? '–' : num((i.kcal * i.grams) / 100)}</strong>
                     <Field
                       label={i.estimated ? 'AI estimate' : 'Amount'} className={i.estimated ? 'est' : ''} suffix={scanUnit(i)} type="number" inputMode="decimal" min="0" step="any" value={i.text}
@@ -211,7 +212,7 @@ export default function Scan() {
   );
 }
 
-const pick = ({ name, kcal, protein, carbs, fat }) => ({ name, kcal, protein, carbs, fat });
+const pick = ({ name, kcal, protein, carbs, fat, photo = null }) => ({ name, kcal, protein, carbs, fat, photo });
 const same = (a, b) => a.name.toLowerCase() === b.name.toLowerCase();
 
 /** Search for the right food when the AI named the wrong one. */

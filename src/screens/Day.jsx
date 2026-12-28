@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { MdAdd, MdBakeryDining, MdBookmarkAdd, MdChevronLeft, MdChevronRight, MdContentCopy, MdCookie, MdDeleteOutline, MdDinnerDining, MdLocalFireDepartment, MdLunchDining, MdPhotoCamera, MdRemove, MdReplay, MdShuffle } from 'react-icons/md';
 import { MEALS, capitalize, guessMeal, num, share, sumMacros } from '../lib/calc.js';
 import { addDays, fmt, fromKey, weekOf } from '../lib/dates.js';
@@ -7,7 +7,7 @@ import { BUNDLED } from '../lib/foods.js';
 import { amount, measure } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Chicken, Left } from '../Scene.jsx';
-import { Drum, Field, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
+import { Drum, Eye, Field, FoodTitle, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
 import Calendar, { FIRST } from '../Calendar.jsx';
 import { Portion } from './Foods.jsx';
 
@@ -145,6 +145,7 @@ function Entry({ e }) {
         <small>{amount(e)} · P {num(e.protein)} · C {num(e.carbs)} · F {num(e.fat)}</small>
       </button>
       <strong>{num(e.kcal)}</strong>
+      <Eye food={e} />
       <button className="icon" aria-label={`Delete ${e.foodName}`} onClick={() => deleteEntry(e)}><MdDeleteOutline /></button>
       <MdChevronRight className="more phone-only" />
       {edit && <Edit e={e} onClose={() => setEdit(false)} onDelete={() => (setEdit(false), deleteEntry(e))} />}
@@ -165,7 +166,7 @@ function Edit({ e, onClose, onDelete }) {
   return (
     <Sheet onClose={onClose} label={`Edit ${e.foodName}`}>
       <form className="stack" onSubmit={(ev) => { ev.preventDefault(); updateEntry({ ...next, meal }); showToast(`Updated ${e.foodName}`); onClose(); }}>
-        <h2>{e.foodName}</h2>
+        <FoodTitle food={e} />
         <Grams text={text} setText={setText} kcal={next.kcal} how={how} unit={unit} setUnit={setUnit} />
         <MealPicker value={meal} onChange={setMeal} />
         <div className="pair"><button type="button" className="btn ghost" onClick={onClose}>Cancel</button><button className="btn" disabled={!grams}>Save changes</button></div>
@@ -183,11 +184,11 @@ function Fits({ left }) {
     <section className="card">
       <header><h2>Fits in what’s left</h2>{list.length > 0 && <button className="icon" aria-label="Show other foods" onClick={() => setSeed(seed + 1)}><MdShuffle /></button>}</header>
       {list.length === 0 && <p className="soft">{left <= 0 ? 'You have reached your calories for this day.' : 'Too few calories left for a full portion.'}</p>}
-      <div className="again">
+      <div className="again eyes">
         {list.map((x) => (
-          <button key={x.food.name} onClick={() => setPick(x)}>
+          <Fragment key={x.food.name}><button onClick={() => setPick(x)}>
             <span>{x.food.name}<small>{amount({ foodName: x.food.name, grams: x.grams, kcal: (x.food.kcal * x.grams) / 100 })}, {num((x.food.kcal * x.grams) / 100)} kcal, {num((x.food.protein * x.grams) / 100)} g protein</small></span><MdAdd />
-          </button>
+          </button><Eye food={x.food} /></Fragment>
         ))}
       </div>
       {pick && <Portion food={pick.food} grams={pick.grams} onClose={() => setPick(null)} />}
@@ -202,11 +203,11 @@ function Again() {
     <section className="card">
       <header><h2>Log again</h2></header>
       {list.length === 0 && <p className="soft">Foods you log will show up here.</p>}
-      <div className="again">
+      <div className="again eyes">
         {list.map((e) => (
-          <button key={e.id} onClick={() => repeat([{ ...e, photoId: null }], guessMeal(), selected)} aria-label={`Log ${e.foodName} again, ${amount(e)}`}>
+          <Fragment key={e.id}><button onClick={() => repeat([{ ...e, photoId: null }], guessMeal(), selected)} aria-label={`Log ${e.foodName} again, ${amount(e)}`}>
             <span>{e.foodName}<small>{amount(e)}, {num(e.kcal)} kcal</small></span><MdReplay />
-          </button>
+          </button><Eye food={e} /></Fragment>
         ))}
       </div>
     </section>

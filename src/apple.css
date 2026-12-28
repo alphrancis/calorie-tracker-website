@@ -158,6 +158,15 @@ input[type=range]:active::-moz-range-thumb { scale: 1.35; background: #ffffff59;
 .meal .entry { position: relative; padding-right: 10px; } .meal .entry > .icon { display: none; } .meal .entry .open::after { content: ''; position: absolute; inset: 0 0 0 -16px; } .meal .entry .open:active::after { background: var(--raise); } .more { flex: none; margin-left: -6px; font-size: 22px; color: var(--soft); }
 }
 
+/* ---------- Food photos ----------
+   An eye next to each food opens its photo. In lists it has a column of its own, so the rest of the row stays one button. */
+.rows, .again.eyes { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; } .rows > p { grid-column: 1 / -1; }
+.eye.eye.eye { position: relative; display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; font-size: 22px; color: var(--soft); } :is(.rows, .eyes) > .eye.eye { width: 52px; height: auto; border-radius: 0; } .eye.eye.eye svg { font-size: 22px; color: inherit; }
+:is(.rows, .eyes) > .eye ~ .eye::before { content: ''; position: absolute; inset: 0 0 auto; border-top: .5px solid var(--line); } .rows > .eye:nth-child(2)::before { display: none; } :is(.rows, .eyes) > button:not(.eye) { padding-right: 4px; }
+.what { display: flex; align-items: center; gap: 8px; } .what h2 { flex: 1; min-width: 0; } .item > .eye { align-self: flex-start; margin-top: -8px; } .item > div:not(.field) { flex-basis: calc(100% - 56px); }
+.preview figure { display: grid; place-items: center; margin: 0; } .preview .loading { min-height: 240px; } .preview .loading > * { grid-area: 1 / 1; } .preview img { max-width: 100%; max-height: 60vh; border-radius: 20px; } .preview .loading img { opacity: 0; } .preview .stack > a { align-self: flex-start; padding: 6px 0; }
+.credits ul { border-radius: var(--r); background: var(--card); } .credits li { padding: 10px 16px 4px; overflow-wrap: anywhere; content-visibility: auto; contain-intrinsic-size: auto 88px; } .credits li + li { border-top: .5px solid var(--line); } .credits li :is(b, small) { display: block; } .credits li a { display: inline-block; padding: 6px 0; margin-right: 16px; } .land footer .plain { min-height: 44px; font-size: var(--foot); }
+
 /* ---------- Overview ---------- */
 @media (max-width: 860px) {
 .day .head { flex-wrap: wrap; min-height: 44px; margin-bottom: 8px; } .day .head h1 { font-size: var(--large); }
@@ -256,7 +265,7 @@ dialog .cancel, dialog .pair .ghost { display: none; } dialog .pair .btn { posit
 }
 dialog h2, .meal dialog h2 { font-size: var(--t2); line-height: 1.27; font-weight: 700; } dialog .stack, .portion > div:not(.sheet-top) { gap: 16px; } [data-theme=dark] dialog { --card: #2c2c2e; }
 @media (max-width: 860px) {
-.portion > div:not(.sheet-top) { display: flex; flex-direction: column; align-items: stretch; } .portion form { display: contents; } .portion h2 { order: -1; }
+.portion > div:not(.sheet-top) { display: flex; flex-direction: column; align-items: stretch; } .portion form { display: contents; } .portion .what { order: -1; }
 .portion aside { flex: none; padding: 4px 12px 4px 0; border-radius: var(--r); background: var(--card); } .portion .chicken { height: 148px; margin: 0; } .portion .left strong { font-size: 50px; line-height: 1; } .portion .left span { font-size: var(--sub); }
 }
 dialog .quick { gap: 6px; } dialog .quick button { flex: 1 1 auto; padding: 6px 4px; white-space: nowrap; }
@@ -289,7 +298,7 @@ dialog .rows, dialog .card .rows { margin: 0; background: var(--card); } .tall {
 .demo::before { inset: 4% 8% 22%; opacity: .1; filter: blur(24px); } .demo .chicken { height: 340px; } .demo .card { width: 100%; margin-top: 0; padding: 14px 20px 6px; } .demo .card strong { font-size: var(--t1); } .demo .card b { font-weight: 600; }
 .shot3d { padding: 40px 0 56px; } .shot { background: var(--raise); padding: 14px; border-radius: 38px; } .shot h3 { margin: 4px 8px 12px; } .shot .left strong { font-size: 52px; } .shot .macros { margin: 0; gap: 14px; }
 .bento { gap: 16px; scroll-margin-top: calc(var(--under) + 20px); } .bento > h2 { font-size: var(--large); line-height: 1.2; letter-spacing: -.02em; margin: 0; } .bento .card, .bento .card.third { padding: 20px; } .bento h3 { font-size: var(--t2); font-weight: 700; } .bento .card > p { font-size: var(--body); line-height: 1.35; margin: 4px 0 0; color: var(--soft); white-space: normal; } .try h3 + p { font-size: var(--body); line-height: 1.35; margin-top: 4px; }
-.bento .card .rows { margin: 10px 0 0; background: none; border-radius: 0; } .bento .rows button { padding-inline: 4px; } .bento .rows button::before { left: 4px !important; } .bento .rows [aria-pressed=true] { background: none; } .bento .rows [aria-pressed=true] :is(span, b) { color: var(--link); font-weight: 600; } .bento .search { background: var(--raise); border-radius: 99px; } .try-out { padding: 18px 20px 14px; border-radius: 20px; } .try-out strong { font-size: 56px; letter-spacing: -.04em; }
+.bento .card .rows { margin: 10px 0 0; background: none; border-radius: 0; } .bento .rows button { padding-inline: 4px; } .bento .rows button:not(.eye)::before { left: 4px !important; } .bento .rows [aria-pressed=true] { background: none; } .bento .rows [aria-pressed=true] :is(span, b) { color: var(--link); font-weight: 600; } .bento .search { background: var(--raise); border-radius: 99px; } .try-out { padding: 18px 20px 14px; border-radius: 20px; } .try-out strong { font-size: 56px; letter-spacing: -.04em; }
 .bento .card:has(.keys) > p:not(.phone-only), .bento .keys { display: none; } .end { padding: 72px 0; } .end h2 { font-size: var(--t1); line-height: 1.214; letter-spacing: -.02em; } .land footer { padding: 20px var(--side) max(24px, env(safe-area-inset-bottom)); flex-direction: column; border-width: .5px; }
 
 /* ---------- Narrowest phones ---------- */

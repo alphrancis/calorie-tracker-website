@@ -65,3 +65,7 @@ with typical values per 100 g.
 
 `src/data/ph-products` holds about 4,000 packaged products sold in the Philippines, from [Open Food Facts](https://world.openfoodfacts.org)
 under the Open Database License. It loads only on the screens that search foods. `node scripts/ph-products.mjs` rebuilds it from the latest export.
+
+Food photos: `src/data/food-photos/photos.json` names the file in `public/foods` for each built-in food, and `credits.json` says who took it.
+Packages show their front photo from Open Food Facts. `product-photos.json` fills in products without one. A `~` in front means the
+photo shows something similar, and the site says so. The eye button next to a food opens its photo. `src/lib/photos.js` reads all of these.

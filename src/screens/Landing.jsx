@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { MdArrowForward, MdBookmarkAdded, MdOutlineCloudDone, MdSearch } from 'react-icons/md';
 import { forGrams, num } from '../lib/calc.js';
 import { BUNDLED, searchLocal } from '../lib/foods.js';
 import { Chicken } from '../Scene.jsx';
-import { Drum, Link, Logo, Macros, ThemeToggle, Tilt, useTitle } from '../ui.jsx';
+import Credits from '../Credits.jsx';
+import { Drum, Eye, Link, Logo, Macros, ThemeToggle, Tilt, useTitle } from '../ui.jsx';
 
 export default function Landing() {
   useTitle();
   const root = useRef();
+  const [credits, setCredits] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && e.target.classList.add('seen')), { threshold: 0.12 });
     root.current.querySelectorAll('.rise').forEach((e) => io.observe(e));
@@ -64,7 +66,8 @@ export default function Landing() {
           <Link to="/signup" className="btn">Create account<MdArrowForward /></Link>
         </section>
       </main>
-      <footer><Logo /><small>Made by Al Phrancis Josh Layug</small><small>Packaged foods from Open Food Facts</small></footer>
+      <footer><Logo /><small>Made by Al Phrancis Josh Layug</small><small>Packaged foods from Open Food Facts</small><button className="plain" onClick={() => setCredits(true)}>Photo credits</button></footer>
+      {credits && <Credits onClose={() => setCredits(false)} />}
     </div>
   );
 }
@@ -117,7 +120,7 @@ function Try() {
         <p>This is the real food list. Type something you ate.</p>
         <label className="search"><MdSearch /><input aria-label="Try the food search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <div className="rows">
-          {list.map((f) => <button key={f.name} aria-pressed={f === food} onClick={() => setFood(f)}><span>{f.name}</span><b>{num(f.kcal)}</b></button>)}
+          {list.map((f) => <Fragment key={f.name}><button aria-pressed={f === food} onClick={() => setFood(f)}><span>{f.name}</span><b>{num(f.kcal)}</b></button><Eye food={f} /></Fragment>)}
           {!list.length && <p className="soft">Not in the built-in list. With an account you can also search Open Food Facts.</p>}
         </div>
       </div>

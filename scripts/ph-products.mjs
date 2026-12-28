@@ -5,6 +5,7 @@ import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { createGunzip } from 'node:zlib';
 import { aliases, plainName } from '../src/lib/names.js';
+import { packPhoto } from '../src/lib/pack.js';
 import { tablespoon } from '../src/lib/spoons.js';
 
 const EXPORT = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz';
@@ -76,7 +77,7 @@ function read(p) {
   const r = (v, most = 100) => Math.min(most, Math.round((v ?? 0) * k * 10) / 10);
   return {
     title, brand, scans: Number(p.unique_scans_n) || 0, changed: Number(p.last_modified_t) || 0,
-    row: [named, r(kcal, 900), r(protein), r(carbs), r(fat), r(n('fiber')), r(n('sugars')), size >= 1 && size <= 600 ? Math.round((size / k) * 10) / 10 : 0, liquid ? 1 : 0, p.code],
+    row: [named, r(kcal, 900), r(protein), r(carbs), r(fat), r(n('fiber')), r(n('sugars')), size >= 1 && size <= 600 ? Math.round((size / k) * 10) / 10 : 0, liquid ? 1 : 0, p.code, packPhoto(p.image_small_url)?.split('/')[1] ?? ''],
   };
 }
 

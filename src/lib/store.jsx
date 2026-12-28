@@ -246,7 +246,11 @@ export function StoreProvider({ children }) {
     [days],
   );
   const streak = useMemo(() => computeStreak(new Set(Object.keys(totals)), today), [totals, today]);
-  const allFoods = useMemo(() => [...BUNDLED, ...myFoods], [myFoods]);
+  // A remembered online food has no room for a photo, but the entries logged from it have one.
+  const allFoods = useMemo(() => {
+    const photos = new Map(Object.values(days).flat().filter((e) => e.photo).map((e) => [e.foodName, e.photo]));
+    return [...BUNDLED, ...myFoods.map((f) => (f.source === 'openfoodfacts' && photos.has(f.name) ? { ...f, photo: photos.get(f.name) } : f))];
+  }, [myFoods, days]);
   const entries = days[selected] ?? [];
   const limit = profile?.sex ? dailyLimit(profile) : 2000;
   Object.assign(live.current, { limit, today, ready: Boolean(profile?.sex) });
@@ -296,7 +300,7 @@ export function StoreProvider({ children }) {
       },
       saveMeal(name, list) {
         if (list.length > 50) return showToast('A saved meal can hold up to 50 foods.');
-        const items = list.map(({ foodName, grams, unit, kcal, protein, carbs, fat }) => ({ foodName, grams, ...(unit && { unit }), kcal, protein, carbs, fat, photoId: null }));
+        const items = list.map(({ foodName, grams, unit, photo, kcal, protein, carbs, fat }) => ({ foodName, grams, ...(unit && { unit }), ...(photo && { photo }), kcal, protein, carbs, fat, photoId: null }));
         save(setDoc(at('meals', newId()), { name, items }));
         showToast(`Saved ${name}`);
       },
@@ -321,7 +325,8 @@ export function StoreProvider({ children }) {
       saveProfile: (p) => save(setDoc(at(), p, { merge: true })),
       rename: (name) => save(setDoc(at(), { name }, { merge: true })),
 
-      /** items: [{ food, grams, unit? }], where unit (g, ml, oz, tsp or tbsp) is how it was measured. Everything is saved together or not at all. */
+      /** items: [{ food, grams, unit? }], where unit (g, ml, oz, tsp or tbsp) is how it was measured. Everything is saved together or not at all.
+       * photo is the pack photo in the short form of pack.js, photoId a picture the person took. */
       logFoods(items, meal, date, thumb) {
         const batch = writeBatch(db);
         const photoId = thumb ? newId() : null;
@@ -329,7 +334,7 @@ export function StoreProvider({ children }) {
         const now = Date.now();
         const added = {};
         items.forEach(({ food, grams, unit }, i) => {
-          added[newId()] = { meal, foodName: food.name, grams, ...forGrams(food, grams), ...(unit && { unit }), photoId, at: now + i };
+          added[newId()] = { meal, foodName: food.name, grams, ...forGrams(food, grams), ...(unit && { unit }), ...(food.photo && { photo: food.photo }), photoId, at: now + i };
         });
         write(date, added, batch);
       },
@@ -354,7 +359,8 @@ export function StoreProvider({ children }) {
           },
         });
       },
-      addFood: (food) => save(setDoc(at('foods', newId()), food)),
+      /** Without the photo: the rules have no field for it. */
+      addFood: ({ photo, ...food }) => save(setDoc(at('foods', newId()), food)),
       deleteFood: (id) => save(deleteDoc(at('foods', id))),
       getPhoto,
       /** Every day ever logged, for the export. Fails when offline. */
