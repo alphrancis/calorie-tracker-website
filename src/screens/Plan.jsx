@@ -3,7 +3,7 @@ import { ACTIVITIES, GOALS, bmiInfo, macroTargets, maintenance, num } from '../l
 import { back, go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
 import { phone } from '../lib/theme.js';
-import { Chicken } from '../Scene.jsx';
+import { Mascot } from '../Scene.jsx';
 import { Field, Logo, Segmented, ThemeToggle, useTitle } from '../ui.jsx';
 
 const RANGE = { age: [13, 100], heightCm: [120, 230], weightKg: [30, 250] };
@@ -70,7 +70,7 @@ export default function Plan({ first = false }) {
             <button className="btn big">{first ? 'Start tracking' : 'Save plan'}</button>
         </form>
         <aside className="card" aria-live="polite">
-          <Chicken value={answered / 7} />
+          <Mascot sex={d.sex} value={answered / 7} />
           {m ? (
             <>
               <p className="total"><strong>{num(m.kcal)}</strong> kcal a day</p>

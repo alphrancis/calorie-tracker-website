@@ -4,13 +4,13 @@ import { num, share } from './lib/calc.js';
 import { dayKey, fmt, fromKey } from './lib/dates.js';
 import { monthDays } from './lib/extras.js';
 import { useStore } from './lib/store.jsx';
-import { Drum } from './ui.jsx';
+import { Face, WHO } from './ui.jsx';
 
 export const FIRST = '2015-01-01'; // the earliest day that can be opened
 
-/** A month of days, each with a drumstick for how full it was. The title opens the months, then switches between months and years. */
+/** A month of days, each with a face for how full it was. The title opens the months, then switches between months and years. */
 export default function Calendar({ value, onPick, children }) {
-  const { totals, limit, today, loadFrom } = useStore();
+  const { profile, totals, limit, today, loadFrom } = useStore();
   const [shown, setShown] = useState(value.slice(0, 7));
   const [choosing, setChoosing] = useState(null); // 'months' or 'years' while one of them is listed
   const start = useRef(null);
@@ -54,7 +54,7 @@ export default function Calendar({ value, onPick, children }) {
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <small key={i} aria-hidden="true">{d}</small>)}
           {list.map((d, i) => d ? (
             <button key={d} type="button" className={`${d === today ? 'today' : ''} ${totals[d] ? '' : 'empty'}`} disabled={d > today || d < FIRST} aria-current={d === value ? 'date' : undefined} onClick={() => onPick(d)}
-              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Drum value={share(totals[d] ?? 0, limit)} /><small>{fromKey(d).getDate()}</small></button>
+              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Face who={WHO[profile.sex]} value={share(totals[d] ?? 0, limit)} /><small>{fromKey(d).getDate()}</small></button>
           ) : <span key={i} />)}
         </div>
       )}

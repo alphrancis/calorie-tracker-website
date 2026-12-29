@@ -97,7 +97,7 @@ function Month({ onOpen }) {
   return (
     <section className="card month">
       <Calendar value={today} onPick={onOpen}>
-        {(cooked) => <p className="soft">{cooked} chicken{cooked === 1 ? '' : 's'} cooked this month, one for each day you met your calories.</p>}
+        {(met) => <p className="soft">You met your calories on {met} day{met === 1 ? '' : 's'} this month.</p>}
       </Calendar>
     </section>
   );

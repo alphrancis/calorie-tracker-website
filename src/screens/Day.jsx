@@ -6,8 +6,8 @@ import { GLASS, WATER_GOAL, fastStatus, fitsIn, recentFoods, resize } from '../l
 import { BUNDLED } from '../lib/foods.js';
 import { amount, measure } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
-import { Chicken, Left } from '../Scene.jsx';
-import { Drum, Eye, Field, FoodTitle, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
+import { Left, Mascot } from '../Scene.jsx';
+import { Eye, Face, Field, FoodTitle, Grams, Link, Macros, MealPicker, Segmented, Sheet, WHO, useTitle } from '../ui.jsx';
 import Calendar, { FIRST } from '../Calendar.jsx';
 import { Portion } from './Foods.jsx';
 
@@ -57,10 +57,10 @@ export default function Day() {
       </header>
       <div className="grid" data-tab={tab}>
         <section className={`card sum ${over ? 'over' : ''}`}>
-          <Chicken key={selected} value={full} />
+          <Mascot key={selected} sex={profile.sex} value={full} />
           <div className="info">
             <Left eaten={eaten.kcal} limit={targets.kcal} />
-            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{met && !over && ' Calories met, chicken cooked.'}</p>
+            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{met && !over && ' Calories met.'}</p>
             {over && <Link to="/history" className="flag"><MdLocalFireDepartment />Over your limit, saved to your records</Link>}
           </div>
           <Macros now={eaten} goal={targets} />
@@ -80,7 +80,7 @@ export default function Day() {
 }
 
 function Week() {
-  const { selected, today, totals, limit, streak, selectDay } = useStore();
+  const { profile, selected, today, totals, limit, streak, selectDay } = useStore();
   return (
     <section className="card weekcard">
       <header><h2>Week</h2><span className={`streak ${streak ? 'on' : ''}`}><MdLocalFireDepartment />{streak ? `${streak} day streak` : 'No streak yet'}</span></header>
@@ -90,7 +90,7 @@ function Week() {
           return (
             <button key={k} disabled={k > today} aria-pressed={k === selected} onClick={() => selectDay(k)}
               aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${share(v, limit) > 1 ? ', over the limit' : ''}`}>
-              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Drum value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
+              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Face who={WHO[profile.sex]} value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
             </button>
           );
         })}

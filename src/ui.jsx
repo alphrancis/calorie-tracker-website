@@ -3,9 +3,10 @@ import { createPortal } from 'react-dom';
 import { MdAddCircleOutline, MdClose, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch, MdVisibility } from 'react-icons/md';
 import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
+export { default as Face, WHO } from './Face.jsx';
 import { foodPhoto } from './lib/photos.js';
-import { UNITS } from './lib/spoons.js';
 import { checkedPhoto } from './lib/products.js';
+import { UNITS } from './lib/spoons.js';
 import { toggleTheme, useTheme } from './lib/theme.js';
 import { go, useRoute } from './lib/router.js';
 
@@ -13,28 +14,21 @@ export const Link = ({ to, ...p }) => (
   <a href={`#${to}`} onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go(to); } }} {...p} />
 );
 
-/** Flat drumstick: the border fills with value, and the whole shape turns orange at 1. */
-export const Drum = ({ value = 0, className = '' }) => (
-  <svg className={`drum ${value >= 1 ? 'met' : ''} ${className}`} viewBox="0 0 100 100" aria-hidden="true">
-    <path d={DRUM_PATH} />
-    {value > 0 && value < 1 && <path className="fill" d={DRUM_PATH} pathLength="1" strokeDasharray={`${value} 2`} />}
-  </svg>
-);
-
-export const Logo = () => <span className="logo"><Drum value={1} />Calorie Tracker</span>;
+/** The drumstick from the mascots' shirts. */
+export const Logo = () => <span className="logo"><svg className="drum" viewBox="0 0 100 100" aria-hidden="true"><path d={DRUM_PATH} /></svg>Calorie Tracker</span>;
 
 const Google = ({ name }) => <a href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">More photos on Google</a>;
-  useEffect(() => {
-    let gone = false;
-    if (food.photo) checkedPhoto(food.photo).then((p) => { if (!gone) setPhoto(foodPhoto({ ...food, photo: p })); });
-    return () => { gone = true; };
-  }, []);
 
 /** The photo of a food, over the page or over another sheet. It is only fetched once this opens. */
 function Preview({ food, onClose }) {
   const name = food.name ?? food.foodName;
   const [photo, setPhoto] = useState(() => (food.photo ? undefined : foodPhoto(food))); // undefined while a better one is looked up
   const [state, setState] = useState('loading'); // loading | ready | failed
+  useEffect(() => {
+    let gone = false;
+    if (food.photo) checkedPhoto(food.photo).then((p) => { if (!gone) setPhoto(foodPhoto({ ...food, photo: p })); });
+    return () => { gone = true; };
+  }, []);
   return createPortal(
     <Sheet onClose={onClose} label={`Photo of ${name}`} className="preview">
       <div className="stack">

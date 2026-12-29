@@ -6,7 +6,7 @@ import { go, replace, useRoute } from '../lib/router.js';
 import { searchProducts, useProducts } from '../lib/products.js';
 import { measure, per100, startAmount } from '../lib/spoons.js';
 import { useStore } from '../lib/store.jsx';
-import { Chicken, Left } from '../Scene.jsx';
+import { Left, Mascot } from '../Scene.jsx';
 import { AddTabs, Eye, Field, FoodTitle, Grams, Macros, MealPicker, Sheet, useTitle } from '../ui.jsx';
 
 export default function Foods() {
@@ -107,7 +107,7 @@ export const Rows = ({ list, onPick }) => (
 );
 
 export function Portion({ food, meal: preset, grams: given, onClose }) {
-  const { logFoods, addFood, findFood, selected, entries, targets, showToast } = useStore();
+  const { profile, logFoods, addFood, findFood, selected, entries, targets, showToast } = useStore();
   const how = measure(food);
   const [start] = useState(() => (given ? { grams: given, unit: how.base } : startAmount(food)));
   const [text, setText] = useState(String(start.grams));
@@ -129,7 +129,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
   return (
     <Sheet onClose={onClose} label={food.name} className="portion">
       <aside>
-        <Chicken value={share(eaten.kcal, targets.kcal)} extra={share(eaten.kcal + m.kcal, targets.kcal) - share(eaten.kcal, targets.kcal)} />
+        <Mascot sex={profile.sex} value={share(eaten.kcal, targets.kcal)} extra={share(eaten.kcal + m.kcal, targets.kcal) - share(eaten.kcal, targets.kcal)} />
         <Left eaten={eaten.kcal} extra={m.kcal} limit={targets.kcal} after />
         <Macros now={eaten} soon={m} goal={targets} />
       </aside>

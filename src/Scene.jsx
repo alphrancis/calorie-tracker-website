@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { num } from './lib/calc.js';
 import { useTheme } from './lib/theme.js';
-import { Drum } from './ui.jsx';
+import { Face, WHO } from './ui.jsx';
 
 /** A 3D view that loads on demand. Shows `fallback` when the browser has no WebGL. */
 export function Scene({ kind, onHover, onPick, fallback = null, className = '', ...props }) {
@@ -43,8 +43,11 @@ export function useTween(target) {
   return v;
 }
 
-/** The 3D drumstick: its border fills through the day, then it turns into a roasted one. */
-export const Chicken = ({ value, extra = 0, live = false }) => <Scene kind="drumstick" className="chicken" value={value} extra={extra} live={live} fallback={<div className="chicken"><Drum value={value + extra} /></div>} />;
+/** The 3D mascot: a boy for men, a girl for women, both when we don't know yet. Fit within the day's calories, chubby above them. */
+export const Mascot = ({ sex, value, extra = 0, live = false }) => {
+  const one = (who) => <Scene key={who} kind={who} className="mascot" value={value} extra={extra} live={live} fallback={<div className="mascot"><Face who={who} value={value + extra} /></div>} />;
+  return sex ? one(WHO[sex]) : <div className="duo">{one('boy')}{one('girl')}</div>;
+};
 
 /** Calories left, counting smoothly. */
 export function Left({ eaten, limit, extra = 0, after }) {

@@ -3,9 +3,9 @@ import { MdArrowForward, MdBookmarkAdded, MdOutlineCloudDone, MdSearch } from 'r
 import { forGrams, num } from '../lib/calc.js';
 import { BUNDLED, searchLocal } from '../lib/foods.js';
 import { UNITS, amount, measure, per100 } from '../lib/spoons.js';
-import { Chicken } from '../Scene.jsx';
+import { Mascot } from '../Scene.jsx';
 import Credits from '../Credits.jsx';
-import { Drum, Eye, Link, Logo, Macros, ThemeToggle, Tilt, useTitle } from '../ui.jsx';
+import { Eye, Face, Link, Logo, Macros, ThemeToggle, Tilt, useTitle } from '../ui.jsx';
 
 export default function Landing() {
   useTitle();
@@ -40,8 +40,8 @@ export default function Landing() {
           </Tilt>
           <Tilt className="card rise">
             <h3>Month view</h3>
-            <p>Every day gets a drumstick. The ones where you met your calories are cooked.</p>
-            <div className="flock" aria-hidden="true">{[1, 0.7, 1, 0.4, 1, 1, 0.85, 1, 0.6, 1, 0.9, 1, 0.3, 0].map((v, i) => <Drum key={i} value={v} />)}</div>
+            <p>Every day gets a face. Its outline fills as you log food, and it laughs when you meet your calories.</p>
+            <div className="flock" aria-hidden="true">{[1, 0.7, 1, 0.4, 1, 1, 0.85, 1, 0.6, 1, 0.9, 1, 0.3, 0].map((v, i) => <Face key={i} who={i % 2 ? 'girl' : 'boy'} value={v} />)}</div>
           </Tilt>
           <Tilt className="card third rise">
             <h3>Saved meals</h3>
@@ -92,15 +92,15 @@ function Hero() {
   return (
     <section className="hero">
       <div>
-        <h1>Log your meals, cook the chicken</h1>
-        <p>The border fills as you log food. Meet your calories and the drumstick turns golden. Go over and it catches fire. Search {BUNDLED.length} built-in foods, including Filipino dishes, or photograph your plate.</p>
+        <h1>Log your meals, keep your buddy fit</h1>
+        <p>The ring fills as you log food. Your buddy works out while you are within your calories, and gets chubby when you go over. Search {BUNDLED.length} built-in foods, including Filipino dishes, or photograph your plate.</p>
         <div className="cta"><Link to="/signup" className="btn">Create account<MdArrowForward /></Link><a href="#features" className="btn ghost" onClick={(e) => { e.preventDefault(); document.getElementById('features').scrollIntoView({ behavior: 'smooth' }); }}>See features</a></div>
       </div>
       <div className="demo">
-        <Chicken value={kcal / DAY} live />
+        <Mascot value={kcal / DAY} live />
         <div className="card">
           <p><strong>{num(kcal)}</strong><span>of {num(DAY)} kcal</span><b>{kcal > DAY ? `${num(kcal - DAY)} over` : kcal === DAY ? 'Calories met' : `${num(DAY - kcal)} left`}</b></p>
-          <input type="range" aria-label="Calories eaten, drag to fill the drumstick" min="0" max={MOST} step="10" value={kcal} style={{ '--n': kcal / MOST }} onChange={(e) => { auto.current = false; setKcal(+e.target.value); }} />
+          <input type="range" aria-label="Calories eaten, drag to fill the ring" min="0" max={MOST} step="10" value={kcal} style={{ '--n': kcal / MOST }} onChange={(e) => { auto.current = false; setKcal(+e.target.value); }} />
         </div>
       </div>
     </section>
@@ -141,7 +141,7 @@ function Shot() {
     <div className="shot" aria-label="Example of the overview page" role="img">
       <h3>Today<small>Example day</small></h3>
       <div className="shot-grid">
-        <div className="card"><Drum value={0.63} /><p className="left"><strong>843</strong><span>kcal left</span></p></div>
+        <div className="card"><Face who="girl" value={0.63} /><p className="left"><strong>843</strong><span>kcal left</span></p></div>
         <div className="card"><Macros now={{ protein: 98, carbs: 156, fat: 42 }} goal={{ protein: 144, carbs: 280, fat: 63 }} /></div>
         <div className="card list"><h4>Lunch</h4><p>Chicken adobo<b>304</b></p><p>White rice<b>234</b></p><h4>Dinner</h4><p>Pinakbet<b>152</b></p></div>
       </div>

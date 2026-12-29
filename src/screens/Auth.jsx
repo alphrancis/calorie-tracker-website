@@ -5,7 +5,7 @@ import { MdFlag, MdMailOutline, MdMonitorWeight, MdPhotoCamera, MdRestaurant, Md
 import { auth } from '../lib/firebase.js';
 import { BUNDLED } from '../lib/foods.js';
 import { MIN, strength } from '../lib/password.js';
-import { Chicken } from '../Scene.jsx';
+import { Mascot } from '../Scene.jsx';
 import { Field, Link, Logo, ThemeToggle, useTitle } from '../ui.jsx';
 
 const MESSAGES = {
@@ -94,7 +94,7 @@ export default function Auth({ start }) {
     <main className="auth">
       <header className="land-top"><Link to="/"><Logo /></Link><ThemeToggle /></header>
       <aside className="auth-side">
-        <Chicken value={1} />
+        <Mascot value={1} />
         <h2>{SIDE[mode].title}</h2>
         <ul>{SIDE[mode].points.map(([Icon, text]) => <li key={text}><Icon />{text}</li>)}</ul>
       </aside>
