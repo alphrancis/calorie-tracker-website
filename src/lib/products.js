@@ -23,6 +23,15 @@ export function useProducts() {
 }
 
 const digits = (code) => code.replace(/^0+/, '');
+let fixed;
+/** The checked photo for a pack photo that came from a logged entry or an online search. The same photo when there is no other. */
+export async function checkedPhoto(photo) {
+  const code = /^~?(\d+)\//.exec(photo)?.[1];
+  if (!code) return photo;
+  fixed ??= Promise.resolve(Object.values(photos)[0]?.()).then((all) => new Map(Object.entries(all ?? {}).map(([c, p]) => [digits(c), p.replace('off:', '')]))).catch(() => { fixed = null; });
+  const better = (await fixed)?.get(digits(code)) ?? photo;
+  return photo[0] === '~' && better[0] !== '~' ? `~${better}` : better; // borrowed from another product, so it still says so
+}
 /** Finds products by barcode, or by words in any order: "lucky me canton". Leaves out names already in `listed`. */
 export function searchProducts(list, q, listed = [], limit = 30) {
   const words = plainName(q).split(' ').filter(Boolean);

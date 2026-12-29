@@ -6,7 +6,7 @@ import { addDays, computeStreak, weekOf } from '../../src/lib/dates.js';
 import { BUNDLED, findByName, isBarcode, parseProducts, searchLocal } from '../../src/lib/foods.js';
 import { amount, measure, per100, startAmount, tablespoon } from '../../src/lib/spoons.js';
 import rows from '../../src/data/ph-products/products.json';
-import { searchProducts, unpack } from '../../src/lib/products.js';
+import { checkedPhoto, searchProducts, unpack } from '../../src/lib/products.js';
 import { strength } from '../../src/lib/password.js';
 import { existsSync } from 'node:fs';
 import { packPhoto, packUrl } from '../../src/lib/pack.js';
@@ -273,6 +273,13 @@ test('products and online results carry their pack photo', () => {
   const online = (url) => parseProducts([{ product_name: 'X', nutriments: { 'energy-kcal_100g': 1 }, image_front_small_url: url }])[0];
   expect(online(`${OFF}/893/619/013/3155/front_en.12.200.jpg`).photo).toBe('8936190133155/en.12');
   expect(online('https://evil.example/x.jpg')).not.toHaveProperty('photo');
+});
+
+test('logged and online pack photos are swapped for the checked ones', async () => {
+  const photos = data['product-photos.json'], [code] = Object.entries(photos).find(([, p]) => p.startsWith('p-'));
+  expect(await checkedPhoto(`${code}/en.1`)).toBe(photos[code]);
+  expect(await checkedPhoto(`~${code.padStart(14, '0')}/en.1`)).toBe(`~${photos[code]}`); // still not this package
+  for (const p of ['99999999/en.1', 'chicken-adobo', '~chicken-adobo']) expect(await checkedPhoto(p)).toBe(p);
 });
 
 const data = Object.fromEntries(Object.entries(import.meta.glob('../../src/data/food-photos/*.json', { eager: true, import: 'default' })).map(([k, v]) => [k.split('/').pop(), v]));

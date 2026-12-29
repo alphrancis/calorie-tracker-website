@@ -5,6 +5,7 @@ import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
 import { foodPhoto } from './lib/photos.js';
 import { UNITS } from './lib/spoons.js';
+import { checkedPhoto } from './lib/products.js';
 import { toggleTheme, useTheme } from './lib/theme.js';
 import { go, useRoute } from './lib/router.js';
 
@@ -23,20 +24,26 @@ export const Drum = ({ value = 0, className = '' }) => (
 export const Logo = () => <span className="logo"><Drum value={1} />Calorie Tracker</span>;
 
 const Google = ({ name }) => <a href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">More photos on Google</a>;
+  useEffect(() => {
+    let gone = false;
+    if (food.photo) checkedPhoto(food.photo).then((p) => { if (!gone) setPhoto(foodPhoto({ ...food, photo: p })); });
+    return () => { gone = true; };
+  }, []);
 
 /** The photo of a food, over the page or over another sheet. It is only fetched once this opens. */
 function Preview({ food, onClose }) {
-  const name = food.name ?? food.foodName, photo = foodPhoto(food);
+  const name = food.name ?? food.foodName;
+  const [photo, setPhoto] = useState(() => (food.photo ? undefined : foodPhoto(food))); // undefined while a better one is looked up
   const [state, setState] = useState('loading'); // loading | ready | failed
   return createPortal(
     <Sheet onClose={onClose} label={`Photo of ${name}`} className="preview">
       <div className="stack">
-        {photo && state !== 'failed' && <figure className={state}><img src={photo.src} alt={photo.note || `Photo of ${name}`} onLoad={() => setState('ready')} onError={() => setState('failed')} />{state === 'loading' && <i className="spin" role="status" aria-label="Loading the photo" />}</figure>}
+        {photo !== null && state !== 'failed' && <figure className={state}>{photo && <img src={photo.src} alt={photo.note || `Photo of ${name}`} onLoad={() => setState('ready')} onError={() => setState('failed')} />}{state === 'loading' && <i className="spin" role="status" aria-label="Loading the photo" />}</figure>}
         {photo && state === 'failed' && <p role="status">The photo could not be loaded. Check your connection.</p>}
         <div>
           <h2>{name}</h2>
           {photo?.note && state !== 'failed' && <p className="soft">{photo.note}</p>}
-          {!photo && <p className="soft">No photo yet</p>}
+          {photo === null && <p className="soft">No photo yet</p>}
         </div>
         <Google name={name} />
         <button type="button" className="btn ghost cancel" onClick={onClose}>Close</button>
