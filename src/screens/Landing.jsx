@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { MdArrowForward, MdBookmarkAdded, MdOutlineCloudDone, MdSearch } from 'react-icons/md';
 import { forGrams, num } from '../lib/calc.js';
 import { BUNDLED, searchLocal } from '../lib/foods.js';
+import { UNITS, amount, measure, per100 } from '../lib/spoons.js';
 import { Chicken } from '../Scene.jsx';
 import Credits from '../Credits.jsx';
 import { Drum, Eye, Link, Logo, Macros, ThemeToggle, Tilt, useTitle } from '../ui.jsx';
@@ -111,7 +112,7 @@ function Try() {
   const [q, setQ] = useState('adobo');
   const [food, setFood] = useState(() => searchLocal(BUNDLED, 'chicken adobo')[0]);
   const [grams, setGrams] = useState(150);
-  const m = forGrams(food, grams);
+  const m = forGrams(food, grams), how = measure(food);
   const list = searchLocal(BUNDLED, q).slice(0, 4);
   return (
     <div className="try">
@@ -120,15 +121,15 @@ function Try() {
         <p>This is the real food list. Type something you ate.</p>
         <label className="search"><MdSearch /><input aria-label="Try the food search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
         <div className="rows">
-          {list.map((f) => <Fragment key={f.name}><button aria-pressed={f === food} onClick={() => setFood(f)}><span>{f.name}</span><b>{num(f.kcal)}</b></button><Eye food={f} /></Fragment>)}
+          {list.map((f) => <Fragment key={f.name}><button aria-pressed={f === food} onClick={() => setFood(f)}><span>{f.name}</span><b>{num(per100(f).kcal)}</b></button><Eye food={f} /></Fragment>)}
           {!list.length && <p className="soft">Not in the built-in list. With an account you can also search Open Food Facts.</p>}
         </div>
       </div>
       <div className="try-out">
         <b>{food.name}</b>
         <strong>{num(m.kcal)}<em> kcal</em></strong>
-        <input type="range" aria-label="Portion in grams" min="10" max="500" step="10" value={grams} style={{ '--n': (grams - 10) / 490 }} onChange={(e) => setGrams(+e.target.value)} />
-        <p><b>{grams} g</b><span>Protein {num(m.protein)} g</span><span>Carbs {num(m.carbs)} g</span><span>Fat {num(m.fat)} g</span></p>
+        <input type="range" aria-label={`Portion in ${UNITS[how.base]}`} aria-valuetext={amount({ foodName: food.name, grams, kcal: m.kcal })} min="10" max="500" step="10" value={grams} style={{ '--n': (grams - 10) / 490 }} onChange={(e) => setGrams(+e.target.value)} />
+        <p><b>{amount({ foodName: food.name, grams, kcal: m.kcal })}</b><span>Protein {num(m.protein)} g</span><span>Carbs {num(m.carbs)} g</span><span>Fat {num(m.fat)} g</span></p>
       </div>
     </div>
   );
