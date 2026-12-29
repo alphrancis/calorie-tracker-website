@@ -171,6 +171,18 @@ test('spoons are offered only for foods measured that way', () => {
   for (const [name, kcal] of [['Coca-Cola Zero Sugar', 0], ['Milk tea brown sugar', 80], ['Tuna mayo', 220], ['Tuna vegetable oil', 200], ['Biscuits & gravy', 100], ['Popcorn butter', 500], ['Popcorn salt', 480], ['Grass jelly', 40], ['Overnight oats', 120], ['Coffee w/ creamer', 40]])
     expect(spoon(name, kcal), name).toBeNull();
 });
+test('powders offer spoons, but not the foods and drinks made from them', () => {
+  const spoon = (name, kcal, more) => tablespoon({ name, kcal, ...more });
+  // Many online records of a coffee jar have no calories, or those of a cup.
+  for (const kcal of [undefined, 4, 380]) expect(spoon('Nescafé Gold', kcal)).toBe(3);
+  for (const [name, kcal, grams] of [['Milo Twin (Nestlé)', 391, 7], ['Bear Brand Fortified Powdered Milk Drink (Nestlé)', 463, 7.5], ['3 In 1 Coffee Mix (UCC)', 450, 9], ['Honey Lemon (Tang)', 400, 12], ['Whey Blend Vanilla Icecream (Elite Labs USA)', 390, 6.5], ['Collagen Peptides (Pure Form)', 380, 5], ['Original Powdered Peanut Butter (PB2)', 461, 6.5], ['Beef Soup Stock (Dasida)', 250, 8], ['Magic Sarap', 0, 12], ['Garlic powder', 331, 9.5]])
+    expect(spoon(name, kcal), name).toBe(grams);
+  for (const [name, kcal] of [['Nescafe Gold Latte', 60], ['Milo Cereal (Nestlé)', 376], ['Milo', 60], ['Ice Cream (Brazilian Coffee)', 249], ['Matcha latte', 60], ['Protein bar', 380], ['Protein pancake', 330], ['Whey Protein Oats (Quaker)', 391], ['Malted Cocoa Waffle (Ovaltine)', 468], ['Trail Mix', 540], ['Black pepper beef', 200], ['64% Dark Chocolate Coins 100% Cacao Butter (Auro)', 560]])
+    expect(spoon(name, kcal), name).toBeNull();
+  expect(spoon('Nescafe Classic', 1, { unit: 'ml' })).toBeNull();
+  expect(startAmount({ name: 'Nescafe Gold', kcal: 380, source: 'openfoodfacts' })).toEqual({ grams: 3, unit: 'tbsp' });
+  expect(startAmount({ name: '3 In 1 Coffee Mix (UCC)', kcal: 450, serving: 20, source: 'packaged' })).toEqual({ grams: 20, unit: 'g' });
+});
 test('only spoon foods start at a spoon', () => {
   const start = (name) => startAmount(findByName(BUNDLED, name));
   expect(start('Coffee creamer, powder')).toEqual({ grams: 6, unit: 'tbsp' });
