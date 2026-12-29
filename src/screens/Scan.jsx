@@ -17,7 +17,7 @@ import { AddTabs, Eye, Field, Link, MealPicker, Segmented, Sheet, Tilt, useTitle
 let draft = null;
 
 /** Drinks count 1 g as 1 ml, so the same number can be shown as ml. Everything else on the plate stays in grams. */
-const scanUnit = (i) => (measure({ name: i.name, kcal: i.kcal ?? undefined }).per.ml === 1 ? 'ml' : 'g');
+const scanUnit = (i) => (measure({ name: i.name, kcal: i.kcal ?? undefined, liquid: i.liquid }).per.ml === 1 ? 'ml' : 'g');
 
 /** Photo → weight and hint (optional) → AI scan → check each food and its grams → log. */
 export default function Scan() {
@@ -114,7 +114,7 @@ export default function Scan() {
     const thumb = await thumbnail(image).catch(() => null);
     const list = items
       .filter((i) => i.grams > 0)
-      .map((i) => ({ food: pick(i), grams: i.grams }));
+      .map((i) => ({ food: pick(i), grams: i.grams, unit: scanUnit(i) === 'ml' ? 'ml' : null }));
     // Remember online foods so they show up in the normal search next time.
     const online = new Map(items.filter((i) => i.online && i.grams > 0).map((i) => [i.online.name.toLowerCase(), i.online]));
     for (const food of online.values()) if (!findFood(food.name)) addFood(food);
@@ -212,7 +212,7 @@ export default function Scan() {
   );
 }
 
-const pick = ({ name, kcal, protein, carbs, fat, photo = null }) => ({ name, kcal, protein, carbs, fat, photo });
+const pick = ({ name, kcal, protein, carbs, fat, photo = null, liquid = false }) => ({ name, kcal, protein, carbs, fat, photo, liquid });
 const same = (a, b) => a.name.toLowerCase() === b.name.toLowerCase();
 
 /** Search for the right food when the AI named the wrong one. */
