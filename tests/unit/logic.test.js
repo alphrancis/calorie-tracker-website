@@ -294,6 +294,16 @@ test('logged and online pack photos are swapped for the checked ones', async () 
   for (const p of ['99999999/en.1', 'chicken-adobo', '~chicken-adobo']) expect(await checkedPhoto(p)).toBe(p);
 });
 
+test('coffee powders and the other products added by hand', () => {
+  const list = unpack(rows), get = (n) => list.find((p) => p.name === n);
+  for (const n of ['Nescafé Gold', 'Nescafé Classic']) {
+    expect(get(n).kcal).toBe(353);
+    expect(tablespoon(get(n))).toBe(3); // 1 tsp is 1 g, about 4 kcal
+  }
+  expect(Math.round(get('San Miguel Pale Pilsen').kcal * 3.3)).toBe(140);
+  for (const n of ['White Rabbit Creamy Candy', 'Beng-Beng', 'Curly Tops (Ricoa)']) expect(get(n)).toBeTruthy();
+});
+
 const data = Object.fromEntries(Object.entries(import.meta.glob('../../src/data/food-photos/*.json', { eager: true, import: 'default' })).map(([k, v]) => [k.split('/').pop(), v]));
 /** Every value is well formed, and every file it names exists and has a credit. */
 const faults = (values) => values.filter((v) => {

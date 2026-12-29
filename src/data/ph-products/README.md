@@ -4,9 +4,13 @@
 under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This changed copy is
 available under the same license. Everything else in this repository is separate from it.
 
+Some products were added by hand: ones with a Philippine barcode (starting with 480) but no country in the export, and
+imported brands that Philippine stores sell. Values of three come from elsewhere: Nescafé Gold and Nescafé Classic use
+USDA's regular instant coffee powder (FDC 171893), and San Miguel Pale Pilsen uses FatSecret (140 kcal and 9 g carbs per 330 ml).
+
 What was changed: only products sold in the Philippines with complete nutrition facts are kept, names are tidied,
 duplicates and entries with impossible numbers are left out, and values are rounded to one decimal.
-`node scripts/ph-products.mjs` makes a new copy from the latest export.
+`node scripts/ph-products.mjs` makes a new copy from the latest export and keeps the ones added by hand.
 
 Each row: name, then kcal, protein, carbs, fat, fiber and sugar per 100 g, one serving in g, 1 for liquids, barcode, front photo.
 

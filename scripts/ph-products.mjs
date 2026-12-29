@@ -105,7 +105,11 @@ for (const [key, x] of best) {
   const twin = best.get(tight(x.title));
   if (twin && twin !== x && Math.abs(twin.row[1] - x.row[1]) <= 0.1 * x.row[1]) { best.delete(key); skip('duplicate'); }
 }
-const rows = [...best.values()].map((x) => x.row).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-if (rows.length < 1000) throw new Error(`Only ${rows.length} products found, so the old file is kept.`);
+// Products in the list that this did not find were picked by hand (Philippine barcodes without a country, imported brands,
+// and a few with values from another source, see the README), so they stay.
+const fresh = [...best.values()].map((x) => x.row), codes = new Set(fresh.map((r) => r[9])), names = new Set(fresh.map((r) => tight(r[0])));
+const kept = json('data/ph-products/products.json').filter((r) => !codes.has(r[9]) && !names.has(tight(r[0])));
+const rows = [...fresh, ...kept].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+if (fresh.length < 1000) throw new Error(`Only ${fresh.length} products found, so the old file is kept.`);
 writeFileSync(at('data/ph-products/products.json'), `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
 console.log(`${rows.length} products saved. Left out:`, left);
