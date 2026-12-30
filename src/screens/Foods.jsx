@@ -135,6 +135,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
       </aside>
       <form className="stack" onSubmit={log}>
         <FoodTitle food={food} />
+        {food.estimate && <p className="soft">{food.estimate === 'menu' ? 'Estimated from similar foods, not official restaurant nutrition.' : 'Estimated from a typical recipe.'} Starts at {food.serving} g. Adjust to the edible portion, excluding bones.</p>}
         <Grams text={text} setText={setText} kcal={m.kcal} how={how} unit={unit} setUnit={setUnit} />
         <p className="soft">Protein {m.protein.toFixed(1)} g, carbs {m.carbs.toFixed(1)} g, fat {m.fat.toFixed(1)} g</p>
         <MealPicker value={meal} onChange={setMeal} />

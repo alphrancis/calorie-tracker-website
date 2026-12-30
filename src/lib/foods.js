@@ -1,8 +1,11 @@
+import { philippineDishes } from './philippines.js';
+import { plainName } from './names.js';
 import bundled from './foods.json'; // the mobile app's list, with fishball and pork BBQ corrected
 import { packPhoto } from './pack.js';
 import meals from './meals.json'; // extra meals, typical values per 100 g
 
-export const BUNDLED = [...bundled, ...meals].map((f) => ({ ...f, source: 'bundled' }));
+const base = [...bundled, ...meals];
+export const BUNDLED = [...base, ...philippineDishes(base)].map((f) => ({ ...f, source: 'bundled' }));
 const byName = (a, b) => a.name.localeCompare(b.name);
 
 /** Lower is closer: the plain food before dishes that contain it, whole words before parts of words. */
@@ -17,7 +20,9 @@ function rank(name, s) {
 const plain = (t) => t.toLowerCase().replaceAll('letchon', 'lechon');
 export function searchLocal(all, q, limit = 30) {
   const s = plain(q.trim());
-  const found = all.filter((f) => plain(f.name).includes(s));
+  const words = plainName(s).split(' ').filter(Boolean);
+  const found = all.filter((f) => plain(f.name).includes(s) ||
+    (f.estimate && words.length && words.every(word => plainName(f.name).includes(word))));
   if (!s) return found.sort(byName).slice(0, limit);
   return found.map((f) => [f, rank(plain(f.name), s)]).sort(([a, x], [b, y]) => x - y || byName(a, b)).slice(0, limit).map(([f]) => f);
 }
