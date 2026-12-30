@@ -23,7 +23,37 @@ const regional = {
   'Ginataang mais': [60,'Corn, boiled',60,'Glutinous rice, cooked',65,'Coconut milk',15,'Sugar, white'],
 };
 
-const menu = {};
+const rice = [150,'White rice, cooked'];
+const chicken = [110,'Fried chicken'];
+const menu = {
+  'Jollibee Chickenjoy (1 pc, meat and skin only)': chicken,
+  'Jollibee Chickenjoy with rice and gravy': [...chicken,...rice,25,'Gravy'],
+  'Jollibee Chickenjoy with Jolly Spaghetti': [...chicken,190,'Spaghetti, Filipino sweet style'],
+  'Jollibee Jolly Spaghetti': [190,'Spaghetti, Filipino sweet style'],
+  'Jollibee Burger Steak (1 pc) with rice': [110,'Burger steak with gravy',...rice],
+  'Jollibee Yumburger': [95,'Hamburger (with bun)',8,'Mayonnaise'],
+  'Jollibee Cheesy Yumburger': [110,'Cheeseburger (with bun)',8,'Mayonnaise'],
+  'Jollibee Palabok Fiesta': [200,'Pancit palabok'],
+  'Mang Inasal Chicken Inasal Paa with rice': [135,'Chicken inasal, leg quarter (paa)',...rice],
+  'Mang Inasal Chicken Inasal Pecho with rice': [155,'Chicken inasal, breast (pecho)',...rice],
+  'Mang Inasal Pork BBQ (2 sticks) with rice': [110,'Pork BBQ skewer',...rice],
+  'Mang Inasal Pork Sisig with rice': [110,'Sisig',...rice],
+  'Mang Inasal Palabok': [185,'Pancit palabok'],
+  'Mang Inasal Extra Creamy Halo-Halo': [280,'Halo-halo special'],
+  'Chowking Pork Chao Fan': [180,'Egg fried rice',35,'Ground pork, cooked',15,'Adobong kangkong'],
+  'Chowking Siomai Chao Fan (pork, steamed)': [180,'Egg fried rice',35,'Ground pork, cooked',15,'Adobong kangkong',80,'Siomai, pork'],
+  'Chowking Fried Siomai Chao Fan': [180,'Egg fried rice',35,'Ground pork, cooked',15,'Adobong kangkong',80,'Siomai, fried'],
+  'Chowking Chinese-Style Fried Chicken with rice': [...chicken,...rice,20,'Gravy'],
+  'Chowking Asado Siopao': [100,'Siopao asado'],
+  'Chowking Pancit Canton': [200,'Pancit canton'],
+  'Chowking SuperSangkap Halo-Halo': [300,'Halo-halo special'],
+  'McDonald’s Chicken McDo with rice': [...chicken,...rice,25,'Gravy'],
+  'McDonald’s McSpaghetti': [180,'Spaghetti, Filipino sweet style'],
+  'McDonald’s Cheeseburger with fries': [115,'Cheeseburger (with bun)',80,'French fries'],
+  'McDonald’s Chicken McNuggets (6 pcs, no sauce)': [100,'Chicken nuggets'],
+  'KFC Philippines Original Recipe Chicken with rice': [...chicken,...rice,30,'Gravy'],
+  'KFC Philippines Zinger sandwich': [175,'Chicken burger with mayo'],
+};
 
 const nutrients = ['kcal', 'protein', 'carbs', 'fat', 'fiber', 'sugar'];
 
