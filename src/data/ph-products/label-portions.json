@@ -1,0 +1,122 @@
+[
+  {
+    "name": "SkyFlakes Original Crackers (M.Y. San)",
+    "serving": 25,
+    "kcal": 120,
+    "protein": 2,
+    "carbs": 16,
+    "fat": 5,
+    "fiber": 2,
+    "sugar": 0,
+    "url": "https://www.nutritionvalue.org/Sky_flakes%2C_crackers_by_monde_m.y._san_corporation_by_Monde_M.Y._San_Corporation_2012648_nutritional_value.html",
+    "photo": "~crackers-saltine"
+  },
+  {
+    "name": "Yellow Bean Hopia (Goldilocks)",
+    "serving": 45,
+    "kcal": 190,
+    "protein": 3,
+    "carbs": 23,
+    "fat": 10,
+    "fiber": 2,
+    "sugar": 9,
+    "url": "https://www.nutritionvalue.org/Yellow_bean_hopia_by_GOLDILOCKS_534907_nutritional_value.html",
+    "photo": "~hopia"
+  },
+  {
+    "name": "Ube Pinipig Polvoron (Tropics)",
+    "serving": 28,
+    "kcal": 80,
+    "protein": 1,
+    "carbs": 12,
+    "fat": 2.5,
+    "fiber": 0,
+    "sugar": 6,
+    "url": "https://www.nutritionvalue.org/Tropics%2C_polvoron_toasted_wheat_cakes%2C_ube_pinipig%2C_ube_pinip_by_pamana_food_industries_inc._1911830_nutritional_value.html",
+    "photo": "~polvoron"
+  },
+  {
+    "name": "Garlic Cracker Nuts (Nagaraya)",
+    "serving": 30,
+    "kcal": 150,
+    "protein": 5,
+    "carbs": 17,
+    "fat": 7,
+    "fiber": 2,
+    "sugar": 3,
+    "url": "https://www.nutritionvalue.org/Nagaraya%2C_cracker_nuts%2C_garlic%2C_garlic_by_food_industries%2C_inc._by_Food_Industries%2C_Inc._2439687_nutritional_value.html",
+    "photo": "~peanuts"
+  },
+  {
+    "name": "Dried Mixed Mangoes (Profood)",
+    "serving": 42,
+    "kcal": 155,
+    "protein": 0,
+    "carbs": 38,
+    "fat": 0,
+    "fiber": 1,
+    "sugar": 20,
+    "url": "https://www.nutritionvalue.org/Dried_mixed_mangoes_by_Profood_International_Corp._2177516_nutritional_value.html",
+    "photo": "~dried-mango"
+  },
+  {
+    "name": "Dried Mango Pineapple Balls (Profood)",
+    "serving": 42,
+    "kcal": 160,
+    "protein": 1,
+    "carbs": 39,
+    "fat": 0,
+    "fiber": 1,
+    "sugar": 32,
+    "url": "https://www.nutritionvalue.org/Dried_mango_pineapple_balls_by_Profood_International_Corp._1637457_nutritional_value.html",
+    "photo": "~dried-mango"
+  },
+  {
+    "name": "Cornic Fried Corn (Tropics)",
+    "serving": 35,
+    "kcal": 170,
+    "protein": 3,
+    "carbs": 22,
+    "fat": 8,
+    "fiber": 0,
+    "sugar": 0,
+    "url": "https://www.nutritionvalue.org/Tropics%2C_cornic_fried_corn_by_Pamana_Food_Industries_Inc._1876478_nutritional_value.html",
+    "photo": "~corn-chips"
+  },
+  {
+    "name": "Wheat Drop Cookies (Tropics)",
+    "serving": 30,
+    "kcal": 120,
+    "protein": 2,
+    "carbs": 26,
+    "fat": 1,
+    "fiber": 0,
+    "sugar": 11,
+    "url": "https://www.nutritionvalue.org/Tropics%2C_wheat_drop_cookies_by_Pamana_Food_Industries_Inc._1595567_nutritional_value.html",
+    "photo": "~uraro-cookies"
+  },
+  {
+    "name": "Squid in Natural Ink (Ligo)",
+    "serving": 56,
+    "kcal": 30,
+    "protein": 4,
+    "carbs": 2,
+    "fat": 0,
+    "fiber": 0,
+    "sugar": 2,
+    "url": "https://www.nutritionvalue.org/Ligo%2C_squid_in_natural_ink_by_Liberty_Gold_Fruit_Company_Inc._1499788_nutritional_value.html",
+    "photo": "~squid-cooked"
+  },
+  {
+    "name": "Mechado Style Tuna (Century)",
+    "serving": 56,
+    "kcal": 50,
+    "protein": 5,
+    "carbs": 5,
+    "fat": 1.5,
+    "fiber": 0,
+    "sugar": 2,
+    "url": "https://www.nutritionvalue.org/Century%2C_mechado_style_tuna_by_Century_Canning_Corporation_1501666_nutritional_value.html",
+    "photo": "~tuna-canned-in-oil"
+  }
+]

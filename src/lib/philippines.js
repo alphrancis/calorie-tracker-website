@@ -71,3 +71,9 @@ export function philippineDishes(foods) {
     return dish;
   });
 }
+
+export function fromPortion({ name, serving, url, photo, ...values }) {
+  const food = { name, serving, photo, nutritionUrl: url };
+  for (const key of nutrients) food[key] = +(100 * values[key] / serving).toFixed(3);
+  return food;
+}

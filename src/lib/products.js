@@ -1,3 +1,5 @@
+import portions from '../data/ph-products/label-portions.json';
+import { fromPortion } from './philippines.js';
 import { useEffect, useState } from 'react';
 import { isBarcode } from './foods.js';
 import { plainName } from './names.js';
@@ -7,10 +9,15 @@ export const unpack = (rows, photos = {}) => rows.map(([name, kcal, protein, car
   name, kcal, protein, carbs, fat, fiber, sugar, ...(serving && { serving }), ...(liquid && { liquid: true }), code, photo: photos[code]?.replace('off:', '') ?? (img ? `${code}/${img}` : undefined), source: 'packaged', plain: plainName(name),
 }));
 
+// Label records without a verified barcode are searchable by name only.
+export const localPacks = portions.map(row => ({
+  ...fromPortion(row), source: 'packaged', plain: plainName(row.name),
+}));
+
 const photos = import.meta.glob('../data/food-photos/product-photos.json', { import: 'default' });
 let loading;
 /** Products sold in the Philippines. The file is large, so it is only fetched by the screens that search foods. */
-export const loadProducts = () => (loading ??= Promise.all([import('../data/ph-products/products.json'), Object.values(photos)[0]?.().catch(() => {})]).then(([m, p]) => unpack(m.default, p)).catch((e) => { loading = null; throw e; }));
+export const loadProducts = () => (loading ??= Promise.all([import('../data/ph-products/products.json'), Object.values(photos)[0]?.().catch(() => {})]).then(([m, p]) => [...unpack(m.default, p), ...localPacks]).catch((e) => { loading = null; throw e; }));
 /** null while loading, and an empty list when it could not be loaded. */
 export function useProducts() {
   const [list, setList] = useState(null);
@@ -36,7 +43,7 @@ export async function checkedPhoto(photo) {
 export function searchProducts(list, q, listed = [], limit = 30) {
   const words = plainName(q).split(' ').filter(Boolean);
   if (!list || q.trim().length < 2 || !words.length) return [];
-  if (isBarcode(q.trim())) return list.filter((p) => digits(p.code) === digits(q.trim()));
+  if (isBarcode(q.trim())) return list.filter((p) => p.code && digits(p.code) === digits(q.trim()));
   const found = [];
   for (const p of list) {
     if (!words.every((w) => p.plain.includes(w))) continue;

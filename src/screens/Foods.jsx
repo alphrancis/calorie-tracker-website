@@ -88,7 +88,8 @@ export const Packaged = ({ list, onPick }) => list.length > 0 && (
   <>
     <h2 className="rows-title">Products in the Philippines</h2>
     <Rows list={list} onPick={onPick} />
-    <p className="soft credit">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database License</a>. Photos are under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Volunteers enter these, so check the package.</p>
+    {list.some(f => f.nutritionUrl) && <p className="soft credit">Additional label data from NutritionValue.org. Check your package for local differences.</p>}
+    {list.some(f => !f.nutritionUrl) && <p className="soft credit">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">Open Database License</a>. Photos are under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Volunteers enter these, so check the package.</p>}
   </>
 );
 
@@ -136,6 +137,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
       <form className="stack" onSubmit={log}>
         <FoodTitle food={food} />
         {food.estimate && <p className="soft">{food.estimate === 'menu' ? 'Estimated from similar foods, not official restaurant nutrition.' : 'Estimated from a typical recipe.'} Starts at {food.serving} g. Adjust to the edible portion, excluding bones.</p>}
+        {food.nutritionUrl && <p className="soft"><a href={food.nutritionUrl} target="_blank" rel="noreferrer">NutritionValue.org label</a> · {food.serving} g per serving. Check against your pack.</p>}
         <Grams text={text} setText={setText} kcal={m.kcal} how={how} unit={unit} setUnit={setUnit} />
         <p className="soft">Protein {m.protein.toFixed(1)} g, carbs {m.carbs.toFixed(1)} g, fat {m.fat.toFixed(1)} g</p>
         <MealPicker value={meal} onChange={setMeal} />
