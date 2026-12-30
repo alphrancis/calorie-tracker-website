@@ -1,7 +1,5 @@
 import { useId } from 'react';
-
-/** Which mascot belongs to an account. */
-export const WHO = { male: 'boy', female: 'girl' };
+import { colors } from './lib/buddies.js';
 
 const LOOK = {
   boy: {
@@ -22,8 +20,10 @@ const LOOK = {
 };
 
 /** The mascot's face: its outline rises in orange with the day, it laughs when the calories are met, and it is round with a blue outline above them. */
-export default function Face({ who = 'boy', value = 0 }) {
-  const id = useId(), L = LOOK[who], x = L.cx, met = value >= 1, over = value > 1;
+export default function Face({ who = 'boy', value = 0, color = 'original' }) {
+  const id = useId(), accent = colors[color];
+  if (!LOOK[who]) return <BuddyFace {...{id, who, value, accent}} />;
+  const L = LOOK[who], x = L.cx, met = value >= 1, over = value > 1;
   const head = over ? L.full : L.head, top = (over && L.fullTop) || L.top, y = 98 - Math.max(value, 0.12) * 94;
   const all = <><path d={L.side} /><path d={head} /><path d={top} /></>;
   return (
@@ -37,7 +37,7 @@ export default function Face({ who = 'boy', value = 0 }) {
           {over && <g fill="#f0683a"><circle cx={x - 29} cy="75" r="9" /><circle cx={x + 29} cy="75" r="9" /></g>}
           <path d={top} fill={L.hair} />
           <g transform={`translate(${x - 50} -2)`}>
-          <path d="M23 47Q50 42 77 47L76 53Q50 49 24 53Z" fill={ (who === 'boy' ? '#0a9dff' : '#ff6c0a')} />
+          <path d="M23 47Q50 42 77 47L76 53Q50 49 24 53Z" fill={accent || (who === 'boy' ? '#0a9dff' : '#ff6c0a')} />
           <path d="M26 51Q50 47 74 51" fill="none" stroke="#fff1d9" strokeWidth="1" />
           </g>
           <g fill="#955434">{[-1, 1].map((s) => <g key={s}>{[0, 1, 2].map((i) => <circle key={i} cx={x + s * (19 + i * 3)} cy={71 + (i % 2) * 2} r="0.9" />)}</g>)}</g>
@@ -46,6 +46,43 @@ export default function Face({ who = 'boy', value = 0 }) {
           : <g className={value > 0 ? 'dark' : 'eyes'}><ellipse cx={x - 15} cy="63" rx="5.5" ry="7" /><ellipse cx={x + 15} cy="63" rx="5.5" ry="7" /></g>}
         {met && !over && <path d={`M${x - 11} 73Q${x} 76 ${x + 11} 73Q${x + 9} 86 ${x} 86Q${x - 9} 86 ${x - 11} 73Z`} fill="#fff" />}
         {value > 0 && !met && <path className="ink" d={`M${x - 7} 79q7 5 14 0`} />}
+      </g>
+    </svg>
+  );
+}
+
+function BuddyFace({ id, who, value, accent }) {
+  const rice = who === 'rice', avo = who === 'avo', kai = who === 'kai';
+  const over = value > 1, met = value === 1, y = avo ? 49 : 56;
+  const shape = rice ? 'M12 61Q34 -9 65 24Q120 91 70 91H30Q1 89 12 61Z'
+    : avo ? 'M13 63C14 40 31 17 50 17S86 40 87 63C87 106 13 106 13 63Z'
+    : 'M11 53C11 -4 89 -4 89 53C89 106 11 106 11 53Z';
+  const hair = kai ? '#302432' : '#43243b';
+  const outline = <path d={shape} />;
+  return (
+    <svg className={`face ${over ? 'over' : ''}`} viewBox="-2 -2 104 104" aria-hidden="true">
+      <g className="base">{outline}</g>
+      <clipPath id={id}><rect x="0" y={100 - 100 * Math.min(value, 1)} width="100" height="100" /></clipPath>
+      <g className="edge" clipPath={`url(#${id})`}>{outline}</g>
+      <g opacity={value ? 1 : .45}>
+        <path d={shape} fill={rice ? '#fff6db' : avo ? '#c9e775' : kai ? '#c4815a' : '#df9568'} />
+        {rice ? <>
+          <ellipse cx="45" cy="20" rx="29" ry="10" fill="white" /><ellipse cx="45" cy="15" rx="15" ry="10" fill="#ffae15" />
+          <rect x="32" y="74" width="36" height="18" rx="4" fill={accent || '#204c43'} />
+        </> : avo ? <>
+          <circle cx="50" cy="77" r="15" fill="#a25132" />
+          <path d="M50 22Q18 21 24 4Q47 3 50 22Q60 -2 78 6Q75 23 50 22" fill={accent || '#458b42'} />
+        </> : <>
+          {kai ? <g fill={accent || '#ff702d'}><rect x="3" y="36" width="13" height="29" rx="6" /><rect x="84" y="36" width="13" height="29" rx="6" /></g>
+            : <g fill={hair}><circle cx="23" cy="20" r="16" /><circle cx="77" cy="20" r="16" /></g>}
+          <path d={kai ? 'M10 52C3 0 92 -14 90 49L67 30Q44 51 29 40L33 34Z' : 'M10 56C3 -6 97 -6 90 56Q66 45 50 25Q34 45 10 56'} fill={hair} />
+          {!kai && <path d="M65 30l7 -10m0 14 7 -10" stroke={accent || '#ffbd34'} strokeWidth="5" />}
+        </>}
+        <g transform={`translate(0 ${y})`}>
+          {met || over ? <path className="ink" d={over ? 'M27 0q7 8 14 0M59 0q7 8 14 0' : 'M27 0q7 -10 14 0M59 0q7 -10 14 0'} />
+            : <g fill="#322332"><ellipse cx="34" rx="5" ry="6.5" /><ellipse cx="66" rx="5" ry="6.5" /></g>}
+          {over || met ? <ellipse cy="11" rx={met ? 8 : 4} ry="5" fill="#47242b" /> : <path d="M44 9q6 6 12 0" className="ink" />}
+        </g>
       </g>
     </svg>
   );

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { num } from './lib/calc.js';
 import { useTheme } from './lib/theme.js';
-import { Face, WHO } from './ui.jsx';
+import Face from './Face.jsx';
+import { buddyFor, colors } from './lib/buddies.js';
 
 /** A 3D view that loads on demand. Shows `fallback` when the browser has no WebGL. */
 export function Scene({ kind, onHover, onPick, fallback = null, className = '', ...props }) {
@@ -43,11 +44,15 @@ export function useTween(target) {
   return v;
 }
 
-/** The 3D mascot: a boy for men, a girl for women, both when we don't know yet. Fit within the day's calories, chubby above them. */
-export const Mascot = ({ sex, value, extra = 0, live = false }) => {
-  const one = (who) => <Scene key={who} kind={who} className="mascot" value={value} extra={extra} live={live} fallback={<div className="mascot"><Face who={who} value={value + extra} /></div>} />;
-  return sex ? one(WHO[sex]) : <div className="duo">{one('boy')}{one('girl')}</div>;
-};
+/** Guests see the original duo. Signed-in views use the saved profile. */
+export function Mascot({ profile, value, extra = 0, live = false }) {
+  const one = ({ who, color = 'original' }) => (
+    <Scene key={who + color} kind={who} className="mascot" accent={colors[color]}
+      value={value} extra={extra} live={live}
+      fallback={<div className="mascot"><Face who={who} color={color} value={value + extra} /></div>} />
+  );
+  return profile ? one(buddyFor(profile)) : <div className="duo">{one({ who: 'boy' })}{one({ who: 'girl' })}</div>;
+}
 
 /** Calories left, counting smoothly. */
 export function Left({ eaten, limit, extra = 0, after }) {

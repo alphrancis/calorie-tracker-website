@@ -62,3 +62,14 @@ test('bad data is refused', async () => {
   await assertFails(setDoc(doc(ana, 'users/ana/exceeded/2026-12-23'), { date: '2026-12-23', kcal: 1900, limit: 2000, over: -100 }));
   await assertFails(setDoc(doc(ana, 'other/x'), { a: 1 }));
 });
+
+test('profiles accept all six buddies and reject unknown customizations', async () => {
+  const me = doc(ana, 'users/ana');
+  await assertSucceeds(setDoc(me, profile));
+  for (const mascot of ['boy', 'girl', 'rice', 'avo', 'kai', 'mika']) {
+    await assertSucceeds(setDoc(me, { mascot, mascotColor: 'mint' }, { merge: true }));
+  }
+  await assertFails(setDoc(me, { mascot: 'unknown' }, { merge: true }));
+  await assertFails(setDoc(me, { mascotColor: '#123456' }, { merge: true }));
+  await assertFails(setDoc(doc(ben, 'users/ana'), { mascot: 'rice' }, { merge: true }));
+});

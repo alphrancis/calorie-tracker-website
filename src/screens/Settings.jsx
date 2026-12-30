@@ -1,3 +1,4 @@
+import { buddies, buddyFor } from '../lib/buddies.js';
 import { useState } from 'react';
 import { MdDeleteOutline } from 'react-icons/md';
 import { ACTIVITIES, GOALS, maintenance, num } from '../lib/calc.js';
@@ -38,6 +39,7 @@ export default function Settings() {
         <div className="stack">
           <p><b>{num(limit)} kcal a day.</b> Maintenance is {num(maintenance(p))} kcal. {GOALS[p.goal].label}.</p>
           <p className="soft">{p.age} years, {p.heightCm} cm, {p.weightKg} kg, {ACTIVITIES[p.activity].title.toLowerCase()} activity</p>
+          <p>Buddy ? {buddies[buddyFor(p).who]}</p>
           <Link to="/plan" className="btn ghost">Edit plan</Link>
         </div>
       </section>

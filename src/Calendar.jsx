@@ -1,10 +1,11 @@
+import { buddyFor } from './lib/buddies.js';
 import { useEffect, useRef, useState } from 'react';
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
 import { num, share } from './lib/calc.js';
 import { dayKey, fmt, fromKey } from './lib/dates.js';
 import { monthDays } from './lib/extras.js';
 import { useStore } from './lib/store.jsx';
-import { Face, WHO } from './ui.jsx';
+import { Face } from './ui.jsx';
 
 export const FIRST = '2015-01-01'; // the earliest day that can be opened
 
@@ -54,7 +55,7 @@ export default function Calendar({ value, onPick, children }) {
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <small key={i} aria-hidden="true">{d}</small>)}
           {list.map((d, i) => d ? (
             <button key={d} type="button" className={`${d === today ? 'today' : ''} ${totals[d] ? '' : 'empty'}`} disabled={d > today || d < FIRST} aria-current={d === value ? 'date' : undefined} onClick={() => onPick(d)}
-              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Face who={WHO[profile.sex]} value={share(totals[d] ?? 0, limit)} /><small>{fromKey(d).getDate()}</small></button>
+              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Face {...buddyFor(profile)} value={share(totals[d] ?? 0, limit)} /><small>{fromKey(d).getDate()}</small></button>
           ) : <span key={i} />)}
         </div>
       )}

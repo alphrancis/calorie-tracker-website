@@ -180,8 +180,8 @@ const spline = (keys, n) => Array.from({ length: n }, (_, j) => {
 
 const HS = 1.055, DROP = 0, ROWS = 34, HIP = 1.2; // the spine bends from here up
 
-export function mascot({ scene, camera, renderer, canvas, pointer, still, dark, wake }, who) {
-  const L = LOOK[who], boy = who === 'boy', H = L.hand;
+export function mascot({ scene, camera, renderer, canvas, pointer, still, dark, wake }, who, accent) {
+  const L = accent ? { ...LOOK[who], top: accent, trim: accent } : LOOK[who], boy = who === 'boy', H = L.hand;
   renderer.toneMapping = THREE.NoToneMapping; // keeps the shirt at the site's own orange and blue
   renderer.shadowMap.enabled = true;
   const world = new THREE.Group(), fig = new THREE.Group(); world.position.y = -2.5; world.add(fig); scene.add(world);

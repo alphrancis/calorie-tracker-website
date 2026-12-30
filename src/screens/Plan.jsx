@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import BuddyPicker from '../BuddyPicker.jsx';
+import { buddyFor } from '../lib/buddies.js';
+import { useState, useSyncExternalStore } from 'react';
 import { ACTIVITIES, GOALS, bmiInfo, macroTargets, maintenance, num } from '../lib/calc.js';
 import { back, go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
@@ -6,17 +8,24 @@ import { phone } from '../lib/theme.js';
 import { Mascot } from '../Scene.jsx';
 import { Field, Logo, Segmented, ThemeToggle, useTitle } from '../ui.jsx';
 
+function subscribeToSize(listener) {
+  phone.addEventListener('change', listener);
+  return () => phone.removeEventListener('change', listener);
+}
+
 const RANGE = { age: [13, 100], heightCm: [120, 230], weightKg: [30, 250] };
 
 /** All setup questions on one page, with the resulting plan updating next to them. */
 export default function Plan({ first = false }) {
   const { profile: p, saveProfile, signOut, showToast } = useStore();
   const [d, setD] = useState({
+    mascot: p?.mascot ?? null, mascotColor: buddyFor(p ?? {}).color,
     name: p?.name ?? '', sex: p?.sex ?? null,
     age: String(p?.age ?? ''), heightCm: String(p?.heightCm ?? ''), weightKg: String(p?.weightKg ?? ''),
     activity: p?.activity ?? null, goal: p?.goal ?? null,
     know: p?.manualMaintenance != null, manual: String(p?.manualMaintenance ?? ''),
   });
+  const compact = useSyncExternalStore(subscribeToSize, () => phone.matches);
   const [tried, setTried] = useState(false);
   useTitle(first ? 'Set up your plan' : 'Edit plan');
   const set = (k) => (v) => setD((o) => ({ ...o, [k]: v }));
@@ -29,6 +38,7 @@ export default function Plan({ first = false }) {
   const bodyOk = !bad('age') && !bad('heightCm') && !bad('weightKg');
   const planOk = bodyOk && d.sex && d.activity && d.goal && !badManual;
   const result = {
+    mascot: buddyFor(d).who, mascotColor: d.mascotColor,
     name: d.name.trim(), sex: d.sex, age: Math.round(+d.age), heightCm: +d.heightCm, weightKg: +d.weightKg,
     activity: d.activity, goal: d.goal, manualMaintenance: d.know ? Math.round(+d.manual) : null,
   };
@@ -39,6 +49,8 @@ export default function Plan({ first = false }) {
   const m = planOk && macroTargets(result);
   const answered = [result.name, d.sex, !bad('age'), !bad('heightCm'), !bad('weightKg'), d.activity, d.goal].filter(Boolean).length;
   const bmi = !bad('heightCm') && !bad('weightKg') && bmiInfo(+d.heightCm, +d.weightKg);
+
+  const preview = <Mascot profile={d} value={answered / 7} />;
 
   function save(e) {
     e.preventDefault();
@@ -60,6 +72,8 @@ export default function Plan({ first = false }) {
             <Field label="Username" maxLength={40} autoComplete="nickname" autoFocus={first} value={d.name}
               error={tried && !result.name && 'Enter a username.'} hint="You can change it later in Settings." onChange={(e) => set('name')(e.target.value)} />
             <Segmented label="Biological sex (used in the calorie formula)" showLabel options={[['male', 'Male'], ['female', 'Female']]} value={d.sex} onChange={set('sex')} />
+            {compact && preview}
+            <BuddyPicker profile={d} onChange={(key, value) => set(key)(value)} />
             <div className="cols3">{numField('age', 'Age', 'years')}{numField('heightCm', 'Height', 'cm')}{numField('weightKg', 'Weight', 'kg')}</div>
             {bmi && <p className="soft">BMI {bmi.bmi.toFixed(1)}, {bmi.label.toLowerCase()}</p>}
             <Radios legend="Activity in a normal week" name="activity" map={ACTIVITIES} value={d.activity} onChange={set('activity')} />
@@ -70,7 +84,7 @@ export default function Plan({ first = false }) {
             <button className="btn big">{first ? 'Start tracking' : 'Save plan'}</button>
         </form>
         <aside className="card" aria-live="polite">
-          <Mascot sex={d.sex} value={answered / 7} />
+          {!compact && preview}
           {m ? (
             <>
               <p className="total"><strong>{num(m.kcal)}</strong> kcal a day</p>

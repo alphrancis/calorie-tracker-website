@@ -8,10 +8,12 @@ service cloud.firestore {
       }
       function validProfile(d) {
         return d.keys().hasOnly(['name', 'age', 'sex', 'heightCm', 'weightKg',
-                                 'activity', 'goal', 'manualMaintenance', 'fast'])
+                                 'activity', 'goal', 'manualMaintenance', 'fast', 'mascot', 'mascotColor'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 40
           && d.age is number && d.age >= 13 && d.age <= 100
           && d.sex in ['male', 'female']
+          && (!('mascot' in d) || d.mascot in ['boy', 'girl', 'rice', 'avo', 'kai', 'mika'])
+          && (!('mascotColor' in d) || d.mascotColor in ['original', 'coral', 'ocean', 'mint', 'violet'])
           && d.heightCm is number && d.heightCm >= 120 && d.heightCm <= 230
           && d.weightKg is number && d.weightKg >= 30 && d.weightKg <= 250
           && d.activity in ['sedentary', 'light', 'moderate', 'active', 'veryActive']

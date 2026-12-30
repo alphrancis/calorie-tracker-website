@@ -1,3 +1,4 @@
+import { buddyFor } from '../lib/buddies.js';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { MdAdd, MdBakeryDining, MdBookmarkAdd, MdChevronLeft, MdChevronRight, MdContentCopy, MdCookie, MdDeleteOutline, MdDinnerDining, MdLocalFireDepartment, MdLunchDining, MdPhotoCamera, MdRemove, MdReplay, MdShuffle } from 'react-icons/md';
 import { MEALS, capitalize, guessMeal, num, share, sumMacros } from '../lib/calc.js';
@@ -7,7 +8,7 @@ import { BUNDLED } from '../lib/foods.js';
 import { amount, measure } from '../lib/spoons.js';
 import { usePhoto, useStore } from '../lib/store.jsx';
 import { Left, Mascot } from '../Scene.jsx';
-import { Eye, Face, Field, FoodTitle, Grams, Link, Macros, MealPicker, Segmented, Sheet, WHO, useTitle } from '../ui.jsx';
+import { Eye, Face, Field, FoodTitle, Grams, Link, Macros, MealPicker, Segmented, Sheet, useTitle } from '../ui.jsx';
 import Calendar, { FIRST } from '../Calendar.jsx';
 import { Portion } from './Foods.jsx';
 
@@ -57,7 +58,7 @@ export default function Day() {
       </header>
       <div className="grid" data-tab={tab}>
         <section className={`card sum ${over ? 'over' : ''}`}>
-          <Mascot key={selected} sex={profile.sex} value={full} />
+          <Mascot key={selected} profile={profile} value={full} />
           <div className="info">
             <Left eaten={eaten.kcal} limit={targets.kcal} />
             <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{met && !over && ' Calories met.'}</p>
@@ -90,7 +91,7 @@ function Week() {
           return (
             <button key={k} disabled={k > today} aria-pressed={k === selected} onClick={() => selectDay(k)}
               aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${share(v, limit) > 1 ? ', over the limit' : ''}`}>
-              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Face who={WHO[profile.sex]} value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
+              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Face {...buddyFor(profile)} value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
             </button>
           );
         })}

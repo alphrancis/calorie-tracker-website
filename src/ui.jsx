@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { MdAddCircleOutline, MdClose, MdDarkMode, MdLightMode, MdPhotoCamera, MdSearch, MdVisibility } from 'react-icons/md';
 import { MEALS, capitalize, num } from './lib/calc.js';
 import { DRUM_PATH } from './lib/drumstick.js';
-export { default as Face, WHO } from './Face.jsx';
+export { default as Face } from './Face.jsx';
 import { foodPhoto } from './lib/photos.js';
 import { checkedPhoto } from './lib/products.js';
 import { UNITS } from './lib/spoons.js';

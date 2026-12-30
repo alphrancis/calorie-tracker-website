@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { companion } from './buddyModels.js';
 import { mascot } from './mascot.js';
 
 /* Every 3D view on the site. Loaded on demand, so pages appear before three.js does. */
@@ -13,14 +14,16 @@ export function mount(canvas, kind, props, on, dark) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(renderer);
-  const env = pm.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = env.texture;
+  const custom = ['kai', 'mika', 'rice', 'avo'].includes(kind);
+  const pm = !custom && new THREE.PMREMGenerator(renderer);
+  const env = pm && pm.fromScene(new RoomEnvironment(), 0.04);
+  if (env) scene.environment = env.texture;
   scene.environmentIntensity = 0.55;
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  const camera = custom ? new THREE.OrthographicCamera(-2, 2, 2, -2, 0.1, 40) : new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = { scene, camera, renderer, canvas, on, still, dark, pointer: { x: 0, y: 0 }, aspect: 1 };
-  const view = kind === 'bars' ? bars(ctx) : mascot({ ...ctx, wake: () => wake() }, kind);
+  const model = custom ? companion : mascot;
+  const view = kind === 'bars' ? bars(ctx) : model({ ...ctx, wake: () => wake() }, kind, props.accent);
   view.set(props);
 
   let raf = 0, last = 0, visible = true, slow = 0, seen = 0, before = 0;
@@ -83,7 +86,7 @@ export function mount(canvas, kind, props, on, dark) {
       document.removeEventListener('visibilitychange', wake);
       view.stop?.();
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
-      env.dispose(); pm.dispose(); renderer.dispose();
+      if (env) { env.dispose(); pm.dispose(); } renderer.dispose();
     },
   };
 }

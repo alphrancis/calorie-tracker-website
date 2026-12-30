@@ -129,7 +129,7 @@ export function Portion({ food, meal: preset, grams: given, onClose }) {
   return (
     <Sheet onClose={onClose} label={food.name} className="portion">
       <aside>
-        <Mascot sex={profile.sex} value={share(eaten.kcal, targets.kcal)} extra={share(eaten.kcal + m.kcal, targets.kcal) - share(eaten.kcal, targets.kcal)} />
+        <Mascot profile={profile} value={share(eaten.kcal, targets.kcal)} extra={share(eaten.kcal + m.kcal, targets.kcal) - share(eaten.kcal, targets.kcal)} />
         <Left eaten={eaten.kcal} extra={m.kcal} limit={targets.kcal} after />
         <Macros now={eaten} soon={m} goal={targets} />
       </aside>
