@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kai &amp; Mika &middot; Calorie Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282840;background:#f6f4ff;font:16px system-ui;text-align:center}main{width:min(100%,1040px);margin:auto;padding:4vh 14px}
+header{display:flex;justify-content:center;align-items:center;gap:9px;font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.15em}header:before{content:"";width:11px;height:11px;background:#fa713e;border-radius:50%}
+h1{margin:.18em 0 0;font:italic 700 clamp(42px,7vw,76px)/1 Georgia;letter-spacing:-.055em}em{color:#ed6330}
+canvas{width:100%;height:min(69vw,56vh);display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+article{margin:auto;width:min(100%,475px);border:1px solid #e5e3d6;border-radius:25px;background:#fffef9;padding:19px;box-shadow:0 10px 40px #644c2710}
+output{font-weight:700;font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:#e96a31;margin:16px auto;cursor:pointer}
+nav{display:flex;gap:5px}button{flex:1;border:0;border-radius:16px;background:#f1f0e8;color:#234033;font:600 13px system-ui;padding:10px 0;cursor:pointer}button[aria-pressed=true]{background:#5c43bb;color:white}p{font-size:14px;color:#636e60;margin:10px auto 0}
+
+body{--accent:#6543b8;--wash:#eee8ff;transition:background .35s}
+body[data-mode=met]{--accent:#116746;--wash:#d4f8df;background:#effcf4}
+body[data-mode=over]{--accent:#135ba8;--wash:#deeeff;background:#eaf4ff}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#status{font-size:14px;border-radius:18px;padding:7px 12px;color:var(--accent);background:var(--wash);font-variant-numeric:tabular-nums}
+input{accent-color:var(--accent)}button[aria-pressed=true],header:before{background:var(--accent)}
+em{color:var(--accent)}
+@media(max-width:420px){article{padding:14px}.summary{justify-content:center;font-size:14px}#status{font-size:13px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body><main><header>Calorie Tracker</header><h1>Kai <em>&amp;</em> Mika</h1><p>Drag to rotate. Tap either buddy during a workout to wave.</p>
+<canvas aria-label="Kai in an orange hoodie and Mika in a purple varsity jacket"></canvas>
+<article><div class="summary"><output></output><strong id="status" aria-live="polite"></strong></div><input type="range" min="0" max="2600" value="1300" step="10" aria-label="Calories eaten">
+<nav><button data-mode="active" data-v="1300">Workout</button><button data-mode="met" data-v="2000">Goal met</button><button data-mode="over" data-v="2400">Over goal</button></nav></article>
+</main><script type="module" src="./human-duo.js"></script></body></html>
