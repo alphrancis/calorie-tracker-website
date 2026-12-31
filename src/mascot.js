@@ -541,10 +541,11 @@ export function mascot({ scene, camera, renderer, canvas, pointer, still, dark, 
     t += dt; age += dt; idle += dt; fed += dt; burst += dt; const s = still0 ? 0.6 : t, raise = v;
     v = sm(v, Math.min(1, want.value), want.live ? 12 : 3.4, dt); if (Math.abs(v - Math.min(1, want.value)) < 0.002) v = Math.min(1, want.value);
     x = sm(x, Math.min(want.extra, Math.max(0, 1 - want.value)), 8, dt);
-    const now = want.value > 1.0005 ? 'over' : want.value >= 1 && v > 0.985 ? 'met' : 'fit';
+    const total = want.value + want.extra;
+    const now = total > 1 + 1e-8 ? 'over' : total >= 1 - 1e-8 && v + x > 0.985 ? 'met' : 'fit';
     if (now !== mood) { if (now === 'met' && mood !== 'over' && !still0) { play('cheer'); burst = -0.34; } else if (mood && now !== 'met') { act = act === 'bite' ? act : null; if (act) actT = Math.max(actT, 0.9); } next = 2.2; mood = now; }
     // Chubby: a soft spring, clear at 101% and a little rounder up to 130%
-    const goal = mood === 'over' ? lerp(0.8, 1, clamp((want.value - 1.01) / 0.29, 0, 1)) : 0;
+    const goal = mood === 'over' ? lerp(0.8, 1, clamp((total - 1.01) / 0.29, 0, 1)) : 0;
     if (still0) { st.c = goal; cv = 0; } else for (let n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; n--;) { cv += ((goal - st.c) * 24 - cv * 6) * h; st.c += cv * h; if (st.c < 0) { st.c = 0; cv *= -0.2; } }
     over = sm(over, mood === 'over' ? 1 : 0, 5, dt); proud = sm(proud, mood === 'met' ? 1 : 0, 4, dt);
 
@@ -627,7 +628,8 @@ export function mascot({ scene, camera, renderer, canvas, pointer, still, dark, 
     ahead(sec) { look = { x: 0, y: 0 }; lookAtT = sec; },
     /** For still pictures. */
     face(a) { turn = a; idle = -99; },
-    set(p) { const n = { extra: 0, ...p }; if (n.value > want.value + 0.004 && age > 2.5 && fed > 1.6 && !still0 && mood !== 'over' && act !== 'cheer' && n.value <= 1.0005) { play('bite'); fed = 0; } want = n; },
+    get mood() { return mood; },
+    set(p) { const n = { extra: 0, ...p }; if (n.value > want.value + 0.004 && age > 2.5 && fed > 1.6 && !still0 && mood !== 'over' && act !== 'cheer' && n.value + n.extra <= 1 + 1e-8) { play('bite'); fed = 0; } want = n; },
     resize() { camera.fov = 24; const D = 14.4 / Math.min(1, camera.aspect * 1.75), a = 0.25; camera.position.set(0, -0.03 + Math.sin(a) * D, Math.cos(a) * D); camera.lookAt(0, -0.03, 0); },
     tick,
     setDark(d) { dark = d; theme(d); },

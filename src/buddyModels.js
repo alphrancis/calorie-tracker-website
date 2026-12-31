@@ -429,6 +429,7 @@ export function companion({scene,camera,canvas,renderer,still,dark,wake},who,acc
   for(const [type,fn] of Object.entries(events))canvas.addEventListener(type,fn);
   return {
     theme,
+    get mood(){return state.over?'over':state.met?'met':'fit'},
     set({value,extra=0}){
       const total=value+extra,over=total>1+1e-8,met=!over&&total>=1-1e-8;
       if(state.over!==over||state.met!==met){state.t=0;model.wave=undefined}
