@@ -22,6 +22,7 @@ test.each(Object.keys(buddies))('%s fallback shows each color and marks only ove
       const svg = renderToStaticMarkup(createElement(Face, { who, color, value: share(kcal, 2000) }));
       expect(svg.includes('class="face over"')).toBe(kcal > 2000);
       expect(svg).not.toMatch(/NaN|Infinity/);
+      if (kcal >= 2000 && !['boy', 'girl'].includes(who)) expect(svg).toMatch(/<ellipse cx="50" cy="11"/); // the open mouth sits in the middle
       if (accent) expect(svg).toContain(accent);
     }
   }

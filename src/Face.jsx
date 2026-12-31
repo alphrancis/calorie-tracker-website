@@ -81,7 +81,7 @@ function BuddyFace({ id, who, value, accent }) {
         <g transform={`translate(0 ${y})`}>
           {met || over ? <path className="ink" d={over ? 'M27 0q7 8 14 0M59 0q7 8 14 0' : 'M27 0q7 -10 14 0M59 0q7 -10 14 0'} />
             : <g fill="#322332"><ellipse cx="34" rx="5" ry="6.5" /><ellipse cx="66" rx="5" ry="6.5" /></g>}
-          {over || met ? <ellipse cy="11" rx={met ? 8 : 4} ry="5" fill="#47242b" /> : <path d="M44 9q6 6 12 0" className="ink" />}
+          {over || met ? <ellipse cx="50" cy="11" rx={met ? 8 : 4} ry="5" fill="#47242b" /> : <path d="M44 9q6 6 12 0" className="ink" />}
         </g>
       </g>
     </svg>
