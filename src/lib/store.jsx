@@ -1,9 +1,10 @@
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import {
-  clearIndexedDbPersistence, collection, deleteDoc, deleteField, doc, getDoc, getDocsFromServer, increment, onSnapshot,
+  clearIndexedDbPersistence, collection, deleteDoc, deleteField, doc, getDoc, getDocFromCache, getDocsFromServer, increment, onSnapshot,
   query, runTransaction, setDoc, terminate, waitForPendingWrites, where, writeBatch,
 } from 'firebase/firestore';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createSaves, saveStatus } from './saves.js';
+import { useSyncExternalStore, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { dailyLimit, forGrams, macroTargets, sumMacros } from './calc.js';
 import { overRecord } from './extras.js';
 import { addDays, computeStreak, dayKey, weekOf } from './dates.js';
@@ -69,12 +70,11 @@ export function StoreProvider({ children }) {
   const live = useRef({ days: {}, water: {}, exceeded: {} });
   const unsure = useRef(new Set()); // days changed before all their records had arrived
   const asking = useRef(new Set());
-  const saves = useRef(0);
   const [myFoods, setMyFoods] = useState([]);
   const [picked, setPicked] = useState(null); // null = follow today
   const [reach, setReach] = useState(null); // oldest day a calendar has asked for
   const [toast, setToast] = useState(null);
-  const [pending, setPending] = useState(false);
+  const [online, setOnline] = useState(navigator.onLine);
   const today = useToday();
   const selected = picked ?? today;
   const uid = user?.uid;
@@ -87,23 +87,19 @@ export function StoreProvider({ children }) {
     },
     [showToast],
   );
-  // Writes show up locally at once and sync in the background, so don't wait for
-  // them: offline, the promise only settles after reconnecting.
-  const track = useCallback(() => {
-    const mine = ++saves.current;
-    setPending(true);
-    waitForPendingWrites(db).then(() => mine === saves.current && setPending(false), () => {});
+  const saves = useMemo(() => createSaves(), [uid]);
+  const { confirmed: save } = saves;
+  const sync = useSyncExternalStore(saves.subscribe, saves.read);
+  const status = saveStatus(sync, online);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
   }, []);
-  const save = useCallback(
-    (promise) => {
-      track();
-      return promise.catch((e) => {
-        console.error(e);
-        showToast('That change could not be saved online. Please try again.');
-      });
-    },
-    [showToast, track],
-  );
 
   /** Adds the over-limit record for a day to a batch, or removes it when the day is back within the limit. */
   const mark = useCallback((batch, id, date, list, had = live.current.exceeded[date]) => {
@@ -134,7 +130,7 @@ export function StoreProvider({ children }) {
           .finally(() => asking.current.delete(date));
       }
     },
-    [mark, save],
+    [mark],
   );
   /**
    * Two devices can change the same day at the same time, and each only knows its own part.
@@ -176,12 +172,15 @@ export function StoreProvider({ children }) {
     live.current = { ...live.current, days: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false, cleanDays: false, cleanOver: false };
     unsure.current.clear();
     if (!uid) return;
-    track(); // changes from an earlier visit may still be waiting
+    save(() => waitForPendingWrites(db), 'Sync check', 'startup'); // changes from an earlier visit may still be waiting
     const stopProfile = onSnapshot(
       doc(db, 'users', uid),
       { includeMetadataChanges: true },
       (s) => {
-        if (s.exists()) setProfile(s.data());
+        if (s.exists()) {
+          // Keep setup mounted until the server accepts the first plan.
+          setProfile(previous => s.metadata.hasPendingWrites && previous === null ? null : s.data());
+        }
         // "Missing" from the offline cache alone doesn't mean this is a new user.
         else if (!s.metadata.fromCache) setProfile(null);
       },
@@ -216,7 +215,7 @@ export function StoreProvider({ children }) {
       readFailed,
     );
     return () => (stopProfile(), stopFoods(), stopWeights(), stopMeals(), stopExceeded());
-  }, [uid, readFailed, recheck, track]);
+  }, [uid, readFailed, recheck, save]);
 
   // About 13 months of days covers the week strip, insights and streak; reach
   // further back only when an older day is opened.
@@ -267,19 +266,25 @@ export function StoreProvider({ children }) {
     };
     /** Every food change goes through here, so the day and its over-limit record are saved together. null removes an entry.
      * had: the over-limit record from before a delete, for Undo; null when there was none. */
-    const write = (date, changes, batch = writeBatch(db), had = live.current.exceeded[date]) => {
-      if (!Object.keys(changes).length) return; // merging an empty map would clear the day
-      const l = live.current, old = l.days[date] ?? [];
-      const list = old.filter((e) => !(e.id in changes));
-      for (const [id, e] of Object.entries(changes)) if (e) list.push({ ...e, id, date });
-      live.current.days = { ...live.current.days, [date]: list };
-      const entries = Object.fromEntries(Object.entries(changes).map(([id, e]) => [id, e ?? deleteField()]));
-      batch.set(at('days', date), { date, entries }, { merge: true });
-      // A past day without a record was within the limit it had then. Only eating more can change that, not a new plan or an Undo.
-      const within = date !== l.today && !had && l.sureOver && l.sure && date >= l.sure && (had === null || sumMacros(list).kcal <= sumMacros(old).kcal);
-      if (!within) check(batch, date, had ?? undefined);
-      save(batch.commit());
-      if (unsure.current.has(date)) settle(uid); // a day too old to be loaded sends no update of its own
+    const write = (date, patch, prepare, previous) => {
+      if (!Object.keys(patch).length) return Promise.resolve(false);
+      return save(changes => {
+        const had = previous === undefined ? live.current.exceeded[date] : previous;
+        const batch = writeBatch(db);
+        prepare?.(batch, changes);
+        const l = live.current, old = l.days[date] ?? [];
+        const list = old.filter((e) => !(e.id in changes));
+        for (const [id, e] of Object.entries(changes)) if (e) list.push({ ...e, id, date });
+        live.current.days = { ...live.current.days, [date]: list };
+        const entries = Object.fromEntries(Object.entries(changes).map(([id, e]) => [id, e ?? deleteField()]));
+        batch.set(at('days', date), { date, entries }, { merge: true });
+        // A past day without a record was within the limit it had then. Only eating more can change that, not a new plan or an Undo.
+        const within = date !== l.today && !had && l.sureOver && l.sure && date >= l.sure && (had === null || sumMacros(list).kcal <= sumMacros(old).kcal);
+        if (!within) check(batch, date, had ?? undefined);
+        const result = batch.commit();
+        if (unsure.current.has(date)) settle(uid);
+        return result;
+      }, 'Food log for ' + date, 'entries/' + date, patch);
     };
     const getPhoto = async (id) => (await getDoc(at('photos', id))).data()?.data;
     const remove = (date, ids) => write(date, Object.fromEntries(ids.map((id) => [id, null])));
@@ -294,88 +299,86 @@ export function StoreProvider({ children }) {
       updateEntry: ({ id, date, ...e }) => write(date, { [id]: e }),
       /** The limit changed, so check today again. */
       recheckToday() {
-        const batch = writeBatch(db);
-        check(batch, live.current.today);
-        save(batch.commit());
+        save(() => {
+          const batch = writeBatch(db);
+          check(batch, live.current.today);
+          return batch.commit();
+        }, 'Daily limit', 'limit');
       },
       saveMeal(name, list) {
         if (list.length > 50) return showToast('A saved meal can hold up to 50 foods.');
         const items = list.map(({ foodName, grams, unit, photo, kcal, protein, carbs, fat }) => ({ foodName, grams, ...(unit && { unit }), ...(photo && { photo }), kcal, protein, carbs, fat, photoId: null }));
-        save(setDoc(at('meals', newId()), { name, items }));
+        const id = newId();
+        save(() => setDoc(at('meals', id), { name, items }), name, 'meal/' + id);
         showToast(`Saved ${name}`);
       },
       deleteMeal({ id, ...m }) {
-        save(deleteDoc(at('meals', id)));
-        showToast(`Removed ${m.name}`, { label: 'Undo', run: () => save(setDoc(at('meals', id), m)) });
+        save(() => deleteDoc(at('meals', id)), m.name, 'meal/' + id);
+        showToast(`Removed ${m.name}`, { label: 'Undo', run: () => save(() => setDoc(at('meals', id), m), m.name, 'meal/' + id) });
       },
-      setFast: (fast) => save(setDoc(at(), { fast }, { merge: true })),
+      setFast: (fast) => save(() => setDoc(at(), { fast }, { merge: true }), 'Fasting timer', 'fast'),
       /** Adds to the stored amount, so quick taps all count. */
       addWater(date, ml) {
         const { water: w } = live.current, had = w[date] ?? 0;
         const add = Math.min(20000 - had, Math.max(-had, ml));
         if (!add) return;
         live.current.water = { ...w, [date]: had + add };
-        save(setDoc(at('days', date), { date, water: increment(add) }, { merge: true }));
+        save(() => setDoc(at('days', date), { date, water: increment(add) }, { merge: true }), 'Water for ' + date);
       },
       saveWeight(date, kg) {
-        save(setDoc(at('weights', date), { date, kg }));
-        showToast(`Weight saved: ${kg} kg`, { label: 'Use it in my plan', run: () => save(setDoc(at(), { weightKg: kg }, { merge: true })) });
+        save(() => setDoc(at('weights', date), { date, kg }), 'Weight for ' + date, 'weight/' + date);
+        showToast(`Weight saved: ${kg} kg`, { label: 'Use it in my plan', run: () => save(fields => setDoc(at(), fields, { merge: true }), 'Plan weight', 'profile', { weightKg: kg }) });
       },
-      deleteWeight: (date) => save(deleteDoc(at('weights', date))),
-      saveProfile: (p) => save(setDoc(at(), p, { merge: true })),
-      rename: (name) => save(setDoc(at(), { name }, { merge: true })),
+      deleteWeight: date => save(() => deleteDoc(at('weights', date)), 'Weight for ' + date, 'weight/' + date),
+      saveProfile: p => saves.save(fields => setDoc(at(), fields, { merge: true }), 'Plan', 'profile', p),
+      rename: name => save(fields => setDoc(at(), fields, { merge: true }), 'Username', 'profile', { name }),
 
       /** items: [{ food, grams, unit? }], where unit (g, ml, oz, tsp or tbsp) is how it was measured. Everything is saved together or not at all.
        * photo is the pack photo in the short form of pack.js, photoId a picture the person took. */
       logFoods(items, meal, date, thumb) {
-        const batch = writeBatch(db);
         const photoId = thumb ? newId() : null;
-        if (thumb) batch.set(at('photos', photoId), { data: thumb });
         const now = Date.now();
         const added = {};
         items.forEach(({ food, grams, unit }, i) => {
           added[newId()] = { meal, foodName: food.name, grams, ...forGrams(food, grams), ...(unit && { unit }), ...(food.photo && { photo: food.photo }), photoId, at: now + i };
         });
-        write(date, added, batch);
+        return write(date, added, batch => thumb && batch.set(at('photos', photoId), { data: thumb }));
       },
-      deleteEntry({ id, date, ...e }) {
+      async deleteEntry({ id, date, ...e }) {
         const had = live.current.exceeded[date] ?? null;
-        remove(date, [id]);
-        // The photo goes too, unless another entry still shows it.
-        let photo, undone = false;
-        if (e.photoId && !Object.values(live.current.days).flat().some((x) => x.photoId === e.photoId))
-          getPhoto(e.photoId).then((data) => {
-            if (undone || !data) return;
-            photo = data;
-            save(deleteDoc(at('photos', e.photoId)));
-          }, console.error);
+        // Kept for Undo. A photo that was on screen is already on this device; a slow connection must not hold up the delete.
+        const photo = e.photoId && (await Promise.race([
+          getDocFromCache(at('photos', e.photoId)).then((s) => s.data()?.data).catch(() => getPhoto(e.photoId)).catch(() => null),
+          new Promise((ok) => setTimeout(ok, 1500)),
+        ]));
+        // The photo goes in the same save, unless another entry still shows it.
+        const inUse = () => Object.values(live.current.days).some((list) => list.some((x) => x.id !== id && x.photoId === e.photoId));
+        write(date, { [id]: null }, (batch) => e.photoId && !inUse() && batch.delete(at('photos', e.photoId)));
         showToast(`Removed ${e.foodName}`, {
           label: 'Undo',
-          run() {
-            undone = true;
-            const batch = writeBatch(db);
-            if (photo) batch.set(at('photos', e.photoId), { data: photo });
-            write(date, { [id]: e }, batch, had);
-          },
+          run: () => write(date, { [id]: e.photoId && !photo && !inUse() ? { ...e, photoId: null } : e }, (batch) => photo && batch.set(at('photos', e.photoId), { data: photo }), had),
         });
       },
       /** Without the photo: the rules have no field for it. */
-      addFood: ({ photo, ...food }) => save(setDoc(at('foods', newId()), food)),
-      deleteFood: (id) => save(deleteDoc(at('foods', id))),
+      addFood({ photo, ...food }) {
+        const id = newId();
+        return save(() => setDoc(at('foods', id), food), food.name, 'food/' + id);
+      },
+      deleteFood: id => save(() => deleteDoc(at('foods', id)), 'Custom food', 'food/' + id),
       getPhoto,
       /** Every day ever logged, for the export. Fails when offline. */
       allDays: async () => readDays(await getDocsFromServer(collection(db, 'users', uid, 'days'))),
 
       async signOut() {
         const synced = await Promise.race([
-          waitForPendingWrites(db).then(() => true),
+          waitForPendingWrites(db).then(() => true, () => false),
           new Promise((ok) => setTimeout(() => ok(false), 4000)),
         ]);
-        if (!synced && !confirm("Some records haven't been saved online yet and will be lost. Sign out anyway?")) return;
+        if ((!synced || saves.read().pending || saves.read().failed.length) && !confirm("Some records haven't been saved online yet and will be lost. Sign out anyway?")) return;
         await signOut(auth); // leave() follows, in this and every other open tab
       },
     };
-  }, [uid, save, mark, settle, showToast]);
+  }, [uid, save, saves, mark, settle, showToast]);
 
   const hasProfile = Boolean(profile?.sex);
   const lastLimit = useRef(null);
@@ -386,7 +389,7 @@ export function StoreProvider({ children }) {
     lastLimit.current = limit;
   }, [uid, hasProfile, limit]);
   const value = {
-    user, profile, today, selected, days, weights, meals, water: water[selected] ?? 0, entries, totals, streak, myFoods, allFoods, toast, pending, showToast,
+    user, profile, today, selected, days, weights, meals, water: water[selected] ?? 0, entries, totals, streak, myFoods, allFoods, toast, status, online, failed: sync.failed, showToast,
     selectDay: (d) => setPicked(d === today ? null : d),
     loadFrom: (d) => { if (d < from) setReach(d); },
     clearToast: () => setToast(null),

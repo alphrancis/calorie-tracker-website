@@ -168,3 +168,12 @@ dialog { width: min(480px, 94vw); max-width: none; max-height: 94dvh; padding: 0
 .label-scan { margin-bottom: 14px; } .label-photo { display: block; width: 100%; max-height: 340px; object-fit: contain; background: var(--field); border-radius: 20px; }
 dialog:focus { outline: none; }
 .cal-nav { display: contents; }
+
+.sync-notice {
+  position: fixed; z-index: 15; top: calc(var(--under, 74px) + 6px); left: 50%;
+  transform: translateX(-50%); max-width: 94vw; width: max-content;
+  display: flex; align-items: center; gap: 10px; padding: 7px 14px;
+  border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--shade);
+  font-size: 14px; overflow-wrap: anywhere;
+}
+.sync-notice button { font-weight: 600; text-decoration: underline; padding: 6px 2px; }

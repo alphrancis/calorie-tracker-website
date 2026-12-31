@@ -1,7 +1,8 @@
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { deleteField, doc, getDoc, increment, setDoc, setLogLevel } from 'firebase/firestore';
+import { disableNetwork, enableNetwork, getDocFromCache, getDocFromServer, deleteField, doc, getDoc, increment, setDoc, setLogLevel } from 'firebase/firestore';
+import { createSaves } from '../../src/lib/saves.js';
 import { readFileSync } from 'node:fs';
-import { afterAll, beforeAll, beforeEach, test } from 'vitest';
+import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 
 let env, ana, ben, guest;
 const profile = { name: 'Ana', age: 25, sex: 'female', heightCm: 160, weightKg: 55, activity: 'light', goal: 'maintain', manualMaintenance: null };
@@ -16,7 +17,28 @@ beforeAll(async () => {
   guest = env.unauthenticatedContext().firestore();
 });
 beforeEach(() => env.clearFirestore());
-afterAll(() => env.cleanup());
+afterAll(() => env?.cleanup());
+
+test('a queued meal survives reconnect and retry with one entry', async () => {
+  const date = '2026-12-23';
+  const ref = doc(ana, 'users/ana/days/' + date);
+  const write = () => setDoc(ref, { date, entries: { lunch1: entry } }, { merge: true });
+  await disableNetwork(ana);
+  const saves = createSaves();
+  const queued = saves.save(write, 'Lunch', 'lunch1');
+  try {
+    expect((await getDocFromCache(ref)).metadata.hasPendingWrites).toBe(true);
+  } finally {
+    await enableNetwork(ana);
+  }
+  expect(await queued).toBe(true);
+  expect(saves.read()).toEqual({ pending: false, failed: [] });
+  // Simulate an ambiguous acknowledgement and replay with the same entry ID.
+  await write();
+  const saved = await getDocFromServer(ref);
+  expect(saved.metadata.hasPendingWrites).toBe(false);
+  expect(saved.data().entries).toEqual({ lunch1: entry });
+});
 
 test('owner can save everything the website writes', async () => {
   await assertSucceeds(setDoc(doc(ana, 'users/ana'), profile, { merge: true }));

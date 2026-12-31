@@ -17,7 +17,9 @@ const RANGE = { age: [13, 100], heightCm: [120, 230], weightKg: [30, 250] };
 
 /** All setup questions on one page, with the resulting plan updating next to them. */
 export default function Plan({ first = false }) {
-  const { profile: p, saveProfile, signOut, showToast } = useStore();
+  const { profile, saveProfile, signOut, showToast, failed, online } = useStore();
+  const rejected = failed.find(job => job.plan);
+  const p = rejected ? { ...profile, ...rejected.draft } : profile;
   const [d, setD] = useState({
     mascot: p?.mascot ?? null, mascotColor: buddyFor(p ?? {}).color,
     name: p?.name ?? '', sex: p?.sex ?? null,
@@ -52,12 +54,18 @@ export default function Plan({ first = false }) {
 
   const preview = <Mascot profile={d} value={answered / 7} />;
 
-  function save(e) {
+  const [saving, setSaving] = useState(false);
+  async function save(e) {
     e.preventDefault();
     setTried(true);
     if (!planOk || !result.name) return;
-    saveProfile(result);
-    if (first) return go('/');
+    if (first) {
+      setSaving(true);
+      const ok = await saveProfile(result);
+      setSaving(false);
+      return ok && go('/');
+    }
+    saveProfile(result); // an edit is kept on this device at once; the notice at the top says when it could not be saved
     showToast('Plan updated');
     if (phone.matches) back(); // phones have a Back button and swipe, which must not lead here again
     else go('/settings');
@@ -68,7 +76,7 @@ export default function Plan({ first = false }) {
       {first && <header className="land-top"><Logo /><nav><ThemeToggle /><button className="plain" onClick={signOut}>Sign out</button></nav></header>}
       <h1>{first ? 'Set up your plan' : 'Edit plan'}</h1>
       <div className="plan">
-        <form className="card stack" onSubmit={save} noValidate>
+        <form className="card stack" onSubmit={save} noValidate inert={saving}>
             <Field label="Username" maxLength={40} autoComplete="nickname" autoFocus={first} value={d.name}
               error={tried && !result.name && 'Enter a username.'} hint="You can change it later in Settings." onChange={(e) => set('name')(e.target.value)} />
             <Segmented label="Biological sex (used in the calorie formula)" showLabel options={[['male', 'Male'], ['female', 'Female']]} value={d.sex} onChange={set('sex')} />
@@ -81,7 +89,8 @@ export default function Plan({ first = false }) {
             <label className="check"><input type="checkbox" checked={d.know} onChange={(e) => set('know')(e.target.checked)} />I already know my maintenance calories</label>
             {d.know && <Field label="Maintenance" suffix="kcal/day" type="number" inputMode="numeric" value={d.manual} error={(tried || d.manual.length > 3) && badManual} onChange={(e) => set('manual')(e.target.value)} />}
             {tried && !(planOk && result.name) && <p className="warm" role="alert">Fill in the missing answers to save.</p>}
-            <button className="btn big">{first ? 'Start tracking' : 'Save plan'}</button>
+            {rejected && <p role="alert" className="warm">Plan could not be saved. Your answers are still here.</p>}
+            <button className="btn big" disabled={saving}>{saving ? (online ? 'Saving...' : 'Waiting for connection') : rejected ? 'Retry save' : first ? 'Start tracking' : 'Save plan'}</button>
         </form>
         <aside className="card" aria-live="polite">
           {!compact && preview}

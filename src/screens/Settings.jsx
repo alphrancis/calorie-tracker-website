@@ -10,7 +10,7 @@ import Credits from '../Credits.jsx';
 import { Field, Link, ThemeToggle, useTitle } from '../ui.jsx';
 
 export default function Settings() {
-  const { user, profile: p, limit, myFoods, deleteFood, rename, signOut, showToast, pending } = useStore();
+  const { user, profile: p, limit, myFoods, deleteFood, rename, signOut, showToast, status } = useStore();
   const [name, setName] = useState(p.name);
   const [key, setKeyText] = useState('');
   const [hasKey, setHasKey] = useState(() => Boolean(ownKey(user.uid)));
@@ -25,7 +25,7 @@ export default function Settings() {
       <h1>Settings</h1>
       <section className="card">
         <h2>Username</h2>
-        <form className="inline" onSubmit={(e) => { e.preventDefault(); rename(newName); setName(newName); showToast('Username updated'); }}>
+        <form className="inline" onSubmit={(e) => { e.preventDefault(); rename(newName); showToast('Username updated'); }}>
           <Field label="Your username" required maxLength={40} autoComplete="nickname" value={name} onChange={(e) => setName(e.target.value)} />
           <button className="btn" disabled={!newName || newName === p.name}>Save username</button>
         </form>
@@ -85,7 +85,7 @@ export default function Settings() {
       <section className="card">
         <h2>Account</h2>
         <div className="stack">
-          <p>{user.email}<br /><span className="soft">{pending ? 'Some records are waiting to be saved online.' : 'All records are saved online.'}</span></p>
+          <p>{user.email}<br /><span className="soft">{status}</span></p>
           <button className="btn ghost danger" onClick={signOut}>Sign out</button>
         </div>
       </section>

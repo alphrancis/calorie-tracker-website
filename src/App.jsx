@@ -23,7 +23,7 @@ import { Link, Logo, Sheet, ThemeToggle } from './ui.jsx';
 export default function App() {
   if (!configured)
     return <main className="message"><h1>Database not connected</h1><p>Follow “Go live” in website/README.md to connect Firebase.</p></main>;
-  return <StoreProvider><Screens /><Toast /></StoreProvider>;
+  return <StoreProvider><Screens /><SyncNotice /><Toast /></StoreProvider>;
 }
 
 const PAGES = { '/history': History, '/foods': Foods, '/custom-food': CustomFood, '/scan': Scan, '/settings': Settings, '/plan': Plan };
@@ -96,9 +96,26 @@ function Screens() {
   );
 }
 
+function SyncNotice() {
+  const { user, profile, status, failed, online } = useStore();
+  const { path } = useRoute();
+  if (!user || profile === undefined) return null;
+  const job = failed.find(item => !item.plan || (profile?.sex && path !== '/plan'));
+  if (!job && (status === 'Synced' || status === 'Save failed')) return null;
+  return (
+    <div className="sync-notice" role="status">
+      {job ? <>
+        <span>{job.label} could not be saved.</span>
+        <button disabled={!online} onClick={job.retry}>{online ? 'Retry' : 'Offline'}</button>
+        <button onClick={job.dismiss}>Discard</button>
+      </> : status}
+    </div>
+  );
+}
+
 function Account() {
-  const { profile, pending } = useStore();
-  return <Link to="/settings" className="me" title={`${profile.name}. ${pending ? 'Saving' : 'All changes saved'}`} aria-label={`${profile.name}, open settings`}>{profile.name[0].toUpperCase()}</Link>;
+  const { profile, status } = useStore();
+  return <Link to="/settings" className="me" title={`${profile.name}. ${status}`} aria-label={`${profile.name}, ${status}, open settings`}>{profile.name[0].toUpperCase()}</Link>;
 }
 
 const ACTIONS = [['Overview', '/', MdDashboard], ['Scan a meal photo', '/scan', MdPhotoCamera], ['Create a food', '/custom-food', MdAdd], ['Insights', '/history', MdBarChart], ['Edit plan', '/plan', MdTune], ['Settings', '/settings', MdSettings]];
