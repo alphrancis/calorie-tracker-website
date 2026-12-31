@@ -67,7 +67,9 @@ test('profiles accept all six buddies and reject unknown customizations', async 
   const me = doc(ana, 'users/ana');
   await assertSucceeds(setDoc(me, profile));
   for (const mascot of ['boy', 'girl', 'rice', 'avo', 'kai', 'mika']) {
-    await assertSucceeds(setDoc(me, { mascot, mascotColor: 'mint' }, { merge: true }));
+    for (const mascotColor of ['mint', 'coral', 'ocean', 'violet', 'original']) {
+      await assertSucceeds(setDoc(me, { mascot, mascotColor }, { merge: true }));
+    }
   }
   await assertFails(setDoc(me, { mascot: 'unknown' }, { merge: true }));
   await assertFails(setDoc(me, { mascotColor: '#123456' }, { merge: true }));
