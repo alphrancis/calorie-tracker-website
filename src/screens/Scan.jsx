@@ -21,7 +21,7 @@ const scanUnit = (i) => (measure({ name: i.name, kcal: i.kcal ?? undefined, liqu
 
 /** Photo → weight and hint (optional) → AI scan → check each food and its grams → log. */
 export default function Scan() {
-  const { user, logFoods, addFood, findFood, selected, today, entries, limit, showToast } = useStore();
+  const { user, logFoods, addFood, findFood, selected, today, entries, targets: { kcal: limit }, showToast } = useStore();
   const { params } = useRoute();
   const preset = MEALS.includes(params.get('meal')) ? params.get('meal') : draft?.meal;
   useTitle('Scan a meal');
@@ -192,7 +192,7 @@ export default function Scan() {
                 ))}
               </div>
               <button className="btn ghost" onClick={startOver}>Scan again with a hint</button>
-              <p className="soft">{num(Math.abs(limit - sumMacros(entries).kcal - kcal))} kcal {limit < sumMacros(entries).kcal + kcal ? 'over' : 'left'} after this</p>
+              <p className="soft">{num(Math.abs(limit - Math.round(sumMacros(entries).kcal + kcal)))} kcal {limit < Math.round(sumMacros(entries).kcal + kcal) ? 'over' : 'left'} after this</p>
               <MealPicker value={meal} onChange={setMeal} />
               {unknown.length > 0 && <p className="warm" role="status">Tap Change food on {unknown.map((i) => i.name).join(', ')}, or remove it, so the total is right.</p>}
               <button className="btn" disabled={grams <= 0 || saving || unknown.length > 0} onClick={logAll}>Log {num(kcal)} kcal</button>

@@ -11,7 +11,7 @@ const food = { name: 'Lugaw', kcal: 60, protein: 1, carbs: 12, fat: 1, fiber: 0,
 
 beforeAll(async () => {
   setLogLevel('silent');
-  env = await initializeTestEnvironment({ projectId: 'demo-rules-test', firestore: { rules: readFileSync('firestore.rules', 'utf8') } });
+  env = await initializeTestEnvironment({ projectId: 'demo-calorie-tracker', firestore: { rules: readFileSync('firestore.rules', 'utf8') } });
   ana = env.authenticatedContext('ana').firestore();
   ben = env.authenticatedContext('ben').firestore();
   guest = env.unauthenticatedContext().firestore();
@@ -38,6 +38,22 @@ test('a queued meal survives reconnect and retry with one entry', async () => {
   const saved = await getDocFromServer(ref);
   expect(saved.metadata.hasPendingWrites).toBe(false);
   expect(saved.data().entries).toEqual({ lunch1: entry });
+});
+
+test('day limits survive edits and reject invalid or cross-account writes', async () => {
+  const date = '2026-12-23';
+  const path = 'users/ana/days/' + date;
+  const day = doc(ana, path);
+  await assertSucceeds(setDoc(day, { date, entries: { lunch: entry } }));
+  await assertFails(setDoc(day, { estimatedLimit: true }, { merge: true }));
+  await assertSucceeds(setDoc(day, { limit: 2000, estimatedLimit: false }, { merge: true }));
+  await assertSucceeds(setDoc(day, { entries: { lunch: deleteField() } }, { merge: true }));
+  expect((await getDocFromServer(day)).data().limit).toBe(2000);
+  for (const limit of [-1, 0, 0.5, 30001, '2000']) {
+    await assertFails(setDoc(day, { limit }, { merge: true }));
+  }
+  await assertFails(setDoc(day, { estimatedLimit: 1 }, { merge: true }));
+  await assertFails(setDoc(doc(ben, path), { date, limit: 1700 }));
 });
 
 test('owner can save everything the website writes', async () => {

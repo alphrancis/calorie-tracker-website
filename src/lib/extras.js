@@ -20,10 +20,14 @@ const cell = (v) => {
   const s = typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
   return `"${s.replaceAll('"', '""')}"`;
 };
-export function toCsv(days) {
+export function toCsv(days, goalFor) {
   const rows = [['Date', 'Meal', 'Food', 'Grams', 'Calories', 'Protein (g)', 'Carbs (g)', 'Fat (g)']];
-  for (const d of Object.keys(days).sort())
-    for (const e of days[d]) rows.push([d, e.meal, e.foodName, ...[e.grams, e.kcal, e.protein, e.carbs, e.fat].map((v) => Math.round(v * 10) / 10)]);
+  if (goalFor) rows[0].push('Daily limit (kcal)', 'Limit source');
+  for (const d of Object.keys(days).sort()) {
+    const goal = goalFor?.(d);
+    const extra = goal ? [goal.limit, goal.estimatedLimit ? 'Estimated' : 'Recorded'] : [];
+    for (const e of days[d]) rows.push([d, e.meal, e.foodName, ...[e.grams, e.kcal, e.protein, e.carbs, e.fat].map((v) => Math.round(v * 10) / 10), ...extra]);
+  }
   return rows.map((r) => r.map(cell).join(',')).join('\r\n');
 }
 
@@ -62,6 +66,17 @@ export function monthDays(year, month) {
   const first = new Date(year, month, 1).getDay(), n = new Date(year, month + 1, 0).getDate();
   return [...Array(first).fill(null), ...Array.from({ length: n }, (_, i) => `${year}-${p(month + 1)}-${p(i + 1)}`)];
 }
+
+/** Plan changes apply today. A past day keeps its snapshot, even after the last meal is removed. */
+export function dayGoal(date, today, current, day, over) {
+  if (date === today) return { limit: Math.round(current), estimatedLimit: false };
+  if (day?.limit > 0) return { limit: day.limit, estimatedLimit: !!day.estimatedLimit };
+  if (over?.limit > 0) return { limit: over.limit, estimatedLimit: false };
+  return { limit: Math.round(current), estimatedLimit: true };
+}
+
+/** A past day without a saved limit or an over-limit record was within the limit it had then. Only eating more can change that, not a new plan or an Undo. */
+export const wasWithin = ({ past, day, over, before, after }) => past && !day?.limit && !over && (over === null || after <= before);
 
 /** What is stored for a day above its limit, or null when the day is within it. */
 export function overRecord(date, kcal, limit) {

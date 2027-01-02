@@ -15,7 +15,7 @@ import { Portion } from './Foods.jsx';
 const ICONS = { breakfast: MdBakeryDining, lunch: MdLunchDining, dinner: MdDinnerDining, snack: MdCookie };
 
 export default function Day() {
-  const { entries, profile, selected, today, targets, exceeded, selectDay } = useStore();
+  const { entries, profile, selected, today, targets, goalFor, selectDay } = useStore();
   const [tab, setTab] = useState('meals'); // phones show one group at a time
   const tabs = useRef();
   const [picking, setPicking] = useState(false);
@@ -40,7 +40,7 @@ export default function Day() {
   const eaten = sumMacros(entries);
   const full = share(eaten.kcal, targets.kcal);
   const met = full >= 1;
-  const over = exceeded[selected];
+  const over = full > 1;
   return (
     <main className="page day">
       {picking && <Sheet onClose={() => setPicking(false)} label="Pick a date" className="picker"><Calendar value={selected} onPick={(d) => (selectDay(d), setPicking(false))} /></Sheet>}
@@ -61,8 +61,8 @@ export default function Day() {
           <Mascot key={selected} profile={profile} value={full} />
           <div className="info">
             <Left eaten={eaten.kcal} limit={targets.kcal} />
-            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{met && !over && ' Calories met.'}</p>
-            {over && <Link to="/history" className="flag"><MdLocalFireDepartment />Over your limit, saved to your records</Link>}
+            <p className="soft">{num(eaten.kcal)} of {num(targets.kcal)} eaten, {met ? num(full * 100) : Math.floor(full * 100 + 1e-9)}%.{goalFor(selected).estimatedLimit && ' Estimated limit.'}{met && !over && ' Calories met.'}</p>
+            {over && <Link to="/history" className="flag"><MdLocalFireDepartment />Over your limit</Link>}
           </div>
           <Macros now={eaten} goal={targets} />
           <nav className="quick-add" aria-label="Add food">
@@ -81,7 +81,7 @@ export default function Day() {
 }
 
 function Week() {
-  const { profile, selected, today, totals, limit, streak, selectDay } = useStore();
+  const { profile, selected, today, totals, goalFor, streak, selectDay } = useStore();
   return (
     <section className="card weekcard">
       <header><h2>Week</h2><span className={`streak ${streak ? 'on' : ''}`}><MdLocalFireDepartment />{streak ? `${streak} day streak` : 'No streak yet'}</span></header>
@@ -90,8 +90,8 @@ function Week() {
           const v = totals[k] ?? 0;
           return (
             <button key={k} disabled={k > today} aria-pressed={k === selected} onClick={() => selectDay(k)}
-              aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${share(v, limit) > 1 ? ', over the limit' : ''}`}>
-              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Face {...buddyFor(profile)} value={share(v, limit)} /><em>{v ? num(v) : '–'}</em>
+              aria-label={`${fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })}, ${num(v)} kcal${share(v, goalFor(k).limit) > 1 ? ', over the limit' : ''}`}>
+              <span>{fmt(k, { weekday: 'short' })} <b>{fromKey(k).getDate()}</b></span><Face {...buddyFor(profile)} value={share(v, goalFor(k).limit)} /><em>{v ? num(v) : '–'}</em>
             </button>
           );
         })}

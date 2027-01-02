@@ -65,7 +65,7 @@ export default function Plan({ first = false }) {
       setSaving(false);
       return ok && go('/');
     }
-    saveProfile(result); // an edit is kept on this device at once; the notice at the top says when it could not be saved
+    saveProfile(result);
     showToast('Plan updated');
     if (phone.matches) back(); // phones have a Back button and swipe, which must not lead here again
     else go('/settings');

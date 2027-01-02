@@ -103,7 +103,7 @@ function light(scene) {
 }
 
 /** Calories per day as 3D bars, with a glass sheet at the limit. */
-function bars({ scene, camera, canvas, pointer, on, dark }) {
+export function bars({ scene, camera, canvas, pointer, on, dark }) {
   const lamps = light(scene);
   const root = new THREE.Group(), W = 7.6;
   scene.add(root);
@@ -133,7 +133,10 @@ function bars({ scene, camera, canvas, pointer, on, dark }) {
     lamps(dark);
     floor.material.color.set(dark ? '#1c2730' : '#dbe5ec');
     sheet.material.opacity = dark ? 0.28 : 0.22;
-    list.forEach((b) => b.tag?.material.color.set(dark ? '#93a5b3' : '#526675'));
+    list.forEach(b => {
+      b.tag?.material.color.set(dark ? '#93a5b3' : '#526675');
+      if (b.marker) b.marker.material.opacity = sheet.material.opacity;
+    });
   };
   const ray = new THREE.Raycaster(), m = new THREE.Vector2();
   const hit = (e) => {
@@ -150,15 +153,16 @@ function bars({ scene, camera, canvas, pointer, on, dark }) {
   canvas.addEventListener('pointerleave', leave);
   canvas.addEventListener('click', click);
   return {
-    set({ values, labels, limit }) {
-      const k = JSON.stringify([values, labels, limit]);
+    set({ values, labels, limits }) {
+      const k = JSON.stringify([values, labels, limits]);
       if (k === key) return;
       key = k;
       for (const b of list) { root.remove(b.g); b.g.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); }); }
       t = 0;
       hot = -1;
-      const n = values.length, slot = W / n, w = Math.min(0.62, slot * 0.68), scale = 2.5 / Math.max(limit, ...values);
-      sheet.position.y = limit * scale;
+      const n = values.length, slot = W / n, w = Math.min(0.62, slot * 0.68), scale = 2.5 / Math.max(...limits, ...values);
+      sheet.visible = limits.every(value => value === limits[0]);
+      sheet.position.y = limits[0] * scale;
       list = values.map((v, i) => {
         const g = new THREE.Group();
         g.position.x = -W / 2 + slot * (i + 0.5);
@@ -175,9 +179,15 @@ function bars({ scene, camera, canvas, pointer, on, dark }) {
           grow.add(b);
         };
         const grow = new THREE.Group();
-        const h = v * scale, top = limit * scale;
+        const h = v * scale, top = limits[i] * scale;
+        let marker;
+        if (!sheet.visible) {
+          marker = new THREE.Mesh(new THREE.BoxGeometry(slot, 0.025, 1.5), sheet.material.clone());
+          marker.position.y = top;
+          g.add(marker);
+        }
         if (v > 0) box(Math.max(0.05, Math.min(h, top)), 0, ORANGE);
-        if (h > top + 0.03) box(h - top - 0.02, top + 0.02, BLUE);
+        if (v > limits[i]) box(Math.max(0.025, h - top), top, BLUE);
         const zone = new THREE.Mesh(new THREE.BoxGeometry(slot, 2.8, 1.2), new THREE.MeshBasicMaterial({ visible: false }));
         zone.position.y = 1.4;
         zone.userData.i = i;
@@ -185,7 +195,7 @@ function bars({ scene, camera, canvas, pointer, on, dark }) {
         let tag;
         if (labels[i]) { tag = label(labels[i]); tag.position.z = 0.95; g.add(tag); }
         root.add(g);
-        return { g, grow, zone, mats, tag };
+        return { g, grow, zone, mats, tag, marker };
       });
       list.forEach(fit);
       paint();

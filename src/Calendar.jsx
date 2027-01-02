@@ -11,7 +11,7 @@ export const FIRST = '2015-01-01'; // the earliest day that can be opened
 
 /** A month of days, each with a face for how full it was. The title opens the months, then switches between months and years. */
 export default function Calendar({ value, onPick, children }) {
-  const { profile, totals, limit, today, loadFrom } = useStore();
+  const { profile, totals, goalFor, today, loadFrom } = useStore();
   const [shown, setShown] = useState(value.slice(0, 7));
   const [choosing, setChoosing] = useState(null); // 'months' or 'years' while one of them is listed
   const start = useRef(null);
@@ -55,11 +55,11 @@ export default function Calendar({ value, onPick, children }) {
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <small key={i} aria-hidden="true">{d}</small>)}
           {list.map((d, i) => d ? (
             <button key={d} type="button" className={`${d === today ? 'today' : ''} ${totals[d] ? '' : 'empty'}`} disabled={d > today || d < FIRST} aria-current={d === value ? 'date' : undefined} onClick={() => onPick(d)}
-              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Face {...buddyFor(profile)} value={share(totals[d] ?? 0, limit)} /><small>{fromKey(d).getDate()}</small></button>
+              aria-label={`${fmt(d, { month: 'long', day: 'numeric' })}, ${num(totals[d] ?? 0)} kcal`}><Face {...buddyFor(profile)} value={share(totals[d] ?? 0, goalFor(d).limit)} /><small>{fromKey(d).getDate()}</small></button>
           ) : <span key={i} />)}
         </div>
       )}
-      {children?.(list.filter((d) => d && share(totals[d] ?? 0, limit) >= 1).length)}
+      {children?.(list.filter((d) => d && share(totals[d] ?? 0, goalFor(d).limit) >= 1).length)}
     </>
   );
 }

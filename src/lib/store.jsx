@@ -6,7 +6,7 @@ import {
 import { createSaves, saveStatus } from './saves.js';
 import { useSyncExternalStore, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { dailyLimit, forGrams, macroTargets, sumMacros } from './calc.js';
-import { overRecord } from './extras.js';
+import { dayGoal, overRecord, wasWithin } from './extras.js';
 import { addDays, computeStreak, dayKey, weekOf } from './dates.js';
 import { auth, db } from './firebase.js';
 import { BUNDLED, findByName } from './foods.js';
@@ -14,7 +14,7 @@ import { BUNDLED, findByName } from './foods.js';
 /*
  * Firestore layout (all private to the signed-in user, see firestore.rules):
  *   users/{uid}               name + body profile
- *   users/{uid}/days/{date}   { date, entries: { [id]: entry }, water: ml }
+ *   users/{uid}/days/{date}   { date, limit, estimatedLimit, entries: { [id]: entry }, water: ml }
  *   users/{uid}/weights/{date} { date, kg }
  *   users/{uid}/exceeded/{date} { date, kcal, limit, over } days above the limit, kept in step with the day
  *   users/{uid}/meals/{id}    { name, items: [entry without id] } saved meals
@@ -30,6 +30,9 @@ const readDay = (d) =>
   Object.entries(d.data()?.entries ?? {})
     .map(([id, e]) => ({ ...e, id, date: d.id }))
     .sort((a, b) => a.at - b.at);
+const readGoals = s => Object.fromEntries(s.docs.map(d => [d.id, {
+  limit: d.get('limit'), estimatedLimit: d.get('estimatedLimit'),
+}]));
 const readDays = (s) => Object.fromEntries(s.docs.map((d) => [d.id, readDay(d)]));
 
 /**
@@ -60,6 +63,7 @@ function useToday() {
 export function StoreProvider({ children }) {
   const [user, setUser] = useState(undefined); // undefined = still checking
   const [profile, setProfile] = useState(undefined); // undefined = loading, null = new user
+  const [goals, setGoals] = useState({});
   const [days, setDays] = useState({});
   const [water, setWaterMap] = useState({});
   const [weights, setWeights] = useState([]);
@@ -67,7 +71,7 @@ export function StoreProvider({ children }) {
   const [meals, setMeals] = useState([]);
   // Newest records, for writes that come before the next render or outlive one (Undo).
   // seen: oldest day loaded so far. sure: the same, once the server has confirmed it.
-  const live = useRef({ days: {}, water: {}, exceeded: {} });
+  const live = useRef({ days: {}, goals: {}, water: {}, exceeded: {} });
   const unsure = useRef(new Set()); // days changed before all their records had arrived
   const asking = useRef(new Set());
   const [myFoods, setMyFoods] = useState([]);
@@ -102,10 +106,12 @@ export function StoreProvider({ children }) {
   }, []);
 
   /** Adds the over-limit record for a day to a batch, or removes it when the day is back within the limit. */
-  const mark = useCallback((batch, id, date, list, had = live.current.exceeded[date]) => {
-    const { limit: now, today: t } = live.current;
-    // Past days keep the limit they were recorded with, even if the plan has changed since.
-    const next = overRecord(date, sumMacros(list).kcal, date === t ? now : (had?.limit ?? now));
+  const mark = useCallback((batch, id, date, list, had = live.current.exceeded[date], day = live.current.goals[date]) => {
+    const { limit: now, today } = live.current;
+    const goal = dayGoal(date, today, now, day, had);
+    if ((list.length || had || day?.limit) && (day?.limit !== goal.limit || !!day?.estimatedLimit !== goal.estimatedLimit))
+      batch.set(doc(db, 'users', id, 'days', date), { date, ...goal }, { merge: true });
+    const next = overRecord(date, sumMacros(list).kcal, goal.limit);
     const ref = doc(db, 'users', id, 'exceeded', date);
     if (next) batch.set(ref, next);
     else if (had) batch.delete(ref);
@@ -124,7 +130,7 @@ export function StoreProvider({ children }) {
           .then(() => runTransaction(db, async (tx) => {
             const day = await tx.get(doc(db, 'users', id, 'days', date));
             const had = await tx.get(doc(db, 'users', id, 'exceeded', date));
-            mark(tx, id, date, readDay(day), had.data());
+            mark(tx, id, date, readDay(day), had.data(), day.data() ?? {});
           }))
           .then(() => unsure.current.delete(date), (e) => console.warn('Will check this day again:', e.message))
           .finally(() => asking.current.delete(date));
@@ -143,7 +149,12 @@ export function StoreProvider({ children }) {
       if (l.ready && l.cleanDays && l.cleanOver) {
         const total = (date) => sumMacros(l.days[date] ?? []).kcal;
         for (const [date, r] of Object.entries(l.exceeded)) if (date >= l.sure && Math.round(total(date)) !== r.kcal) unsure.current.add(date);
-        if (!l.exceeded[l.today] && overRecord(l.today, total(l.today), l.limit)) unsure.current.add(l.today);
+        for (const [date, list] of Object.entries(l.days)) {
+          if (!list.length || (date !== l.today && !l.goals[date]?.limit)) continue;
+          const goal = dayGoal(date, l.today, l.limit, l.goals[date], l.exceeded[date]);
+          const expected = overRecord(date, total(date), goal.limit);
+          if (l.goals[date]?.limit !== goal.limit || expected?.limit !== l.exceeded[date]?.limit) unsure.current.add(date);
+        }
       }
       settle(id);
     },
@@ -162,6 +173,7 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     setProfile(undefined);
     setDays({});
+    setGoals({});
     setWaterMap({});
     setWeights([]);
     setMeals([]);
@@ -169,7 +181,7 @@ export function StoreProvider({ children }) {
     setMyFoods([]);
     setPicked(null);
     setReach(null);
-    live.current = { ...live.current, days: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false, cleanDays: false, cleanOver: false };
+    live.current = { ...live.current, days: {}, goals: {}, water: {}, exceeded: {}, seen: null, sure: null, seenOver: false, sureOver: false, cleanDays: false, cleanOver: false };
     unsure.current.clear();
     if (!uid) return;
     save(() => waitForPendingWrites(db), 'Sync check', 'startup'); // changes from an earlier visit may still be waiting
@@ -230,6 +242,7 @@ export function StoreProvider({ children }) {
       (s) => {
         const l = live.current;
         setWaterMap((l.water = Object.fromEntries(s.docs.map((d) => [d.id, d.data().water ?? 0]))));
+        setGoals((l.goals = readGoals(s)));
         setDays((l.days = readDays(s)));
         l.seen = from;
         if (!s.metadata.fromCache) l.sure = from;
@@ -252,17 +265,18 @@ export function StoreProvider({ children }) {
   }, [myFoods, days]);
   const entries = days[selected] ?? [];
   const limit = profile?.sex ? dailyLimit(profile) : 2000;
+  const goalFor = date => dayGoal(date, today, limit, goals[date], exceeded[date]);
   Object.assign(live.current, { limit, today, ready: Boolean(profile?.sex) });
 
   const actions = useMemo(() => {
     if (!uid) return {};
     const at = (...p) => doc(db, 'users', uid, ...p);
     /** Marks a day at once when all its records are here; otherwise settle() does it once they are. */
-    const check = (batch, date, had) => {
+    const check = (batch, date, had, snapshot) => {
       const l = live.current, list = l.days[date] ?? [];
       if (!l.sureOver || !l.sure || date < l.sure) unsure.current.add(date);
       // Today can't lose its recorded limit, so mark it from what is here even when offline.
-      if (!unsure.current.has(date) || (date === l.today && l.seen && l.seenOver)) mark(batch, uid, date, list, had);
+      if (!unsure.current.has(date) || (date === l.today && l.seen && l.seenOver)) mark(batch, uid, date, list, had, snapshot);
     };
     /** Every food change goes through here, so the day and its over-limit record are saved together. null removes an entry.
      * had: the over-limit record from before a delete, for Undo; null when there was none. */
@@ -277,10 +291,15 @@ export function StoreProvider({ children }) {
         for (const [id, e] of Object.entries(changes)) if (e) list.push({ ...e, id, date });
         live.current.days = { ...live.current.days, [date]: list };
         const entries = Object.fromEntries(Object.entries(changes).map(([id, e]) => [id, e ?? deleteField()]));
-        batch.set(at('days', date), { date, entries }, { merge: true });
-        // A past day without a record was within the limit it had then. Only eating more can change that, not a new plan or an Undo.
-        const within = date !== l.today && !had && l.sureOver && l.sure && date >= l.sure && (had === null || sumMacros(list).kcal <= sumMacros(old).kcal);
-        if (!within) check(batch, date, had ?? undefined);
+        // Capture today's goal even before fresh snapshots arrive or if the tab closes offline.
+        // For a backdated write, wait for reliable history before filling a missing goal.
+        const known = l.sureOver && l.sure && date >= l.sure;
+        const within = known && wasWithin({ past: date !== l.today, day: l.goals[date], over: had, before: sumMacros(old).kcal, after: sumMacros(list).kcal });
+        const snapshot = !within && (date === l.today || known)
+          ? dayGoal(date, l.today, l.limit, l.goals[date], had)
+          : undefined;
+        batch.set(at('days', date), { date, entries, ...snapshot }, { merge: true });
+        if (!within) check(batch, date, had ?? undefined, snapshot);
         const result = batch.commit();
         if (unsure.current.has(date)) settle(uid);
         return result;
@@ -367,7 +386,11 @@ export function StoreProvider({ children }) {
       deleteFood: id => save(() => deleteDoc(at('foods', id)), 'Custom food', 'food/' + id),
       getPhoto,
       /** Every day ever logged, for the export. Fails when offline. */
-      allDays: async () => readDays(await getDocsFromServer(collection(db, 'users', uid, 'days'))),
+      async allDays() {
+        const [days, records] = await Promise.all(['days', 'exceeded'].map(path =>
+          getDocsFromServer(collection(db, 'users', uid, path))));
+        return { days: readDays(days), goals: readGoals(days), records: readGoals(records) };
+      },
 
       async signOut() {
         const synced = await Promise.race([
@@ -384,18 +407,18 @@ export function StoreProvider({ children }) {
   const lastLimit = useRef(null);
   useEffect(() => {
     if (!uid || !hasProfile) return void (lastLimit.current = null);
-    if (lastLimit.current === null) recheck(uid); // the records may have arrived before the plan
-    if (lastLimit.current !== null && lastLimit.current !== limit) actions.recheckToday();
-    lastLimit.current = limit;
-  }, [uid, hasProfile, limit]);
+    if (lastLimit.current === null || lastLimit.current.date !== today) recheck(uid); // the records may have arrived before the plan
+    if (lastLimit.current?.date === today && lastLimit.current.limit !== limit) actions.recheckToday();
+    lastLimit.current = { date: today, limit };
+  }, [uid, hasProfile, limit, today]);
   const value = {
     user, profile, today, selected, days, weights, meals, water: water[selected] ?? 0, entries, totals, streak, myFoods, allFoods, toast, status, online, failed: sync.failed, showToast,
     selectDay: (d) => setPicked(d === today ? null : d),
     loadFrom: (d) => { if (d < from) setReach(d); },
     clearToast: () => setToast(null),
     findFood: (name) => findByName(allFoods, name),
-    limit, exceeded,
-    targets: hasProfile ? macroTargets(profile) : null,
+    limit, exceeded, goalFor,
+    targets: hasProfile ? macroTargets(profile, goalFor(selected).limit) : null,
     ...actions,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

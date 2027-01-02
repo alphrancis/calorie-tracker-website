@@ -41,8 +41,7 @@ export function dailyLimit(p) {
 }
 
 /** Gram targets: protein 1.8 g/kg (max 35% of calories), fat 25%, rest carbs. */
-export function macroTargets(p) {
-  const kcal = dailyLimit(p);
+export function macroTargets(p, kcal = dailyLimit(p)) {
   const protein = Math.min(1.8 * p.weightKg, (kcal * 0.35) / 4);
   const fat = (kcal * 0.25) / 9;
   const carbs = Math.max(0, (kcal - protein * 4 - fat * 9) / 4);

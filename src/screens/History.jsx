@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { MdDeleteOutline, MdFileDownload } from 'react-icons/md';
-import { num, share, sumMacros } from '../lib/calc.js';
+import { macroTargets, num, share, sumMacros } from '../lib/calc.js';
 import { addDays, fmt } from '../lib/dates.js';
-import { toCsv } from '../lib/extras.js';
+import { dayGoal, toCsv } from '../lib/extras.js';
 import { go } from '../lib/router.js';
 import { useStore } from '../lib/store.jsx';
 import Calendar from '../Calendar.jsx';
@@ -10,14 +10,15 @@ import { Scene } from '../Scene.jsx';
 import { Macros, Segmented, useTitle } from '../ui.jsx';
 
 export default function History() {
-  const { days: all, allDays, showToast, totals, limit, targets, exceeded, today, selectDay } = useStore();
+  const { days: all, allDays, showToast, totals, limit, goalFor, profile, exceeded, today, selectDay } = useStore();
+  const targets = macroTargets(profile);
   const [n, setN] = useState(7);
   const [hover, setHover] = useState(-1);
   useTitle('Insights');
   const days = Array.from({ length: n }, (_, i) => addDays(today, i - n + 1));
   const logged = days.filter((d) => totals[d] > 0);
   const avg = logged.length ? logged.reduce((a, d) => a + totals[d], 0) / logged.length : 0;
-  const under = logged.filter((d) => share(totals[d], limit) <= 1).length;
+  const under = logged.filter((d) => share(totals[d], goalFor(d).limit) <= 1).length;
   const open = (d) => (selectDay(d), go('/'));
   const [exporting, setExporting] = useState(false);
   async function download() {
@@ -26,7 +27,7 @@ export default function History() {
     setExporting(false);
     if (!every) return showToast('Could not load all your records. Check your connection and try again.');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff', toCsv(every)], { type: 'text/csv' }));
+    a.href = URL.createObjectURL(new Blob(['\ufeff', toCsv(every.days, d => dayGoal(d, today, limit, every.goals[d], every.records[d]))], { type: 'text/csv' }));
     a.download = `calorie-tracker-${today}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -46,7 +47,7 @@ export default function History() {
       </header>
       <dl className="stats">
         <div className="card"><dt>Average per logged day</dt><dd>{num(avg)}<em> kcal</em></dd></div>
-        <div className="card"><dt>Daily limit</dt><dd>{num(limit)}<em> kcal</em></dd></div>
+        <div className="card"><dt>Current limit</dt><dd>{num(limit)}<em> kcal</em></dd></div>
         <div className="card"><dt>Days within limit</dt><dd>{under}<em> of {logged.length}</em></dd></div>
       </dl>
       <section className="card chart">
@@ -54,7 +55,8 @@ export default function History() {
           <h2>{h ? `${fmt(h, { weekday: 'short', month: 'short', day: 'numeric' })}: ${num(totals[h] ?? 0)} kcal` : 'Calories per day'}</h2>
           <p className="legend"><i className="a" />Eaten<i className="b" />Limit<i className="c" />Over</p>
         </header>
-        <Scene kind="bars" values={days.map((d) => Math.round(totals[d] ?? 0))} limit={limit} onHover={setHover} onPick={(i) => open(days[i])}
+        {logged.some(d => goalFor(d).estimatedLimit) && <p className="soft">Days without a recorded goal use an estimated limit.</p>}
+        <Scene kind="bars" values={days.map((d) => Math.round(totals[d] ?? 0))} limits={days.map(d => goalFor(d).limit)} onHover={setHover} onPick={(i) => open(days[i])}
           labels={days.map((d, i) => (n === 7 ? fmt(d, { weekday: 'short' }) : i % 7 === 1 ? fmt(d, { month: 'short', day: 'numeric' }) : ''))}
           fallback={<p className="soft">The 3D chart needs WebGL. The same numbers are listed below.</p>} />
       </section>
@@ -80,8 +82,8 @@ export default function History() {
             {[...logged].reverse().map((d) => (
               <button key={d} onClick={() => open(d)}>
                 <span>{fmt(d, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-                {share(totals[d], limit) > 1 && <small className="warm">{num(totals[d] - limit)} over</small>}
-                <b>{num(totals[d])}</b>
+                {share(totals[d], goalFor(d).limit) > 1 && <small className="warm">{num(Math.round(totals[d]) - goalFor(d).limit)} over</small>}
+                <b>{num(totals[d])} / {num(goalFor(d).limit)}{goalFor(d).estimatedLimit && ' (estimated)'}</b>
               </button>
             ))}
           </div>
