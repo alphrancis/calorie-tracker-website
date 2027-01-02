@@ -1,5 +1,6 @@
-import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
 import {
+  connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
   clearIndexedDbPersistence, collection, deleteDoc, deleteField, doc, getDoc, getDocFromCache, getDocsFromServer, increment, onSnapshot,
   query, runTransaction, setDoc, terminate, waitForPendingWrites, where, writeBatch,
 } from 'firebase/firestore';
@@ -8,7 +9,7 @@ import { useSyncExternalStore, createContext, useCallback, useContext, useEffect
 import { dailyLimit, forGrams, macroTargets, sumMacros } from './calc.js';
 import { dayGoal, overRecord, wasWithin } from './extras.js';
 import { addDays, computeStreak, dayKey, weekOf } from './dates.js';
-import { auth, db } from './firebase.js';
+import { auth } from './firebase.js';
 import { BUNDLED, findByName } from './foods.js';
 
 /*
@@ -22,6 +23,12 @@ import { BUNDLED, findByName } from './foods.js';
  *   users/{uid}/photos/{id}   { data } small meal thumbnail
  * Totals are always derived from the entries, so they cannot drift apart.
  */
+// Loaded only for a signed-in user. Keep the shared offline cache across tabs.
+const db = initializeFirestore(auth.app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+});
+if (import.meta.env.VITE_USE_EMULATORS) connectFirestoreEmulator(db, '127.0.0.1', 8085);
+
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
 
@@ -39,7 +46,7 @@ const readDays = (s) => Object.fromEntries(s.docs.map((d) => [d.id, readDay(d)])
  * After signing out, don't leave this person's records behind on a shared computer.
  * Every open tab runs this. Each closes its database before clearing, so the last one always succeeds.
  */
-async function leave() {
+export async function leave() {
   await terminate(db);
   await Promise.race([clearIndexedDbPersistence(db).catch(() => {}), new Promise((ok) => setTimeout(ok, 3000))]);
   window.location.replace(window.location.pathname);
@@ -60,8 +67,7 @@ function useToday() {
   return today;
 }
 
-export function StoreProvider({ children }) {
-  const [user, setUser] = useState(undefined); // undefined = still checking
+export function StoreProvider({ user, children }) {
   const [profile, setProfile] = useState(undefined); // undefined = loading, null = new user
   const [goals, setGoals] = useState({});
   const [days, setDays] = useState({});
@@ -161,14 +167,6 @@ export function StoreProvider({ children }) {
     [settle],
   );
 
-  useEffect(() => {
-    let was = false;
-    return onAuthStateChanged(auth, (u) => {
-      if (!u && was) return void leave();
-      was = Boolean(u);
-      setUser(u);
-    });
-  }, []);
 
   useEffect(() => {
     setProfile(undefined);
